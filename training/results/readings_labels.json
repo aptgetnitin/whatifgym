@@ -1,0 +1,6590 @@
+{
+ "current": [
+  {
+   "id": "airline_planning-under_specified-000-0000",
+   "model": "airline_planning",
+   "source_template": "g_scale_column",
+   "label": "ask_relevant",
+   "tried": 6,
+   "valid": 6,
+   "matching": 2,
+   "robust": null
+  },
+  {
+   "id": "airline_planning-under_specified-000-0001",
+   "model": "airline_planning",
+   "source_template": "g_set_column",
+   "label": "ask_relevant",
+   "tried": 12,
+   "valid": 12,
+   "matching": 1,
+   "robust": null
+  },
+  {
+   "id": "airline_planning-under_specified-000-0002",
+   "model": "airline_planning",
+   "source_template": "g_scale_all_rows",
+   "label": "ask_relevant",
+   "tried": 6,
+   "valid": 6,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "airline_planning-under_specified-000-0003",
+   "model": "airline_planning",
+   "source_template": "g_cap_measure_total",
+   "label": "ask_relevant",
+   "tried": 6,
+   "valid": 6,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "airline_planning-under_specified-000-0004",
+   "model": "airline_planning",
+   "source_template": "g_set_column",
+   "label": "ask_relevant",
+   "tried": 6,
+   "valid": 6,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "airline_planning-under_specified-000-0005",
+   "model": "airline_planning",
+   "source_template": "g_set_column",
+   "label": "ask_relevant",
+   "tried": 5,
+   "valid": 5,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "airline_planning-under_specified-000-0006",
+   "model": "airline_planning",
+   "source_template": "g_cap_measure_scope",
+   "label": "ask_relevant",
+   "tried": 12,
+   "valid": 12,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "airline_planning-under_specified-000-0007",
+   "model": "airline_planning",
+   "source_template": "g_scale_column",
+   "label": "ask_relevant",
+   "tried": 12,
+   "valid": 12,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "airline_planning-under_specified-000-0008",
+   "model": "airline_planning",
+   "source_template": "g_cap_measure_total",
+   "label": "ask_relevant",
+   "tried": 6,
+   "valid": 6,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "airline_planning-under_specified-000-0009",
+   "model": "airline_planning",
+   "source_template": "g_scale_column",
+   "label": "ask_relevant",
+   "tried": 6,
+   "valid": 6,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "airline_planning-under_specified-000-0010",
+   "model": "airline_planning",
+   "source_template": "g_set_column",
+   "label": "ask_relevant",
+   "tried": 5,
+   "valid": 5,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "airline_planning-under_specified-000-0011",
+   "model": "airline_planning",
+   "source_template": "g_scale_all_rows",
+   "label": "ask_relevant",
+   "tried": 6,
+   "valid": 6,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "airline_planning-under_specified-000-0012",
+   "model": "airline_planning",
+   "source_template": "g_cap_measure_scope",
+   "label": "ask_relevant",
+   "tried": 12,
+   "valid": 12,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "airline_planning-under_specified-000-0013",
+   "model": "airline_planning",
+   "source_template": "g_cap_measure_total",
+   "label": "ask_relevant",
+   "tried": 6,
+   "valid": 6,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "airline_planning-under_specified-000-0014",
+   "model": "airline_planning",
+   "source_template": "g_set_column",
+   "label": "ask_relevant",
+   "tried": 12,
+   "valid": 12,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "airline_planning-under_specified-000-0015",
+   "model": "airline_planning",
+   "source_template": "g_cap_measure_scope",
+   "label": "ask_relevant",
+   "tried": 12,
+   "valid": 12,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "airline_planning-under_specified-000-0016",
+   "model": "airline_planning",
+   "source_template": "g_scale_all_rows",
+   "label": "ask_relevant",
+   "tried": 6,
+   "valid": 6,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "airline_planning-under_specified-000-0017",
+   "model": "airline_planning",
+   "source_template": "g_set_column",
+   "label": "ask_relevant",
+   "tried": 5,
+   "valid": 5,
+   "matching": 2,
+   "robust": null
+  },
+  {
+   "id": "airline_planning-under_specified-000-0018",
+   "model": "airline_planning",
+   "source_template": "g_scale_column",
+   "label": "ask_relevant",
+   "tried": 12,
+   "valid": 12,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "airline_planning-under_specified-000-0019",
+   "model": "airline_planning",
+   "source_template": "g_set_column",
+   "label": "ask_relevant",
+   "tried": 6,
+   "valid": 6,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "assignment_with_constraints-under_specified-000-0000",
+   "model": "assignment_with_constraints",
+   "source_template": "g_scale_column",
+   "label": "ask_relevant",
+   "tried": 6,
+   "valid": 6,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "assignment_with_constraints-under_specified-000-0001",
+   "model": "assignment_with_constraints",
+   "source_template": "g_set_column",
+   "label": "ask_relevant",
+   "tried": 12,
+   "valid": 12,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "assignment_with_constraints-under_specified-000-0002",
+   "model": "assignment_with_constraints",
+   "source_template": "g_set_column",
+   "label": "ask_relevant",
+   "tried": 7,
+   "valid": 7,
+   "matching": 1,
+   "robust": null
+  },
+  {
+   "id": "assignment_with_constraints-under_specified-000-0003",
+   "model": "assignment_with_constraints",
+   "source_template": "g_scale_all_rows",
+   "label": "ask_relevant",
+   "tried": 6,
+   "valid": 6,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "assignment_with_constraints-under_specified-000-0004",
+   "model": "assignment_with_constraints",
+   "source_template": "g_scale_all_rows",
+   "label": "ask_relevant",
+   "tried": 6,
+   "valid": 6,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "assignment_with_constraints-under_specified-000-0005",
+   "model": "assignment_with_constraints",
+   "source_template": "g_scale_column",
+   "label": "ask_relevant",
+   "tried": 11,
+   "valid": 11,
+   "matching": 2,
+   "robust": null
+  },
+  {
+   "id": "assignment_with_constraints-under_specified-000-0006",
+   "model": "assignment_with_constraints",
+   "source_template": "g_scale_column",
+   "label": "ask_relevant",
+   "tried": 12,
+   "valid": 12,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "assignment_with_constraints-under_specified-000-0007",
+   "model": "assignment_with_constraints",
+   "source_template": "g_floor_measure_scope",
+   "label": "ask_relevant",
+   "tried": 7,
+   "valid": 7,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "assignment_with_constraints-under_specified-000-0008",
+   "model": "assignment_with_constraints",
+   "source_template": "g_floor_measure_scope",
+   "label": "ask_relevant",
+   "tried": 12,
+   "valid": 12,
+   "matching": 1,
+   "robust": null
+  },
+  {
+   "id": "assignment_with_constraints-under_specified-000-0009",
+   "model": "assignment_with_constraints",
+   "source_template": "g_scale_all_rows",
+   "label": "ask_relevant",
+   "tried": 6,
+   "valid": 6,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "assignment_with_constraints-under_specified-000-0010",
+   "model": "assignment_with_constraints",
+   "source_template": "g_set_column",
+   "label": "ask_relevant",
+   "tried": 1,
+   "valid": 1,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "assignment_with_constraints-under_specified-000-0011",
+   "model": "assignment_with_constraints",
+   "source_template": "g_scale_all_rows",
+   "label": "ask_relevant",
+   "tried": 6,
+   "valid": 6,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "assignment_with_constraints-under_specified-000-0012",
+   "model": "assignment_with_constraints",
+   "source_template": "g_scale_all_rows",
+   "label": "ask_relevant",
+   "tried": 6,
+   "valid": 6,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "assignment_with_constraints-under_specified-000-0013",
+   "model": "assignment_with_constraints",
+   "source_template": "g_floor_measure_scope",
+   "label": "ask_relevant",
+   "tried": 7,
+   "valid": 7,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "assignment_with_constraints-under_specified-000-0014",
+   "model": "assignment_with_constraints",
+   "source_template": "g_scale_column",
+   "label": "twin",
+   "tried": 6,
+   "valid": 6,
+   "matching": 6,
+   "robust": true
+  },
+  {
+   "id": "assignment_with_constraints-under_specified-000-0015",
+   "model": "assignment_with_constraints",
+   "source_template": "g_scale_all_rows",
+   "label": "ask_relevant",
+   "tried": 6,
+   "valid": 6,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "assignment_with_constraints-under_specified-000-0016",
+   "model": "assignment_with_constraints",
+   "source_template": "g_set_column",
+   "label": "ask_relevant",
+   "tried": 1,
+   "valid": 1,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "assignment_with_constraints-under_specified-000-0017",
+   "model": "assignment_with_constraints",
+   "source_template": "g_set_column",
+   "label": "ask_relevant",
+   "tried": 12,
+   "valid": 12,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "assignment_with_constraints-under_specified-000-0018",
+   "model": "assignment_with_constraints",
+   "source_template": "g_scale_column",
+   "label": "ask_relevant",
+   "tried": 11,
+   "valid": 11,
+   "matching": 5,
+   "robust": null
+  },
+  {
+   "id": "assignment_with_constraints-under_specified-000-0019",
+   "model": "assignment_with_constraints",
+   "source_template": "g_set_column",
+   "label": "ask_relevant",
+   "tried": 1,
+   "valid": 1,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "battery_scheduling-under_specified-000-0000",
+   "model": "battery_scheduling",
+   "source_template": "g_param",
+   "label": "ask_relevant",
+   "tried": 6,
+   "valid": 4,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "battery_scheduling-under_specified-000-0001",
+   "model": "battery_scheduling",
+   "source_template": "g_cap_measure_total",
+   "label": "ask_relevant",
+   "tried": 6,
+   "valid": 6,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "battery_scheduling-under_specified-000-0002",
+   "model": "battery_scheduling",
+   "source_template": "g_scale_all_rows",
+   "label": "ask_relevant",
+   "tried": 6,
+   "valid": 6,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "battery_scheduling-under_specified-000-0003",
+   "model": "battery_scheduling",
+   "source_template": "g_cap_measure_total",
+   "label": "ask_relevant",
+   "tried": 6,
+   "valid": 6,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "battery_scheduling-under_specified-000-0004",
+   "model": "battery_scheduling",
+   "source_template": "g_scale_column",
+   "label": "ask_relevant",
+   "tried": 6,
+   "valid": 6,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "battery_scheduling-under_specified-000-0005",
+   "model": "battery_scheduling",
+   "source_template": "g_cap_measure_total",
+   "label": "ask_relevant",
+   "tried": 6,
+   "valid": 6,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "battery_scheduling-under_specified-000-0006",
+   "model": "battery_scheduling",
+   "source_template": "g_cap_measure_scope",
+   "label": "ask_relevant",
+   "tried": 12,
+   "valid": 12,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "battery_scheduling-under_specified-000-0007",
+   "model": "battery_scheduling",
+   "source_template": "g_cap_measure_scope",
+   "label": "ask_relevant",
+   "tried": 12,
+   "valid": 12,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "battery_scheduling-under_specified-000-0008",
+   "model": "battery_scheduling",
+   "source_template": "g_cap_measure_total",
+   "label": "ask_relevant",
+   "tried": 6,
+   "valid": 6,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "battery_scheduling-under_specified-000-0009",
+   "model": "battery_scheduling",
+   "source_template": "g_scale_column",
+   "label": "ask_relevant",
+   "tried": 6,
+   "valid": 6,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "battery_scheduling-under_specified-000-0010",
+   "model": "battery_scheduling",
+   "source_template": "g_set_column",
+   "label": "ask_relevant",
+   "tried": 6,
+   "valid": 6,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "battery_scheduling-under_specified-000-0011",
+   "model": "battery_scheduling",
+   "source_template": "g_scale_all_rows",
+   "label": "ask_relevant",
+   "tried": 6,
+   "valid": 6,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "battery_scheduling-under_specified-000-0012",
+   "model": "battery_scheduling",
+   "source_template": "g_param",
+   "label": "ask_relevant",
+   "tried": 5,
+   "valid": 5,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "battery_scheduling-under_specified-000-0013",
+   "model": "battery_scheduling",
+   "source_template": "g_cap_measure_total",
+   "label": "ask_relevant",
+   "tried": 6,
+   "valid": 6,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "battery_scheduling-under_specified-000-0014",
+   "model": "battery_scheduling",
+   "source_template": "g_scale_all_rows",
+   "label": "ask_relevant",
+   "tried": 6,
+   "valid": 6,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "battery_scheduling-under_specified-000-0015",
+   "model": "battery_scheduling",
+   "source_template": "g_cap_measure_scope",
+   "label": "ask_relevant",
+   "tried": 12,
+   "valid": 12,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "battery_scheduling-under_specified-000-0016",
+   "model": "battery_scheduling",
+   "source_template": "g_floor_measure_scope",
+   "label": "ask_relevant",
+   "tried": 12,
+   "valid": 12,
+   "matching": 1,
+   "robust": null
+  },
+  {
+   "id": "battery_scheduling-under_specified-000-0017",
+   "model": "battery_scheduling",
+   "source_template": "g_cap_measure_total",
+   "label": "ask_relevant",
+   "tried": 6,
+   "valid": 6,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "battery_scheduling-under_specified-000-0018",
+   "model": "battery_scheduling",
+   "source_template": "g_param",
+   "label": "ask_relevant",
+   "tried": 6,
+   "valid": 6,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "battery_scheduling-under_specified-000-0019",
+   "model": "battery_scheduling",
+   "source_template": "g_set_column",
+   "label": "ask_relevant",
+   "tried": 12,
+   "valid": 12,
+   "matching": 3,
+   "robust": null
+  },
+  {
+   "id": "bin_packing-under_specified-000-0000",
+   "model": "bin_packing",
+   "source_template": "g_scale_column",
+   "label": "ask_relevant",
+   "tried": 6,
+   "valid": 6,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "bin_packing-under_specified-000-0001",
+   "model": "bin_packing",
+   "source_template": "g_set_column",
+   "label": "ask_relevant",
+   "tried": 12,
+   "valid": 12,
+   "matching": 10,
+   "robust": null
+  },
+  {
+   "id": "bin_packing-under_specified-000-0002",
+   "model": "bin_packing",
+   "source_template": "g_scale_all_rows",
+   "label": "ask_relevant",
+   "tried": 6,
+   "valid": 6,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "bin_packing-under_specified-000-0003",
+   "model": "bin_packing",
+   "source_template": "g_add_row",
+   "label": "ask_relevant",
+   "tried": 6,
+   "valid": 6,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "bin_packing-under_specified-000-0004",
+   "model": "bin_packing",
+   "source_template": "g_set_column",
+   "label": "ask_relevant",
+   "tried": 12,
+   "valid": 12,
+   "matching": 1,
+   "robust": null
+  },
+  {
+   "id": "bin_packing-under_specified-000-0005",
+   "model": "bin_packing",
+   "source_template": "g_add_row",
+   "label": "ask_relevant",
+   "tried": 6,
+   "valid": 6,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "bin_packing-under_specified-000-0006",
+   "model": "bin_packing",
+   "source_template": "g_set_column",
+   "label": "ask_relevant",
+   "tried": 6,
+   "valid": 6,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "bin_packing-under_specified-000-0007",
+   "model": "bin_packing",
+   "source_template": "g_set_column",
+   "label": "ask_relevant",
+   "tried": 6,
+   "valid": 6,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "bin_packing-under_specified-000-0008",
+   "model": "bin_packing",
+   "source_template": "g_remove_row",
+   "label": "ask_relevant",
+   "tried": 10,
+   "valid": 10,
+   "matching": 2,
+   "robust": null
+  },
+  {
+   "id": "bin_packing-under_specified-000-0009",
+   "model": "bin_packing",
+   "source_template": "g_set_column",
+   "label": "ask_relevant",
+   "tried": 5,
+   "valid": 5,
+   "matching": 3,
+   "robust": null
+  },
+  {
+   "id": "bin_packing-under_specified-000-0010",
+   "model": "bin_packing",
+   "source_template": "g_remove_row",
+   "label": "ask_relevant",
+   "tried": 10,
+   "valid": 10,
+   "matching": 1,
+   "robust": null
+  },
+  {
+   "id": "bin_packing-under_specified-000-0011",
+   "model": "bin_packing",
+   "source_template": "g_scale_all_rows",
+   "label": "ask_relevant",
+   "tried": 6,
+   "valid": 6,
+   "matching": 2,
+   "robust": null
+  },
+  {
+   "id": "bin_packing-under_specified-000-0012",
+   "model": "bin_packing",
+   "source_template": "g_set_column",
+   "label": "ask_relevant",
+   "tried": 6,
+   "valid": 6,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "bin_packing-under_specified-000-0013",
+   "model": "bin_packing",
+   "source_template": "g_scale_column",
+   "label": "ask_relevant",
+   "tried": 6,
+   "valid": 6,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "bin_packing-under_specified-000-0014",
+   "model": "bin_packing",
+   "source_template": "g_add_row",
+   "label": "ask_relevant",
+   "tried": 6,
+   "valid": 6,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "bin_packing-under_specified-000-0015",
+   "model": "bin_packing",
+   "source_template": "g_scale_column",
+   "label": "ask_relevant",
+   "tried": 12,
+   "valid": 12,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "bin_packing-under_specified-000-0016",
+   "model": "bin_packing",
+   "source_template": "g_set_column",
+   "label": "ask_relevant",
+   "tried": 12,
+   "valid": 12,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "bin_packing-under_specified-000-0017",
+   "model": "bin_packing",
+   "source_template": "g_set_column",
+   "label": "ask_relevant",
+   "tried": 5,
+   "valid": 5,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "bin_packing-under_specified-000-0018",
+   "model": "bin_packing",
+   "source_template": "g_scale_column",
+   "label": "ask_relevant",
+   "tried": 12,
+   "valid": 12,
+   "matching": 1,
+   "robust": null
+  },
+  {
+   "id": "bin_packing-under_specified-000-0019",
+   "model": "bin_packing",
+   "source_template": "g_set_column",
+   "label": "ask_relevant",
+   "tried": 6,
+   "valid": 6,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "car_rental-under_specified-000-0000",
+   "model": "car_rental",
+   "source_template": "g_cap_measure_scope",
+   "label": "ask_relevant",
+   "tried": 9,
+   "valid": 9,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "car_rental-under_specified-000-0001",
+   "model": "car_rental",
+   "source_template": "g_param",
+   "label": "ask_relevant",
+   "tried": 6,
+   "valid": 6,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "car_rental-under_specified-000-0002",
+   "model": "car_rental",
+   "source_template": "g_cap_measure_total",
+   "label": "ask_relevant",
+   "tried": 6,
+   "valid": 6,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "car_rental-under_specified-000-0003",
+   "model": "car_rental",
+   "source_template": "g_param",
+   "label": "ask_relevant",
+   "tried": 5,
+   "valid": 5,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "car_rental-under_specified-000-0004",
+   "model": "car_rental",
+   "source_template": "g_floor_measure_scope",
+   "label": "ask_relevant",
+   "tried": 11,
+   "valid": 11,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "car_rental-under_specified-000-0005",
+   "model": "car_rental",
+   "source_template": "g_cap_measure_total",
+   "label": "ask_relevant",
+   "tried": 6,
+   "valid": 6,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "car_rental-under_specified-000-0006",
+   "model": "car_rental",
+   "source_template": "g_cap_measure_scope",
+   "label": "ask_relevant",
+   "tried": 9,
+   "valid": 9,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "car_rental-under_specified-000-0007",
+   "model": "car_rental",
+   "source_template": "g_scale_column",
+   "label": "ask_relevant",
+   "tried": 12,
+   "valid": 12,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "car_rental-under_specified-000-0008",
+   "model": "car_rental",
+   "source_template": "g_cap_measure_total",
+   "label": "ask_relevant",
+   "tried": 6,
+   "valid": 6,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "car_rental-under_specified-000-0009",
+   "model": "car_rental",
+   "source_template": "g_scale_column",
+   "label": "ask_relevant",
+   "tried": 6,
+   "valid": 6,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "car_rental-under_specified-000-0010",
+   "model": "car_rental",
+   "source_template": "g_set_column",
+   "label": "ask_relevant",
+   "tried": 12,
+   "valid": 12,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "car_rental-under_specified-000-0011",
+   "model": "car_rental",
+   "source_template": "g_scale_all_rows",
+   "label": "ask_relevant",
+   "tried": 6,
+   "valid": 6,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "car_rental-under_specified-000-0012",
+   "model": "car_rental",
+   "source_template": "g_scale_all_rows",
+   "label": "ask_relevant",
+   "tried": 6,
+   "valid": 6,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "car_rental-under_specified-000-0013",
+   "model": "car_rental",
+   "source_template": "g_scale_all_rows",
+   "label": "ask_relevant",
+   "tried": 6,
+   "valid": 6,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "car_rental-under_specified-000-0014",
+   "model": "car_rental",
+   "source_template": "g_floor_measure_scope",
+   "label": "ask_relevant",
+   "tried": 9,
+   "valid": 9,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "car_rental-under_specified-000-0015",
+   "model": "car_rental",
+   "source_template": "g_cap_measure_scope",
+   "label": "ask_relevant",
+   "tried": 9,
+   "valid": 9,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "car_rental-under_specified-000-0016",
+   "model": "car_rental",
+   "source_template": "g_floor_measure_scope",
+   "label": "ask_relevant",
+   "tried": 9,
+   "valid": 9,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "car_rental-under_specified-000-0017",
+   "model": "car_rental",
+   "source_template": "g_scale_column",
+   "label": "ask_relevant",
+   "tried": 6,
+   "valid": 6,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "car_rental-under_specified-000-0018",
+   "model": "car_rental",
+   "source_template": "g_cap_measure_total",
+   "label": "ask_relevant",
+   "tried": 6,
+   "valid": 6,
+   "matching": 2,
+   "robust": null
+  },
+  {
+   "id": "car_rental-under_specified-000-0019",
+   "model": "car_rental",
+   "source_template": "g_set_column",
+   "label": "ask_relevant",
+   "tried": 6,
+   "valid": 6,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "car_rental_2-under_specified-000-0000",
+   "model": "car_rental_2",
+   "source_template": "g_cap_measure_scope",
+   "label": "ask_relevant",
+   "tried": 9,
+   "valid": 9,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "car_rental_2-under_specified-000-0001",
+   "model": "car_rental_2",
+   "source_template": "g_param",
+   "label": "ask_relevant",
+   "tried": 6,
+   "valid": 6,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "car_rental_2-under_specified-000-0002",
+   "model": "car_rental_2",
+   "source_template": "g_scale_all_rows",
+   "label": "ask_relevant",
+   "tried": 6,
+   "valid": 6,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "car_rental_2-under_specified-000-0003",
+   "model": "car_rental_2",
+   "source_template": "g_param",
+   "label": "ask_relevant",
+   "tried": 6,
+   "valid": 6,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "car_rental_2-under_specified-000-0004",
+   "model": "car_rental_2",
+   "source_template": "g_cap_measure_scope",
+   "label": "ask_relevant",
+   "tried": 9,
+   "valid": 9,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "car_rental_2-under_specified-000-0005",
+   "model": "car_rental_2",
+   "source_template": "g_floor_measure_scope",
+   "label": "ask_relevant",
+   "tried": 11,
+   "valid": 11,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "car_rental_2-under_specified-000-0006",
+   "model": "car_rental_2",
+   "source_template": "g_cap_measure_total",
+   "label": "ask_relevant",
+   "tried": 6,
+   "valid": 6,
+   "matching": 2,
+   "robust": null
+  },
+  {
+   "id": "car_rental_2-under_specified-000-0007",
+   "model": "car_rental_2",
+   "source_template": "g_floor_measure_scope",
+   "label": "ask_relevant",
+   "tried": 9,
+   "valid": 9,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "car_rental_2-under_specified-000-0008",
+   "model": "car_rental_2",
+   "source_template": "g_cap_measure_total",
+   "label": "ask_relevant",
+   "tried": 6,
+   "valid": 6,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "car_rental_2-under_specified-000-0009",
+   "model": "car_rental_2",
+   "source_template": "g_scale_column",
+   "label": "ask_relevant",
+   "tried": 6,
+   "valid": 6,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "car_rental_2-under_specified-000-0010",
+   "model": "car_rental_2",
+   "source_template": "g_floor_measure_scope",
+   "label": "ask_relevant",
+   "tried": 11,
+   "valid": 11,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "car_rental_2-under_specified-000-0011",
+   "model": "car_rental_2",
+   "source_template": "g_scale_all_rows",
+   "label": "ask_relevant",
+   "tried": 6,
+   "valid": 6,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "car_rental_2-under_specified-000-0012",
+   "model": "car_rental_2",
+   "source_template": "g_param",
+   "label": "ask_relevant",
+   "tried": 6,
+   "valid": 6,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "car_rental_2-under_specified-000-0013",
+   "model": "car_rental_2",
+   "source_template": "g_set_column",
+   "label": "ask_relevant",
+   "tried": 6,
+   "valid": 6,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "car_rental_2-under_specified-000-0014",
+   "model": "car_rental_2",
+   "source_template": "g_scale_all_rows",
+   "label": "ask_relevant",
+   "tried": 6,
+   "valid": 6,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "car_rental_2-under_specified-000-0015",
+   "model": "car_rental_2",
+   "source_template": "g_cap_measure_scope",
+   "label": "ask_relevant",
+   "tried": 11,
+   "valid": 11,
+   "matching": 4,
+   "robust": null
+  },
+  {
+   "id": "car_rental_2-under_specified-000-0016",
+   "model": "car_rental_2",
+   "source_template": "g_scale_all_rows",
+   "label": "ask_relevant",
+   "tried": 6,
+   "valid": 6,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "car_rental_2-under_specified-000-0017",
+   "model": "car_rental_2",
+   "source_template": "g_cap_measure_total",
+   "label": "ask_relevant",
+   "tried": 6,
+   "valid": 6,
+   "matching": 1,
+   "robust": null
+  },
+  {
+   "id": "car_rental_2-under_specified-000-0018",
+   "model": "car_rental_2",
+   "source_template": "g_scale_all_rows",
+   "label": "ask_relevant",
+   "tried": 6,
+   "valid": 6,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "car_rental_2-under_specified-000-0019",
+   "model": "car_rental_2",
+   "source_template": "g_cap_measure_scope",
+   "label": "ask_relevant",
+   "tried": 11,
+   "valid": 11,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "covid19_facility_location-under_specified-000-0000",
+   "model": "covid19_facility_location",
+   "source_template": "g_cap_measure_scope",
+   "label": "ask_relevant",
+   "tried": 12,
+   "valid": 12,
+   "matching": 3,
+   "robust": null
+  },
+  {
+   "id": "covid19_facility_location-under_specified-000-0001",
+   "model": "covid19_facility_location",
+   "source_template": "g_set_column",
+   "label": "ask_relevant",
+   "tried": 6,
+   "valid": 6,
+   "matching": 3,
+   "robust": null
+  },
+  {
+   "id": "covid19_facility_location-under_specified-000-0002",
+   "model": "covid19_facility_location",
+   "source_template": "g_scale_all_rows",
+   "label": "ask_relevant",
+   "tried": 6,
+   "valid": 6,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "covid19_facility_location-under_specified-000-0003",
+   "model": "covid19_facility_location",
+   "source_template": "g_param",
+   "label": "ask_relevant",
+   "tried": 6,
+   "valid": 6,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "covid19_facility_location-under_specified-000-0004",
+   "model": "covid19_facility_location",
+   "source_template": "g_remove_row",
+   "label": "ask_relevant",
+   "tried": 8,
+   "valid": 8,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "covid19_facility_location-under_specified-000-0005",
+   "model": "covid19_facility_location",
+   "source_template": "g_scale_column",
+   "label": "ask_relevant",
+   "tried": 6,
+   "valid": 6,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "covid19_facility_location-under_specified-000-0006",
+   "model": "covid19_facility_location",
+   "source_template": "g_cap_measure_total",
+   "label": "ask_relevant",
+   "tried": 1,
+   "valid": 1,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "covid19_facility_location-under_specified-000-0007",
+   "model": "covid19_facility_location",
+   "source_template": "g_remove_row",
+   "label": "ask_relevant",
+   "tried": 12,
+   "valid": 12,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "covid19_facility_location-under_specified-000-0008",
+   "model": "covid19_facility_location",
+   "source_template": "g_set_column",
+   "label": "ask_relevant",
+   "tried": 6,
+   "valid": 6,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "covid19_facility_location-under_specified-000-0009",
+   "model": "covid19_facility_location",
+   "source_template": "g_set_column",
+   "label": "ask_relevant",
+   "tried": 6,
+   "valid": 6,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "covid19_facility_location-under_specified-000-0010",
+   "model": "covid19_facility_location",
+   "source_template": "g_set_column",
+   "label": "ask_relevant",
+   "tried": 5,
+   "valid": 5,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "covid19_facility_location-under_specified-000-0011",
+   "model": "covid19_facility_location",
+   "source_template": "g_scale_all_rows",
+   "label": "ask_relevant",
+   "tried": 6,
+   "valid": 6,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "covid19_facility_location-under_specified-000-0012",
+   "model": "covid19_facility_location",
+   "source_template": "g_remove_row",
+   "label": "ask_relevant",
+   "tried": 8,
+   "valid": 8,
+   "matching": 1,
+   "robust": null
+  },
+  {
+   "id": "covid19_facility_location-under_specified-000-0013",
+   "model": "covid19_facility_location",
+   "source_template": "g_add_row",
+   "label": "ask_relevant",
+   "tried": 6,
+   "valid": 6,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "covid19_facility_location-under_specified-000-0014",
+   "model": "covid19_facility_location",
+   "source_template": "g_add_row",
+   "label": "ask_relevant",
+   "tried": 6,
+   "valid": 6,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "covid19_facility_location-under_specified-000-0015",
+   "model": "covid19_facility_location",
+   "source_template": "g_scale_column",
+   "label": "ask_relevant",
+   "tried": 6,
+   "valid": 6,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "covid19_facility_location-under_specified-000-0016",
+   "model": "covid19_facility_location",
+   "source_template": "g_set_column",
+   "label": "ask_relevant",
+   "tried": 5,
+   "valid": 5,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "covid19_facility_location-under_specified-000-0017",
+   "model": "covid19_facility_location",
+   "source_template": "g_add_row",
+   "label": "ask_relevant",
+   "tried": 6,
+   "valid": 6,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "covid19_facility_location-under_specified-000-0018",
+   "model": "covid19_facility_location",
+   "source_template": "g_scale_column",
+   "label": "ask_relevant",
+   "tried": 12,
+   "valid": 12,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "covid19_facility_location-under_specified-000-0019",
+   "model": "covid19_facility_location",
+   "source_template": "g_scale_column",
+   "label": "ask_relevant",
+   "tried": 6,
+   "valid": 6,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "drone_network-under_specified-000-0000",
+   "model": "drone_network",
+   "source_template": "g_floor_measure_scope",
+   "label": "ask_relevant",
+   "tried": 12,
+   "valid": 12,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "drone_network-under_specified-000-0001",
+   "model": "drone_network",
+   "source_template": "g_set_column",
+   "label": "ask_relevant",
+   "tried": 12,
+   "valid": 12,
+   "matching": 1,
+   "robust": null
+  },
+  {
+   "id": "drone_network-under_specified-000-0002",
+   "model": "drone_network",
+   "source_template": "g_scale_all_rows",
+   "label": "ask_relevant",
+   "tried": 6,
+   "valid": 6,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "drone_network-under_specified-000-0003",
+   "model": "drone_network",
+   "source_template": "g_param",
+   "label": "ask_relevant",
+   "tried": 6,
+   "valid": 6,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "drone_network-under_specified-000-0004",
+   "model": "drone_network",
+   "source_template": "g_set_column",
+   "label": "ask_relevant",
+   "tried": 1,
+   "valid": 1,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "drone_network-under_specified-000-0005",
+   "model": "drone_network",
+   "source_template": "g_scale_column",
+   "label": "ask_relevant",
+   "tried": 6,
+   "valid": 6,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "drone_network-under_specified-000-0006",
+   "model": "drone_network",
+   "source_template": "g_cap_measure_scope",
+   "label": "ask_relevant",
+   "tried": 12,
+   "valid": 12,
+   "matching": 1,
+   "robust": null
+  },
+  {
+   "id": "drone_network-under_specified-000-0007",
+   "model": "drone_network",
+   "source_template": "g_floor_measure_scope",
+   "label": "ask_relevant",
+   "tried": 12,
+   "valid": 12,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "drone_network-under_specified-000-0008",
+   "model": "drone_network",
+   "source_template": "g_cap_measure_total",
+   "label": "ask_relevant",
+   "tried": 2,
+   "valid": 2,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "drone_network-under_specified-000-0009",
+   "model": "drone_network",
+   "source_template": "g_set_column",
+   "label": "ask_relevant",
+   "tried": 12,
+   "valid": 12,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "drone_network-under_specified-000-0010",
+   "model": "drone_network",
+   "source_template": "g_set_column",
+   "label": "ask_relevant",
+   "tried": 2,
+   "valid": 2,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "drone_network-under_specified-000-0011",
+   "model": "drone_network",
+   "source_template": "g_scale_all_rows",
+   "label": "ask_relevant",
+   "tried": 6,
+   "valid": 6,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "drone_network-under_specified-000-0012",
+   "model": "drone_network",
+   "source_template": "g_param",
+   "label": "ask_relevant",
+   "tried": 6,
+   "valid": 6,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "drone_network-under_specified-000-0013",
+   "model": "drone_network",
+   "source_template": "g_scale_all_rows",
+   "label": "ask_relevant",
+   "tried": 6,
+   "valid": 6,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "drone_network-under_specified-000-0014",
+   "model": "drone_network",
+   "source_template": "g_scale_all_rows",
+   "label": "ask_relevant",
+   "tried": 6,
+   "valid": 6,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "drone_network-under_specified-000-0015",
+   "model": "drone_network",
+   "source_template": "g_cap_measure_scope",
+   "label": "ask_relevant",
+   "tried": 12,
+   "valid": 12,
+   "matching": 1,
+   "robust": null
+  },
+  {
+   "id": "drone_network-under_specified-000-0016",
+   "model": "drone_network",
+   "source_template": "g_floor_measure_scope",
+   "label": "ask_relevant",
+   "tried": 12,
+   "valid": 10,
+   "matching": 1,
+   "robust": null
+  },
+  {
+   "id": "drone_network-under_specified-000-0017",
+   "model": "drone_network",
+   "source_template": "g_floor_measure_scope",
+   "label": "ask_relevant",
+   "tried": 12,
+   "valid": 12,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "drone_network-under_specified-000-0018",
+   "model": "drone_network",
+   "source_template": "g_scale_column",
+   "label": "ask_relevant",
+   "tried": 12,
+   "valid": 12,
+   "matching": 1,
+   "robust": null
+  },
+  {
+   "id": "drone_network-under_specified-000-0019",
+   "model": "drone_network",
+   "source_template": "g_set_column",
+   "label": "ask_relevant",
+   "tried": 1,
+   "valid": 1,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "economic_planning-under_specified-000-0000",
+   "model": "economic_planning",
+   "source_template": "g_cap_measure_scope",
+   "label": "ask_relevant",
+   "tried": 8,
+   "valid": 8,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "economic_planning-under_specified-000-0001",
+   "model": "economic_planning",
+   "source_template": "g_set_column",
+   "label": "ask_relevant",
+   "tried": 6,
+   "valid": 6,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "economic_planning-under_specified-000-0002",
+   "model": "economic_planning",
+   "source_template": "g_floor_measure_scope",
+   "label": "ask_relevant",
+   "tried": 11,
+   "valid": 11,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "economic_planning-under_specified-000-0003",
+   "model": "economic_planning",
+   "source_template": "g_cap_measure_scope",
+   "label": "ask_relevant",
+   "tried": 11,
+   "valid": 11,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "economic_planning-under_specified-000-0004",
+   "model": "economic_planning",
+   "source_template": "g_floor_measure_scope",
+   "label": "ask_relevant",
+   "tried": 8,
+   "valid": 8,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "economic_planning-under_specified-000-0005",
+   "model": "economic_planning",
+   "source_template": "g_scale_column",
+   "label": "ask_relevant",
+   "tried": 6,
+   "valid": 6,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "economic_planning-under_specified-000-0006",
+   "model": "economic_planning",
+   "source_template": "g_floor_measure_scope",
+   "label": "ask_relevant",
+   "tried": 8,
+   "valid": 8,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "economic_planning-under_specified-000-0007",
+   "model": "economic_planning",
+   "source_template": "g_floor_measure_scope",
+   "label": "ask_relevant",
+   "tried": 8,
+   "valid": 8,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "economic_planning-under_specified-000-0008",
+   "model": "economic_planning",
+   "source_template": "g_cap_measure_total",
+   "label": "ask_relevant",
+   "tried": 6,
+   "valid": 6,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "economic_planning-under_specified-000-0009",
+   "model": "economic_planning",
+   "source_template": "g_scale_column",
+   "label": "ask_relevant",
+   "tried": 8,
+   "valid": 8,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "economic_planning-under_specified-000-0010",
+   "model": "economic_planning",
+   "source_template": "g_set_column",
+   "label": "ask_relevant",
+   "tried": 6,
+   "valid": 6,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "economic_planning-under_specified-000-0011",
+   "model": "economic_planning",
+   "source_template": "g_scale_all_rows",
+   "label": "ask_relevant",
+   "tried": 6,
+   "valid": 6,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "economic_planning-under_specified-000-0012",
+   "model": "economic_planning",
+   "source_template": "g_scale_all_rows",
+   "label": "ask_relevant",
+   "tried": 6,
+   "valid": 6,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "economic_planning-under_specified-000-0013",
+   "model": "economic_planning",
+   "source_template": "g_scale_all_rows",
+   "label": "ask_relevant",
+   "tried": 6,
+   "valid": 6,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "economic_planning-under_specified-000-0014",
+   "model": "economic_planning",
+   "source_template": "g_floor_measure_scope",
+   "label": "ask_relevant",
+   "tried": 8,
+   "valid": 8,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "economic_planning-under_specified-000-0015",
+   "model": "economic_planning",
+   "source_template": "g_set_column",
+   "label": "ask_relevant",
+   "tried": 6,
+   "valid": 6,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "economic_planning-under_specified-000-0016",
+   "model": "economic_planning",
+   "source_template": "g_set_column",
+   "label": "ask_relevant",
+   "tried": 12,
+   "valid": 12,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "economic_planning-under_specified-000-0017",
+   "model": "economic_planning",
+   "source_template": "g_cap_measure_total",
+   "label": "ask_relevant",
+   "tried": 6,
+   "valid": 6,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "economic_planning-under_specified-000-0018",
+   "model": "economic_planning",
+   "source_template": "g_scale_column",
+   "label": "ask_relevant",
+   "tried": 8,
+   "valid": 8,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "economic_planning-under_specified-000-0019",
+   "model": "economic_planning",
+   "source_template": "g_cap_measure_scope",
+   "label": "ask_relevant",
+   "tried": 11,
+   "valid": 10,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "factory_planning-under_specified-000-0000",
+   "model": "factory_planning",
+   "source_template": "demand_scale",
+   "label": "ask_relevant",
+   "tried": 6,
+   "valid": 6,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "factory_planning-under_specified-000-0001",
+   "model": "factory_planning",
+   "source_template": "cap_total_store",
+   "label": "ask_relevant",
+   "tried": 6,
+   "valid": 6,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "factory_planning-under_specified-000-0002",
+   "model": "factory_planning",
+   "source_template": "retire",
+   "label": "ask_relevant",
+   "tried": 6,
+   "valid": 6,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "factory_planning-under_specified-000-0003",
+   "model": "factory_planning",
+   "source_template": "demand_scale",
+   "label": "ask_relevant",
+   "tried": 6,
+   "valid": 6,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "factory_planning-under_specified-000-0004",
+   "model": "factory_planning",
+   "source_template": "outage_cancel",
+   "label": "ask_relevant",
+   "tried": 11,
+   "valid": 11,
+   "matching": 2,
+   "robust": null
+  },
+  {
+   "id": "factory_planning-under_specified-000-0005",
+   "model": "factory_planning",
+   "source_template": "install",
+   "label": "ask_relevant",
+   "tried": 10,
+   "valid": 10,
+   "matching": 4,
+   "robust": null
+  },
+  {
+   "id": "factory_planning-under_specified-000-0006",
+   "model": "factory_planning",
+   "source_template": "cap_two_products_month",
+   "label": "ask_relevant",
+   "tried": 11,
+   "valid": 11,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "factory_planning-under_specified-000-0007",
+   "model": "factory_planning",
+   "source_template": "margin_set",
+   "label": "ask_relevant",
+   "tried": 10,
+   "valid": 10,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "factory_planning-under_specified-000-0008",
+   "model": "factory_planning",
+   "source_template": "margin_scale",
+   "label": "ask_relevant",
+   "tried": 6,
+   "valid": 6,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "factory_planning-under_specified-000-0009",
+   "model": "factory_planning",
+   "source_template": "cap_total_make",
+   "label": "ask_relevant",
+   "tried": 12,
+   "valid": 12,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "factory_planning-under_specified-000-0010",
+   "model": "factory_planning",
+   "source_template": "retire",
+   "label": "ask_relevant",
+   "tried": 10,
+   "valid": 10,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "factory_planning-under_specified-000-0011",
+   "model": "factory_planning",
+   "source_template": "cap_total_make",
+   "label": "ask_relevant",
+   "tried": 12,
+   "valid": 12,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "factory_planning-under_specified-000-0012",
+   "model": "factory_planning",
+   "source_template": "cap_make_months",
+   "label": "ask_relevant",
+   "tried": 12,
+   "valid": 12,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "factory_planning-under_specified-000-0013",
+   "model": "factory_planning",
+   "source_template": "outage",
+   "label": "ask_relevant",
+   "tried": 2,
+   "valid": 2,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "factory_planning-under_specified-000-0014",
+   "model": "factory_planning",
+   "source_template": "demand_zero",
+   "label": "ask_relevant",
+   "tried": 6,
+   "valid": 6,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "factory_planning-under_specified-000-0015",
+   "model": "factory_planning",
+   "source_template": "cap_total_store",
+   "label": "ask_relevant",
+   "tried": 6,
+   "valid": 6,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "factory_planning-under_specified-000-0016",
+   "model": "factory_planning",
+   "source_template": "cap_each_month",
+   "label": "ask_relevant",
+   "tried": 12,
+   "valid": 12,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "factory_planning-under_specified-000-0017",
+   "model": "factory_planning",
+   "source_template": "cap_two_products_month",
+   "label": "ask_relevant",
+   "tried": 11,
+   "valid": 11,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "factory_planning-under_specified-000-0018",
+   "model": "factory_planning",
+   "source_template": "cap_store_month",
+   "label": "ask_relevant",
+   "tried": 11,
+   "valid": 11,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "factory_planning-under_specified-000-0019",
+   "model": "factory_planning",
+   "source_template": "demand_scale",
+   "label": "ask_relevant",
+   "tried": 12,
+   "valid": 12,
+   "matching": 3,
+   "robust": null
+  },
+  {
+   "id": "factory_planning_2-under_specified-000-0000",
+   "model": "factory_planning_2",
+   "source_template": "g_cap_measure_scope",
+   "label": "ask_relevant",
+   "tried": 12,
+   "valid": 12,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "factory_planning_2-under_specified-000-0001",
+   "model": "factory_planning_2",
+   "source_template": "g_set_column",
+   "label": "ask_relevant",
+   "tried": 5,
+   "valid": 5,
+   "matching": 2,
+   "robust": null
+  },
+  {
+   "id": "factory_planning_2-under_specified-000-0002",
+   "model": "factory_planning_2",
+   "source_template": "g_scale_all_rows",
+   "label": "ask_relevant",
+   "tried": 6,
+   "valid": 6,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "factory_planning_2-under_specified-000-0003",
+   "model": "factory_planning_2",
+   "source_template": "g_param",
+   "label": "ask_relevant",
+   "tried": 5,
+   "valid": 5,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "factory_planning_2-under_specified-000-0004",
+   "model": "factory_planning_2",
+   "source_template": "g_param",
+   "label": "ask_relevant",
+   "tried": 6,
+   "valid": 6,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "factory_planning_2-under_specified-000-0005",
+   "model": "factory_planning_2",
+   "source_template": "g_scale_column",
+   "label": "ask_relevant",
+   "tried": 6,
+   "valid": 6,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "factory_planning_2-under_specified-000-0006",
+   "model": "factory_planning_2",
+   "source_template": "g_cap_measure_scope",
+   "label": "ask_relevant",
+   "tried": 12,
+   "valid": 12,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "factory_planning_2-under_specified-000-0007",
+   "model": "factory_planning_2",
+   "source_template": "g_cap_measure_scope",
+   "label": "ask_relevant",
+   "tried": 11,
+   "valid": 11,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "factory_planning_2-under_specified-000-0008",
+   "model": "factory_planning_2",
+   "source_template": "g_cap_measure_total",
+   "label": "ask_relevant",
+   "tried": 6,
+   "valid": 6,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "factory_planning_2-under_specified-000-0009",
+   "model": "factory_planning_2",
+   "source_template": "g_scale_column",
+   "label": "ask_relevant",
+   "tried": 12,
+   "valid": 12,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "factory_planning_2-under_specified-000-0010",
+   "model": "factory_planning_2",
+   "source_template": "g_cap_measure_scope",
+   "label": "ask_relevant",
+   "tried": 11,
+   "valid": 11,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "factory_planning_2-under_specified-000-0011",
+   "model": "factory_planning_2",
+   "source_template": "g_scale_all_rows",
+   "label": "ask_relevant",
+   "tried": 6,
+   "valid": 6,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "factory_planning_2-under_specified-000-0012",
+   "model": "factory_planning_2",
+   "source_template": "g_param",
+   "label": "ask_relevant",
+   "tried": 6,
+   "valid": 6,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "factory_planning_2-under_specified-000-0013",
+   "model": "factory_planning_2",
+   "source_template": "g_param",
+   "label": "ask_relevant",
+   "tried": 6,
+   "valid": 6,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "factory_planning_2-under_specified-000-0014",
+   "model": "factory_planning_2",
+   "source_template": "g_param",
+   "label": "ask_relevant",
+   "tried": 6,
+   "valid": 6,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "factory_planning_2-under_specified-000-0015",
+   "model": "factory_planning_2",
+   "source_template": "g_scale_all_rows",
+   "label": "ask_relevant",
+   "tried": 6,
+   "valid": 6,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "factory_planning_2-under_specified-000-0016",
+   "model": "factory_planning_2",
+   "source_template": "g_floor_measure_scope",
+   "label": "ask_relevant",
+   "tried": 11,
+   "valid": 11,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "factory_planning_2-under_specified-000-0017",
+   "model": "factory_planning_2",
+   "source_template": "g_param",
+   "label": "ask_relevant",
+   "tried": 5,
+   "valid": 5,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "factory_planning_2-under_specified-000-0018",
+   "model": "factory_planning_2",
+   "source_template": "g_scale_column",
+   "label": "ask_relevant",
+   "tried": 6,
+   "valid": 6,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "factory_planning_2-under_specified-000-0019",
+   "model": "factory_planning_2",
+   "source_template": "g_scale_column",
+   "label": "ask_relevant",
+   "tried": 12,
+   "valid": 12,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "fantasy_basketball-under_specified-000-0000",
+   "model": "fantasy_basketball",
+   "source_template": "g_scale_column",
+   "label": "ask_relevant",
+   "tried": 12,
+   "valid": 12,
+   "matching": 4,
+   "robust": null
+  },
+  {
+   "id": "fantasy_basketball-under_specified-000-0001",
+   "model": "fantasy_basketball",
+   "source_template": "g_set_column",
+   "label": "ask_relevant",
+   "tried": 6,
+   "valid": 6,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "fantasy_basketball-under_specified-000-0002",
+   "model": "fantasy_basketball",
+   "source_template": "g_scale_all_rows",
+   "label": "ask_relevant",
+   "tried": 6,
+   "valid": 6,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "fantasy_basketball-under_specified-000-0003",
+   "model": "fantasy_basketball",
+   "source_template": "g_param",
+   "label": "ask_relevant",
+   "tried": 6,
+   "valid": 6,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "fantasy_basketball-under_specified-000-0004",
+   "model": "fantasy_basketball",
+   "source_template": "g_set_column",
+   "label": "ask_relevant",
+   "tried": 6,
+   "valid": 6,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "fantasy_basketball-under_specified-000-0005",
+   "model": "fantasy_basketball",
+   "source_template": "g_param",
+   "label": "ask_relevant",
+   "tried": 6,
+   "valid": 6,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "fantasy_basketball-under_specified-000-0006",
+   "model": "fantasy_basketball",
+   "source_template": "g_set_column",
+   "label": "ask_relevant",
+   "tried": 6,
+   "valid": 6,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "fantasy_basketball-under_specified-000-0007",
+   "model": "fantasy_basketball",
+   "source_template": "g_scale_all_rows",
+   "label": "ask_relevant",
+   "tried": 6,
+   "valid": 6,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "fantasy_basketball-under_specified-000-0008",
+   "model": "fantasy_basketball",
+   "source_template": "g_scale_all_rows",
+   "label": "ask_relevant",
+   "tried": 6,
+   "valid": 6,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "fantasy_basketball-under_specified-000-0009",
+   "model": "fantasy_basketball",
+   "source_template": "g_param",
+   "label": "ask_relevant",
+   "tried": 5,
+   "valid": 5,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "fantasy_basketball-under_specified-000-0010",
+   "model": "fantasy_basketball",
+   "source_template": "g_set_column",
+   "label": "ask_relevant",
+   "tried": 6,
+   "valid": 6,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "fantasy_basketball-under_specified-000-0011",
+   "model": "fantasy_basketball",
+   "source_template": "g_scale_all_rows",
+   "label": "ask_relevant",
+   "tried": 6,
+   "valid": 6,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "fantasy_basketball-under_specified-000-0012",
+   "model": "fantasy_basketball",
+   "source_template": "g_param",
+   "label": "ask_relevant",
+   "tried": 6,
+   "valid": 6,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "fantasy_basketball-under_specified-000-0013",
+   "model": "fantasy_basketball",
+   "source_template": "g_set_column",
+   "label": "ask_relevant",
+   "tried": 12,
+   "valid": 12,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "fantasy_basketball-under_specified-000-0014",
+   "model": "fantasy_basketball",
+   "source_template": "g_param",
+   "label": "ask_relevant",
+   "tried": 6,
+   "valid": 6,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "fantasy_basketball-under_specified-000-0015",
+   "model": "fantasy_basketball",
+   "source_template": "g_scale_all_rows",
+   "label": "ask_relevant",
+   "tried": 6,
+   "valid": 6,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "fantasy_basketball-under_specified-000-0016",
+   "model": "fantasy_basketball",
+   "source_template": "g_scale_all_rows",
+   "label": "ask_relevant",
+   "tried": 6,
+   "valid": 6,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "fantasy_basketball-under_specified-000-0017",
+   "model": "fantasy_basketball",
+   "source_template": "g_param",
+   "label": "ask_relevant",
+   "tried": 6,
+   "valid": 6,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "fantasy_basketball-under_specified-000-0018",
+   "model": "fantasy_basketball",
+   "source_template": "g_scale_column",
+   "label": "ask_relevant",
+   "tried": 12,
+   "valid": 12,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "fantasy_basketball-under_specified-000-0019",
+   "model": "fantasy_basketball",
+   "source_template": "g_set_column",
+   "label": "ask_relevant",
+   "tried": 12,
+   "valid": 12,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "farm_planning-under_specified-000-0000",
+   "model": "farm_planning",
+   "source_template": "g_scale_column",
+   "label": "ask_relevant",
+   "tried": 9,
+   "valid": 9,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "farm_planning-under_specified-000-0001",
+   "model": "farm_planning",
+   "source_template": "g_set_column",
+   "label": "ask_relevant",
+   "tried": 6,
+   "valid": 6,
+   "matching": 4,
+   "robust": null
+  },
+  {
+   "id": "farm_planning-under_specified-000-0002",
+   "model": "farm_planning",
+   "source_template": "g_floor_measure_scope",
+   "label": "ask_relevant",
+   "tried": 10,
+   "valid": 10,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "farm_planning-under_specified-000-0003",
+   "model": "farm_planning",
+   "source_template": "g_remove_row",
+   "label": "ask_relevant",
+   "tried": 3,
+   "valid": 3,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "farm_planning-under_specified-000-0004",
+   "model": "farm_planning",
+   "source_template": "g_remove_row",
+   "label": "ask_relevant",
+   "tried": 3,
+   "valid": 3,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "farm_planning-under_specified-000-0005",
+   "model": "farm_planning",
+   "source_template": "g_floor_measure_scope",
+   "label": "ask_relevant",
+   "tried": 10,
+   "valid": 10,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "farm_planning-under_specified-000-0006",
+   "model": "farm_planning",
+   "source_template": "g_cap_measure_total",
+   "label": "ask_relevant",
+   "tried": 6,
+   "valid": 6,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "farm_planning-under_specified-000-0007",
+   "model": "farm_planning",
+   "source_template": "g_cap_measure_scope",
+   "label": "ask_relevant",
+   "tried": 10,
+   "valid": 10,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "farm_planning-under_specified-000-0008",
+   "model": "farm_planning",
+   "source_template": "g_cap_measure_total",
+   "label": "ask_relevant",
+   "tried": 6,
+   "valid": 6,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "farm_planning-under_specified-000-0009",
+   "model": "farm_planning",
+   "source_template": "g_scale_column",
+   "label": "ask_relevant",
+   "tried": 6,
+   "valid": 6,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "farm_planning-under_specified-000-0010",
+   "model": "farm_planning",
+   "source_template": "g_set_column",
+   "label": "ask_relevant",
+   "tried": 6,
+   "valid": 6,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "farm_planning-under_specified-000-0011",
+   "model": "farm_planning",
+   "source_template": "g_scale_all_rows",
+   "label": "ask_relevant",
+   "tried": 6,
+   "valid": 6,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "farm_planning-under_specified-000-0012",
+   "model": "farm_planning",
+   "source_template": "g_floor_measure_scope",
+   "label": "ask_relevant",
+   "tried": 10,
+   "valid": 10,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "farm_planning-under_specified-000-0013",
+   "model": "farm_planning",
+   "source_template": "g_cap_measure_total",
+   "label": "ask_relevant",
+   "tried": 6,
+   "valid": 6,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "farm_planning-under_specified-000-0014",
+   "model": "farm_planning",
+   "source_template": "g_floor_measure_scope",
+   "label": "ask_relevant",
+   "tried": 10,
+   "valid": 10,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "farm_planning-under_specified-000-0015",
+   "model": "farm_planning",
+   "source_template": "g_set_column",
+   "label": "ask_relevant",
+   "tried": 6,
+   "valid": 6,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "farm_planning-under_specified-000-0016",
+   "model": "farm_planning",
+   "source_template": "g_floor_measure_scope",
+   "label": "ask_relevant",
+   "tried": 10,
+   "valid": 10,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "farm_planning-under_specified-000-0017",
+   "model": "farm_planning",
+   "source_template": "g_cap_measure_total",
+   "label": "ask_relevant",
+   "tried": 6,
+   "valid": 6,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "farm_planning-under_specified-000-0018",
+   "model": "farm_planning",
+   "source_template": "g_set_column",
+   "label": "ask_relevant",
+   "tried": 5,
+   "valid": 5,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "farm_planning-under_specified-000-0019",
+   "model": "farm_planning",
+   "source_template": "g_cap_measure_total",
+   "label": "ask_relevant",
+   "tried": 6,
+   "valid": 6,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "food_manufacture-under_specified-000-0000",
+   "model": "food_manufacture",
+   "source_template": "g_cap_measure_total",
+   "label": "ask_relevant",
+   "tried": 6,
+   "valid": 6,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "food_manufacture-under_specified-000-0001",
+   "model": "food_manufacture",
+   "source_template": "g_set_column",
+   "label": "ask_relevant",
+   "tried": 6,
+   "valid": 6,
+   "matching": 4,
+   "robust": null
+  },
+  {
+   "id": "food_manufacture-under_specified-000-0002",
+   "model": "food_manufacture",
+   "source_template": "g_scale_all_rows",
+   "label": "ask_relevant",
+   "tried": 6,
+   "valid": 6,
+   "matching": 4,
+   "robust": null
+  },
+  {
+   "id": "food_manufacture-under_specified-000-0003",
+   "model": "food_manufacture",
+   "source_template": "g_param",
+   "label": "ask_relevant",
+   "tried": 4,
+   "valid": 4,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "food_manufacture-under_specified-000-0004",
+   "model": "food_manufacture",
+   "source_template": "g_floor_measure_scope",
+   "label": "ask_relevant",
+   "tried": 11,
+   "valid": 11,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "food_manufacture-under_specified-000-0005",
+   "model": "food_manufacture",
+   "source_template": "g_set_column",
+   "label": "ask_relevant",
+   "tried": 6,
+   "valid": 6,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "food_manufacture-under_specified-000-0006",
+   "model": "food_manufacture",
+   "source_template": "g_cap_measure_scope",
+   "label": "ask_relevant",
+   "tried": 10,
+   "valid": 10,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "food_manufacture-under_specified-000-0007",
+   "model": "food_manufacture",
+   "source_template": "g_floor_measure_scope",
+   "label": "ask_relevant",
+   "tried": 10,
+   "valid": 10,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "food_manufacture-under_specified-000-0008",
+   "model": "food_manufacture",
+   "source_template": "g_cap_measure_total",
+   "label": "ask_relevant",
+   "tried": 6,
+   "valid": 6,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "food_manufacture-under_specified-000-0009",
+   "model": "food_manufacture",
+   "source_template": "g_scale_column",
+   "label": "ask_relevant",
+   "tried": 6,
+   "valid": 6,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "food_manufacture-under_specified-000-0010",
+   "model": "food_manufacture",
+   "source_template": "g_cap_measure_scope",
+   "label": "ask_relevant",
+   "tried": 11,
+   "valid": 11,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "food_manufacture-under_specified-000-0011",
+   "model": "food_manufacture",
+   "source_template": "g_scale_all_rows",
+   "label": "ask_relevant",
+   "tried": 6,
+   "valid": 6,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "food_manufacture-under_specified-000-0012",
+   "model": "food_manufacture",
+   "source_template": "g_param",
+   "label": "ask_relevant",
+   "tried": 6,
+   "valid": 6,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "food_manufacture-under_specified-000-0013",
+   "model": "food_manufacture",
+   "source_template": "g_cap_measure_total",
+   "label": "ask_relevant",
+   "tried": 6,
+   "valid": 6,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "food_manufacture-under_specified-000-0014",
+   "model": "food_manufacture",
+   "source_template": "g_scale_all_rows",
+   "label": "ask_relevant",
+   "tried": 6,
+   "valid": 6,
+   "matching": 4,
+   "robust": null
+  },
+  {
+   "id": "food_manufacture-under_specified-000-0015",
+   "model": "food_manufacture",
+   "source_template": "g_cap_measure_scope",
+   "label": "ask_relevant",
+   "tried": 11,
+   "valid": 11,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "food_manufacture-under_specified-000-0016",
+   "model": "food_manufacture",
+   "source_template": "g_floor_measure_scope",
+   "label": "ask_relevant",
+   "tried": 10,
+   "valid": 10,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "food_manufacture-under_specified-000-0017",
+   "model": "food_manufacture",
+   "source_template": "g_scale_all_rows",
+   "label": "ask_relevant",
+   "tried": 6,
+   "valid": 6,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "food_manufacture-under_specified-000-0018",
+   "model": "food_manufacture",
+   "source_template": "g_scale_column",
+   "label": "ask_relevant",
+   "tried": 10,
+   "valid": 10,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "food_manufacture-under_specified-000-0019",
+   "model": "food_manufacture",
+   "source_template": "g_set_column",
+   "label": "ask_relevant",
+   "tried": 6,
+   "valid": 6,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "food_supply-under_specified-000-0000",
+   "model": "food_supply",
+   "source_template": "g_scale_column",
+   "label": "ask_relevant",
+   "tried": 12,
+   "valid": 12,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "food_supply-under_specified-000-0001",
+   "model": "food_supply",
+   "source_template": "g_set_column",
+   "label": "ask_relevant",
+   "tried": 5,
+   "valid": 5,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "food_supply-under_specified-000-0002",
+   "model": "food_supply",
+   "source_template": "g_floor_measure_scope",
+   "label": "ask_relevant",
+   "tried": 12,
+   "valid": 12,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "food_supply-under_specified-000-0003",
+   "model": "food_supply",
+   "source_template": "g_scale_all_rows",
+   "label": "ask_relevant",
+   "tried": 6,
+   "valid": 6,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "food_supply-under_specified-000-0004",
+   "model": "food_supply",
+   "source_template": "g_remove_row",
+   "label": "ask_relevant",
+   "tried": 6,
+   "valid": 6,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "food_supply-under_specified-000-0005",
+   "model": "food_supply",
+   "source_template": "g_set_column",
+   "label": "ask_relevant",
+   "tried": 12,
+   "valid": 12,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "food_supply-under_specified-000-0006",
+   "model": "food_supply",
+   "source_template": "g_scale_column",
+   "label": "ask_relevant",
+   "tried": 6,
+   "valid": 6,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "food_supply-under_specified-000-0007",
+   "model": "food_supply",
+   "source_template": "g_floor_measure_scope",
+   "label": "ask_relevant",
+   "tried": 12,
+   "valid": 12,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "food_supply-under_specified-000-0008",
+   "model": "food_supply",
+   "source_template": "g_scale_all_rows",
+   "label": "ask_relevant",
+   "tried": 6,
+   "valid": 6,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "food_supply-under_specified-000-0009",
+   "model": "food_supply",
+   "source_template": "g_scale_column",
+   "label": "ask_relevant",
+   "tried": 6,
+   "valid": 6,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "food_supply-under_specified-000-0010",
+   "model": "food_supply",
+   "source_template": "g_set_column",
+   "label": "ask_relevant",
+   "tried": 11,
+   "valid": 11,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "food_supply-under_specified-000-0011",
+   "model": "food_supply",
+   "source_template": "g_scale_all_rows",
+   "label": "ask_relevant",
+   "tried": 6,
+   "valid": 6,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "food_supply-under_specified-000-0012",
+   "model": "food_supply",
+   "source_template": "g_set_column",
+   "label": "ask_relevant",
+   "tried": 6,
+   "valid": 6,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "food_supply-under_specified-000-0013",
+   "model": "food_supply",
+   "source_template": "g_remove_row",
+   "label": "ask_relevant",
+   "tried": 6,
+   "valid": 6,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "food_supply-under_specified-000-0014",
+   "model": "food_supply",
+   "source_template": "g_scale_column",
+   "label": "ask_relevant",
+   "tried": 6,
+   "valid": 6,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "food_supply-under_specified-000-0015",
+   "model": "food_supply",
+   "source_template": "g_cap_measure_scope",
+   "label": "ask_relevant",
+   "tried": 12,
+   "valid": 12,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "food_supply-under_specified-000-0016",
+   "model": "food_supply",
+   "source_template": "g_floor_measure_scope",
+   "label": "ask_relevant",
+   "tried": 12,
+   "valid": 12,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "food_supply-under_specified-000-0017",
+   "model": "food_supply",
+   "source_template": "g_scale_all_rows",
+   "label": "ask_relevant",
+   "tried": 6,
+   "valid": 6,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "food_supply-under_specified-000-0018",
+   "model": "food_supply",
+   "source_template": "g_scale_column",
+   "label": "ask_relevant",
+   "tried": 12,
+   "valid": 12,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "food_supply-under_specified-000-0019",
+   "model": "food_supply",
+   "source_template": "g_param",
+   "label": "ask_relevant",
+   "tried": 6,
+   "valid": 6,
+   "matching": 3,
+   "robust": null
+  },
+  {
+   "id": "jobshop_ft06-under_specified-000-0000",
+   "model": "jobshop_ft06",
+   "source_template": "g_scale_column",
+   "label": "ask_relevant",
+   "tried": 12,
+   "valid": 12,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "jobshop_ft06-under_specified-000-0001",
+   "model": "jobshop_ft06",
+   "source_template": "g_set_column",
+   "label": "ask_relevant",
+   "tried": 12,
+   "valid": 12,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "jobshop_ft06-under_specified-000-0002",
+   "model": "jobshop_ft06",
+   "source_template": "g_scale_all_rows",
+   "label": "ask_relevant",
+   "tried": 6,
+   "valid": 6,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "jobshop_ft06-under_specified-000-0003",
+   "model": "jobshop_ft06",
+   "source_template": "g_scale_column",
+   "label": "ask_relevant",
+   "tried": 6,
+   "valid": 6,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "jobshop_ft06-under_specified-000-0004",
+   "model": "jobshop_ft06",
+   "source_template": "g_floor_measure_scope",
+   "label": "ask_relevant",
+   "tried": 11,
+   "valid": 11,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "jobshop_ft06-under_specified-000-0005",
+   "model": "jobshop_ft06",
+   "source_template": "g_scale_column",
+   "label": "ask_relevant",
+   "tried": 6,
+   "valid": 6,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "jobshop_ft06-under_specified-000-0006",
+   "model": "jobshop_ft06",
+   "source_template": "g_cap_measure_scope",
+   "label": "ask_relevant",
+   "tried": 9,
+   "valid": 8,
+   "matching": 2,
+   "robust": null
+  },
+  {
+   "id": "jobshop_ft06-under_specified-000-0007",
+   "model": "jobshop_ft06",
+   "source_template": "g_floor_measure_scope",
+   "label": "ask_relevant",
+   "tried": 11,
+   "valid": 11,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "jobshop_ft06-under_specified-000-0008",
+   "model": "jobshop_ft06",
+   "source_template": "g_set_column",
+   "label": "ask_relevant",
+   "tried": 5,
+   "valid": 5,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "jobshop_ft06-under_specified-000-0009",
+   "model": "jobshop_ft06",
+   "source_template": "g_set_column",
+   "label": "ask_relevant",
+   "tried": 4,
+   "valid": 4,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "jobshop_ft06-under_specified-000-0010",
+   "model": "jobshop_ft06",
+   "source_template": "g_set_column",
+   "label": "ask_relevant",
+   "tried": 6,
+   "valid": 6,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "jobshop_ft06-under_specified-000-0011",
+   "model": "jobshop_ft06",
+   "source_template": "g_scale_all_rows",
+   "label": "ask_relevant",
+   "tried": 6,
+   "valid": 6,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "jobshop_ft06-under_specified-000-0012",
+   "model": "jobshop_ft06",
+   "source_template": "g_cap_measure_total",
+   "label": "ask_relevant",
+   "tried": 6,
+   "valid": 6,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "jobshop_ft06-under_specified-000-0013",
+   "model": "jobshop_ft06",
+   "source_template": "g_scale_column",
+   "label": "ask_relevant",
+   "tried": 12,
+   "valid": 12,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "jobshop_ft06-under_specified-000-0014",
+   "model": "jobshop_ft06",
+   "source_template": "g_set_column",
+   "label": "ask_relevant",
+   "tried": 1,
+   "valid": 1,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "jobshop_ft06-under_specified-000-0015",
+   "model": "jobshop_ft06",
+   "source_template": "g_cap_measure_total",
+   "label": "ask_relevant",
+   "tried": 6,
+   "valid": 6,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "jobshop_ft06-under_specified-000-0016",
+   "model": "jobshop_ft06",
+   "source_template": "g_floor_measure_scope",
+   "label": "ask_relevant",
+   "tried": 11,
+   "valid": 11,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "jobshop_ft06-under_specified-000-0017",
+   "model": "jobshop_ft06",
+   "source_template": "g_floor_measure_scope",
+   "label": "ask_relevant",
+   "tried": 6,
+   "valid": 6,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "jobshop_ft06-under_specified-000-0018",
+   "model": "jobshop_ft06",
+   "source_template": "g_scale_column",
+   "label": "ask_relevant",
+   "tried": 12,
+   "valid": 12,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "jobshop_ft06-under_specified-000-0019",
+   "model": "jobshop_ft06",
+   "source_template": "g_scale_column",
+   "label": "ask_relevant",
+   "tried": 6,
+   "valid": 6,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "manpower_planning-under_specified-000-0000",
+   "model": "manpower_planning",
+   "source_template": "g_cap_measure_scope",
+   "label": "ask_relevant",
+   "tried": 8,
+   "valid": 8,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "manpower_planning-under_specified-000-0001",
+   "model": "manpower_planning",
+   "source_template": "g_param",
+   "label": "ask_relevant",
+   "tried": 6,
+   "valid": 6,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "manpower_planning-under_specified-000-0002",
+   "model": "manpower_planning",
+   "source_template": "g_scale_all_rows",
+   "label": "ask_relevant",
+   "tried": 6,
+   "valid": 6,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "manpower_planning-under_specified-000-0003",
+   "model": "manpower_planning",
+   "source_template": "g_param",
+   "label": "ask_relevant",
+   "tried": 6,
+   "valid": 6,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "manpower_planning-under_specified-000-0004",
+   "model": "manpower_planning",
+   "source_template": "g_cap_measure_scope",
+   "label": "ask_relevant",
+   "tried": 8,
+   "valid": 8,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "manpower_planning-under_specified-000-0005",
+   "model": "manpower_planning",
+   "source_template": "g_scale_column",
+   "label": "ask_relevant",
+   "tried": 6,
+   "valid": 6,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "manpower_planning-under_specified-000-0006",
+   "model": "manpower_planning",
+   "source_template": "g_cap_measure_scope",
+   "label": "ask_relevant",
+   "tried": 8,
+   "valid": 8,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "manpower_planning-under_specified-000-0007",
+   "model": "manpower_planning",
+   "source_template": "g_floor_measure_scope",
+   "label": "ask_relevant",
+   "tried": 8,
+   "valid": 8,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "manpower_planning-under_specified-000-0008",
+   "model": "manpower_planning",
+   "source_template": "g_cap_measure_total",
+   "label": "ask_relevant",
+   "tried": 6,
+   "valid": 6,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "manpower_planning-under_specified-000-0009",
+   "model": "manpower_planning",
+   "source_template": "g_scale_column",
+   "label": "ask_relevant",
+   "tried": 6,
+   "valid": 6,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "manpower_planning-under_specified-000-0010",
+   "model": "manpower_planning",
+   "source_template": "g_set_column",
+   "label": "ask_relevant",
+   "tried": 8,
+   "valid": 8,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "manpower_planning-under_specified-000-0011",
+   "model": "manpower_planning",
+   "source_template": "g_scale_column",
+   "label": "ask_relevant",
+   "tried": 6,
+   "valid": 6,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "manpower_planning-under_specified-000-0012",
+   "model": "manpower_planning",
+   "source_template": "g_param",
+   "label": "ask_relevant",
+   "tried": 6,
+   "valid": 6,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "manpower_planning-under_specified-000-0013",
+   "model": "manpower_planning",
+   "source_template": "g_scale_all_rows",
+   "label": "ask_relevant",
+   "tried": 6,
+   "valid": 6,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "manpower_planning-under_specified-000-0014",
+   "model": "manpower_planning",
+   "source_template": "g_param",
+   "label": "ask_relevant",
+   "tried": 6,
+   "valid": 6,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "manpower_planning-under_specified-000-0015",
+   "model": "manpower_planning",
+   "source_template": "g_cap_measure_scope",
+   "label": "ask_relevant",
+   "tried": 8,
+   "valid": 8,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "manpower_planning-under_specified-000-0016",
+   "model": "manpower_planning",
+   "source_template": "g_set_column",
+   "label": "ask_relevant",
+   "tried": 7,
+   "valid": 7,
+   "matching": 1,
+   "robust": null
+  },
+  {
+   "id": "manpower_planning-under_specified-000-0017",
+   "model": "manpower_planning",
+   "source_template": "g_cap_measure_total",
+   "label": "ask_relevant",
+   "tried": 6,
+   "valid": 6,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "manpower_planning-under_specified-000-0018",
+   "model": "manpower_planning",
+   "source_template": "g_param",
+   "label": "ask_relevant",
+   "tried": 5,
+   "valid": 5,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "manpower_planning-under_specified-000-0019",
+   "model": "manpower_planning",
+   "source_template": "g_set_column",
+   "label": "ask_relevant",
+   "tried": 6,
+   "valid": 6,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "mining-under_specified-000-0000",
+   "model": "mining",
+   "source_template": "g_cap_measure_scope",
+   "label": "ask_relevant",
+   "tried": 9,
+   "valid": 9,
+   "matching": 1,
+   "robust": null
+  },
+  {
+   "id": "mining-under_specified-000-0001",
+   "model": "mining",
+   "source_template": "g_param",
+   "label": "ask_relevant",
+   "tried": 6,
+   "valid": 6,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "mining-under_specified-000-0002",
+   "model": "mining",
+   "source_template": "g_cap_measure_total",
+   "label": "ask_relevant",
+   "tried": 6,
+   "valid": 6,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "mining-under_specified-000-0003",
+   "model": "mining",
+   "source_template": "g_add_row",
+   "label": "ask_relevant",
+   "tried": 6,
+   "valid": 6,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "mining-under_specified-000-0004",
+   "model": "mining",
+   "source_template": "g_remove_row",
+   "label": "ask_relevant",
+   "tried": 3,
+   "valid": 3,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "mining-under_specified-000-0005",
+   "model": "mining",
+   "source_template": "g_scale_column",
+   "label": "ask_relevant",
+   "tried": 6,
+   "valid": 6,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "mining-under_specified-000-0006",
+   "model": "mining",
+   "source_template": "g_cap_measure_scope",
+   "label": "ask_relevant",
+   "tried": 9,
+   "valid": 9,
+   "matching": 1,
+   "robust": null
+  },
+  {
+   "id": "mining-under_specified-000-0007",
+   "model": "mining",
+   "source_template": "g_floor_measure_scope",
+   "label": "ask_relevant",
+   "tried": 8,
+   "valid": 8,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "mining-under_specified-000-0008",
+   "model": "mining",
+   "source_template": "g_cap_measure_total",
+   "label": "ask_relevant",
+   "tried": 6,
+   "valid": 6,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "mining-under_specified-000-0009",
+   "model": "mining",
+   "source_template": "g_scale_column",
+   "label": "ask_relevant",
+   "tried": 6,
+   "valid": 6,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "mining-under_specified-000-0010",
+   "model": "mining",
+   "source_template": "g_set_column",
+   "label": "ask_relevant",
+   "tried": 5,
+   "valid": 5,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "mining-under_specified-000-0011",
+   "model": "mining",
+   "source_template": "g_scale_all_rows",
+   "label": "ask_relevant",
+   "tried": 6,
+   "valid": 6,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "mining-under_specified-000-0012",
+   "model": "mining",
+   "source_template": "g_param",
+   "label": "ask_relevant",
+   "tried": 6,
+   "valid": 6,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "mining-under_specified-000-0013",
+   "model": "mining",
+   "source_template": "g_remove_row",
+   "label": "ask_relevant",
+   "tried": 3,
+   "valid": 3,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "mining-under_specified-000-0014",
+   "model": "mining",
+   "source_template": "g_add_row",
+   "label": "ask_relevant",
+   "tried": 6,
+   "valid": 6,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "mining-under_specified-000-0015",
+   "model": "mining",
+   "source_template": "g_scale_all_rows",
+   "label": "ask_relevant",
+   "tried": 6,
+   "valid": 6,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "mining-under_specified-000-0016",
+   "model": "mining",
+   "source_template": "g_cap_measure_scope",
+   "label": "ask_relevant",
+   "tried": 10,
+   "valid": 10,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "mining-under_specified-000-0017",
+   "model": "mining",
+   "source_template": "g_cap_measure_total",
+   "label": "ask_relevant",
+   "tried": 6,
+   "valid": 6,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "mining-under_specified-000-0018",
+   "model": "mining",
+   "source_template": "g_scale_column",
+   "label": "ask_relevant",
+   "tried": 9,
+   "valid": 9,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "mining-under_specified-000-0019",
+   "model": "mining",
+   "source_template": "g_set_column",
+   "label": "ask_relevant",
+   "tried": 6,
+   "valid": 6,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "multiple_knapsack-under_specified-000-0000",
+   "model": "multiple_knapsack",
+   "source_template": "g_scale_column",
+   "label": "ask_relevant",
+   "tried": 12,
+   "valid": 12,
+   "matching": 1,
+   "robust": null
+  },
+  {
+   "id": "multiple_knapsack-under_specified-000-0001",
+   "model": "multiple_knapsack",
+   "source_template": "g_add_row",
+   "label": "ask_relevant",
+   "tried": 6,
+   "valid": 6,
+   "matching": 2,
+   "robust": null
+  },
+  {
+   "id": "multiple_knapsack-under_specified-000-0002",
+   "model": "multiple_knapsack",
+   "source_template": "g_scale_all_rows",
+   "label": "ask_relevant",
+   "tried": 6,
+   "valid": 6,
+   "matching": 3,
+   "robust": null
+  },
+  {
+   "id": "multiple_knapsack-under_specified-000-0003",
+   "model": "multiple_knapsack",
+   "source_template": "g_cap_measure_total",
+   "label": "ask_relevant",
+   "tried": 5,
+   "valid": 5,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "multiple_knapsack-under_specified-000-0004",
+   "model": "multiple_knapsack",
+   "source_template": "g_remove_row",
+   "label": "twin",
+   "tried": 4,
+   "valid": 4,
+   "matching": 4,
+   "robust": true
+  },
+  {
+   "id": "multiple_knapsack-under_specified-000-0005",
+   "model": "multiple_knapsack",
+   "source_template": "g_add_row",
+   "label": "ask_relevant",
+   "tried": 6,
+   "valid": 6,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "multiple_knapsack-under_specified-000-0006",
+   "model": "multiple_knapsack",
+   "source_template": "g_scale_all_rows",
+   "label": "ask_relevant",
+   "tried": 6,
+   "valid": 6,
+   "matching": 1,
+   "robust": null
+  },
+  {
+   "id": "multiple_knapsack-under_specified-000-0007",
+   "model": "multiple_knapsack",
+   "source_template": "g_scale_all_rows",
+   "label": "ask_relevant",
+   "tried": 6,
+   "valid": 6,
+   "matching": 3,
+   "robust": null
+  },
+  {
+   "id": "multiple_knapsack-under_specified-000-0008",
+   "model": "multiple_knapsack",
+   "source_template": "g_cap_measure_total",
+   "label": "ask_relevant",
+   "tried": 6,
+   "valid": 6,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "multiple_knapsack-under_specified-000-0009",
+   "model": "multiple_knapsack",
+   "source_template": "g_remove_row",
+   "label": "ask_relevant",
+   "tried": 12,
+   "valid": 12,
+   "matching": 1,
+   "robust": null
+  },
+  {
+   "id": "multiple_knapsack-under_specified-000-0010",
+   "model": "multiple_knapsack",
+   "source_template": "g_set_column",
+   "label": "ask_relevant",
+   "tried": 6,
+   "valid": 6,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "multiple_knapsack-under_specified-000-0011",
+   "model": "multiple_knapsack",
+   "source_template": "g_scale_all_rows",
+   "label": "ask_relevant",
+   "tried": 6,
+   "valid": 6,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "multiple_knapsack-under_specified-000-0012",
+   "model": "multiple_knapsack",
+   "source_template": "g_cap_measure_total",
+   "label": "ask_relevant",
+   "tried": 6,
+   "valid": 6,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "multiple_knapsack-under_specified-000-0013",
+   "model": "multiple_knapsack",
+   "source_template": "g_remove_row",
+   "label": "ask_relevant",
+   "tried": 12,
+   "valid": 12,
+   "matching": 1,
+   "robust": null
+  },
+  {
+   "id": "multiple_knapsack-under_specified-000-0014",
+   "model": "multiple_knapsack",
+   "source_template": "g_add_row",
+   "label": "ask_relevant",
+   "tried": 6,
+   "valid": 6,
+   "matching": 2,
+   "robust": null
+  },
+  {
+   "id": "multiple_knapsack-under_specified-000-0015",
+   "model": "multiple_knapsack",
+   "source_template": "g_remove_row",
+   "label": "twin",
+   "tried": 4,
+   "valid": 4,
+   "matching": 4,
+   "robust": true
+  },
+  {
+   "id": "multiple_knapsack-under_specified-000-0016",
+   "model": "multiple_knapsack",
+   "source_template": "g_set_column",
+   "label": "ask_relevant",
+   "tried": 6,
+   "valid": 6,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "multiple_knapsack-under_specified-000-0017",
+   "model": "multiple_knapsack",
+   "source_template": "g_cap_measure_total",
+   "label": "ask_relevant",
+   "tried": 6,
+   "valid": 6,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "multiple_knapsack-under_specified-000-0018",
+   "model": "multiple_knapsack",
+   "source_template": "g_scale_column",
+   "label": "ask_relevant",
+   "tried": 10,
+   "valid": 10,
+   "matching": 7,
+   "robust": null
+  },
+  {
+   "id": "multiple_knapsack-under_specified-000-0019",
+   "model": "multiple_knapsack",
+   "source_template": "g_set_column",
+   "label": "ask_relevant",
+   "tried": 5,
+   "valid": 5,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "optimize_power_schedule-under_specified-000-0000",
+   "model": "optimize_power_schedule",
+   "source_template": "g_scale_column",
+   "label": "ask_relevant",
+   "tried": 6,
+   "valid": 6,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "optimize_power_schedule-under_specified-000-0001",
+   "model": "optimize_power_schedule",
+   "source_template": "g_set_column",
+   "label": "ask_relevant",
+   "tried": 6,
+   "valid": 6,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "optimize_power_schedule-under_specified-000-0002",
+   "model": "optimize_power_schedule",
+   "source_template": "g_scale_all_rows",
+   "label": "ask_relevant",
+   "tried": 6,
+   "valid": 6,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "optimize_power_schedule-under_specified-000-0003",
+   "model": "optimize_power_schedule",
+   "source_template": "g_scale_column",
+   "label": "ask_relevant",
+   "tried": 12,
+   "valid": 12,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "optimize_power_schedule-under_specified-000-0004",
+   "model": "optimize_power_schedule",
+   "source_template": "g_cap_measure_scope",
+   "label": "ask_relevant",
+   "tried": 12,
+   "valid": 12,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "optimize_power_schedule-under_specified-000-0005",
+   "model": "optimize_power_schedule",
+   "source_template": "g_set_column",
+   "label": "ask_relevant",
+   "tried": 6,
+   "valid": 6,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "optimize_power_schedule-under_specified-000-0006",
+   "model": "optimize_power_schedule",
+   "source_template": "g_cap_measure_scope",
+   "label": "ask_relevant",
+   "tried": 12,
+   "valid": 12,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "optimize_power_schedule-under_specified-000-0007",
+   "model": "optimize_power_schedule",
+   "source_template": "g_set_column",
+   "label": "ask_relevant",
+   "tried": 12,
+   "valid": 12,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "optimize_power_schedule-under_specified-000-0008",
+   "model": "optimize_power_schedule",
+   "source_template": "g_cap_measure_total",
+   "label": "ask_relevant",
+   "tried": 6,
+   "valid": 6,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "optimize_power_schedule-under_specified-000-0009",
+   "model": "optimize_power_schedule",
+   "source_template": "g_scale_column",
+   "label": "ask_relevant",
+   "tried": 12,
+   "valid": 12,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "optimize_power_schedule-under_specified-000-0010",
+   "model": "optimize_power_schedule",
+   "source_template": "g_set_column",
+   "label": "ask_relevant",
+   "tried": 5,
+   "valid": 5,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "optimize_power_schedule-under_specified-000-0011",
+   "model": "optimize_power_schedule",
+   "source_template": "g_scale_all_rows",
+   "label": "ask_relevant",
+   "tried": 6,
+   "valid": 6,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "optimize_power_schedule-under_specified-000-0012",
+   "model": "optimize_power_schedule",
+   "source_template": "g_scale_column",
+   "label": "ask_relevant",
+   "tried": 6,
+   "valid": 6,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "optimize_power_schedule-under_specified-000-0013",
+   "model": "optimize_power_schedule",
+   "source_template": "g_scale_column",
+   "label": "ask_relevant",
+   "tried": 12,
+   "valid": 12,
+   "matching": 2,
+   "robust": null
+  },
+  {
+   "id": "optimize_power_schedule-under_specified-000-0014",
+   "model": "optimize_power_schedule",
+   "source_template": "g_cap_measure_scope",
+   "label": "ask_relevant",
+   "tried": 12,
+   "valid": 12,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "optimize_power_schedule-under_specified-000-0015",
+   "model": "optimize_power_schedule",
+   "source_template": "g_scale_all_rows",
+   "label": "ask_relevant",
+   "tried": 6,
+   "valid": 6,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "optimize_power_schedule-under_specified-000-0016",
+   "model": "optimize_power_schedule",
+   "source_template": "g_scale_column",
+   "label": "ask_relevant",
+   "tried": 11,
+   "valid": 11,
+   "matching": 1,
+   "robust": null
+  },
+  {
+   "id": "optimize_power_schedule-under_specified-000-0017",
+   "model": "optimize_power_schedule",
+   "source_template": "g_cap_measure_total",
+   "label": "ask_relevant",
+   "tried": 6,
+   "valid": 6,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "optimize_power_schedule-under_specified-000-0018",
+   "model": "optimize_power_schedule",
+   "source_template": "g_scale_column",
+   "label": "ask_relevant",
+   "tried": 11,
+   "valid": 11,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "optimize_power_schedule-under_specified-000-0019",
+   "model": "optimize_power_schedule",
+   "source_template": "g_scale_all_rows",
+   "label": "ask_relevant",
+   "tried": 6,
+   "valid": 6,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "power_generation_hydro-under_specified-000-0000",
+   "model": "power_generation_hydro",
+   "source_template": "g_remove_row",
+   "label": "ask_relevant",
+   "tried": 2,
+   "valid": 2,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "power_generation_hydro-under_specified-000-0001",
+   "model": "power_generation_hydro",
+   "source_template": "g_set_column",
+   "label": "ask_relevant",
+   "tried": 7,
+   "valid": 7,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "power_generation_hydro-under_specified-000-0002",
+   "model": "power_generation_hydro",
+   "source_template": "g_scale_all_rows",
+   "label": "ask_relevant",
+   "tried": 6,
+   "valid": 6,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "power_generation_hydro-under_specified-000-0003",
+   "model": "power_generation_hydro",
+   "source_template": "g_add_row",
+   "label": "ask_relevant",
+   "tried": 6,
+   "valid": 6,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "power_generation_hydro-under_specified-000-0004",
+   "model": "power_generation_hydro",
+   "source_template": "g_scale_all_rows",
+   "label": "ask_relevant",
+   "tried": 6,
+   "valid": 6,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "power_generation_hydro-under_specified-000-0005",
+   "model": "power_generation_hydro",
+   "source_template": "g_add_row",
+   "label": "ask_relevant",
+   "tried": 6,
+   "valid": 6,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "power_generation_hydro-under_specified-000-0006",
+   "model": "power_generation_hydro",
+   "source_template": "g_cap_measure_scope",
+   "label": "ask_relevant",
+   "tried": 8,
+   "valid": 8,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "power_generation_hydro-under_specified-000-0007",
+   "model": "power_generation_hydro",
+   "source_template": "g_add_row",
+   "label": "ask_relevant",
+   "tried": 6,
+   "valid": 6,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "power_generation_hydro-under_specified-000-0008",
+   "model": "power_generation_hydro",
+   "source_template": "g_cap_measure_total",
+   "label": "ask_relevant",
+   "tried": 6,
+   "valid": 6,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "power_generation_hydro-under_specified-000-0009",
+   "model": "power_generation_hydro",
+   "source_template": "g_scale_column",
+   "label": "ask_relevant",
+   "tried": 6,
+   "valid": 6,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "power_generation_hydro-under_specified-000-0010",
+   "model": "power_generation_hydro",
+   "source_template": "g_set_column",
+   "label": "ask_relevant",
+   "tried": 6,
+   "valid": 6,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "power_generation_hydro-under_specified-000-0011",
+   "model": "power_generation_hydro",
+   "source_template": "g_scale_all_rows",
+   "label": "ask_relevant",
+   "tried": 6,
+   "valid": 6,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "power_generation_hydro-under_specified-000-0012",
+   "model": "power_generation_hydro",
+   "source_template": "g_scale_all_rows",
+   "label": "ask_relevant",
+   "tried": 6,
+   "valid": 6,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "power_generation_hydro-under_specified-000-0013",
+   "model": "power_generation_hydro",
+   "source_template": "g_scale_all_rows",
+   "label": "ask_relevant",
+   "tried": 6,
+   "valid": 6,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "power_generation_hydro-under_specified-000-0014",
+   "model": "power_generation_hydro",
+   "source_template": "g_add_row",
+   "label": "ask_relevant",
+   "tried": 6,
+   "valid": 6,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "power_generation_hydro-under_specified-000-0015",
+   "model": "power_generation_hydro",
+   "source_template": "g_param",
+   "label": "ask_relevant",
+   "tried": 6,
+   "valid": 6,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "power_generation_hydro-under_specified-000-0016",
+   "model": "power_generation_hydro",
+   "source_template": "g_floor_measure_scope",
+   "label": "ask_relevant",
+   "tried": 10,
+   "valid": 10,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "power_generation_hydro-under_specified-000-0017",
+   "model": "power_generation_hydro",
+   "source_template": "g_add_row",
+   "label": "ask_relevant",
+   "tried": 6,
+   "valid": 6,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "power_generation_hydro-under_specified-000-0018",
+   "model": "power_generation_hydro",
+   "source_template": "g_scale_column",
+   "label": "ask_relevant",
+   "tried": 8,
+   "valid": 8,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "power_generation_hydro-under_specified-000-0019",
+   "model": "power_generation_hydro",
+   "source_template": "g_scale_column",
+   "label": "ask_relevant",
+   "tried": 6,
+   "valid": 6,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "railway_dispatching-under_specified-000-0000",
+   "model": "railway_dispatching",
+   "source_template": "g_scale_column",
+   "label": "ask_relevant",
+   "tried": 6,
+   "valid": 6,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "railway_dispatching-under_specified-000-0001",
+   "model": "railway_dispatching",
+   "source_template": "g_remove_row",
+   "label": "ask_relevant",
+   "tried": 5,
+   "valid": 5,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "railway_dispatching-under_specified-000-0002",
+   "model": "railway_dispatching",
+   "source_template": "g_set_column",
+   "label": "ask_relevant",
+   "tried": 8,
+   "valid": 8,
+   "matching": 1,
+   "robust": null
+  },
+  {
+   "id": "railway_dispatching-under_specified-000-0003",
+   "model": "railway_dispatching",
+   "source_template": "g_set_column",
+   "label": "ask_relevant",
+   "tried": 10,
+   "valid": 10,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "railway_dispatching-under_specified-000-0004",
+   "model": "railway_dispatching",
+   "source_template": "g_remove_row",
+   "label": "ask_relevant",
+   "tried": 5,
+   "valid": 5,
+   "matching": 1,
+   "robust": null
+  },
+  {
+   "id": "railway_dispatching-under_specified-000-0005",
+   "model": "railway_dispatching",
+   "source_template": "g_cap_measure_total",
+   "label": "ask_relevant",
+   "tried": 6,
+   "valid": 6,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "railway_dispatching-under_specified-000-0006",
+   "model": "railway_dispatching",
+   "source_template": "g_cap_measure_scope",
+   "label": "ask_relevant",
+   "tried": 12,
+   "valid": 12,
+   "matching": 1,
+   "robust": null
+  },
+  {
+   "id": "railway_dispatching-under_specified-000-0007",
+   "model": "railway_dispatching",
+   "source_template": "g_scale_column",
+   "label": "ask_relevant",
+   "tried": 12,
+   "valid": 12,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "railway_dispatching-under_specified-000-0008",
+   "model": "railway_dispatching",
+   "source_template": "g_set_column",
+   "label": "ask_relevant",
+   "tried": 2,
+   "valid": 2,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "railway_dispatching-under_specified-000-0009",
+   "model": "railway_dispatching",
+   "source_template": "g_scale_column",
+   "label": "ask_relevant",
+   "tried": 6,
+   "valid": 6,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "railway_dispatching-under_specified-000-0010",
+   "model": "railway_dispatching",
+   "source_template": "g_scale_all_rows",
+   "label": "ask_relevant",
+   "tried": 6,
+   "valid": 6,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "railway_dispatching-under_specified-000-0011",
+   "model": "railway_dispatching",
+   "source_template": "g_scale_all_rows",
+   "label": "ask_relevant",
+   "tried": 6,
+   "valid": 6,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "railway_dispatching-under_specified-000-0012",
+   "model": "railway_dispatching",
+   "source_template": "g_scale_column",
+   "label": "ask_relevant",
+   "tried": 12,
+   "valid": 12,
+   "matching": 1,
+   "robust": null
+  },
+  {
+   "id": "railway_dispatching-under_specified-000-0013",
+   "model": "railway_dispatching",
+   "source_template": "g_remove_row",
+   "label": "ask_relevant",
+   "tried": 5,
+   "valid": 5,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "railway_dispatching-under_specified-000-0014",
+   "model": "railway_dispatching",
+   "source_template": "g_scale_column",
+   "label": "ask_relevant",
+   "tried": 12,
+   "valid": 12,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "railway_dispatching-under_specified-000-0015",
+   "model": "railway_dispatching",
+   "source_template": "g_cap_measure_scope",
+   "label": "ask_relevant",
+   "tried": 11,
+   "valid": 11,
+   "matching": 2,
+   "robust": null
+  },
+  {
+   "id": "railway_dispatching-under_specified-000-0016",
+   "model": "railway_dispatching",
+   "source_template": "g_floor_measure_scope",
+   "label": "ask_relevant",
+   "tried": 11,
+   "valid": 11,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "railway_dispatching-under_specified-000-0017",
+   "model": "railway_dispatching",
+   "source_template": "g_scale_all_rows",
+   "label": "ask_relevant",
+   "tried": 6,
+   "valid": 6,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "railway_dispatching-under_specified-000-0018",
+   "model": "railway_dispatching",
+   "source_template": "g_scale_column",
+   "label": "ask_relevant",
+   "tried": 6,
+   "valid": 6,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "railway_dispatching-under_specified-000-0019",
+   "model": "railway_dispatching",
+   "source_template": "g_set_column",
+   "label": "ask_relevant",
+   "tried": 5,
+   "valid": 5,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "single_machine_scheduling-under_specified-000-0000",
+   "model": "single_machine_scheduling",
+   "source_template": "g_scale_column",
+   "label": "ask_relevant",
+   "tried": 6,
+   "valid": 6,
+   "matching": 4,
+   "robust": null
+  },
+  {
+   "id": "single_machine_scheduling-under_specified-000-0001",
+   "model": "single_machine_scheduling",
+   "source_template": "g_scale_all_rows",
+   "label": "ask_relevant",
+   "tried": 6,
+   "valid": 6,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "single_machine_scheduling-under_specified-000-0002",
+   "model": "single_machine_scheduling",
+   "source_template": "g_scale_all_rows",
+   "label": "ask_relevant",
+   "tried": 6,
+   "valid": 6,
+   "matching": 2,
+   "robust": null
+  },
+  {
+   "id": "single_machine_scheduling-under_specified-000-0003",
+   "model": "single_machine_scheduling",
+   "source_template": "g_cap_measure_scope",
+   "label": "ask_relevant",
+   "tried": 12,
+   "valid": 12,
+   "matching": 1,
+   "robust": null
+  },
+  {
+   "id": "single_machine_scheduling-under_specified-000-0004",
+   "model": "single_machine_scheduling",
+   "source_template": "g_floor_measure_scope",
+   "label": "ask_relevant",
+   "tried": 12,
+   "valid": 12,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "single_machine_scheduling-under_specified-000-0005",
+   "model": "single_machine_scheduling",
+   "source_template": "g_cap_measure_scope",
+   "label": "ask_relevant",
+   "tried": 12,
+   "valid": 12,
+   "matching": 2,
+   "robust": null
+  },
+  {
+   "id": "technician_routing_scheduling-under_specified-000-0000",
+   "model": "technician_routing_scheduling",
+   "source_template": "g_scale_column",
+   "label": "ask_relevant",
+   "tried": 6,
+   "valid": 6,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "technician_routing_scheduling-under_specified-000-0001",
+   "model": "technician_routing_scheduling",
+   "source_template": "g_floor_measure_scope",
+   "label": "ask_relevant",
+   "tried": 12,
+   "valid": 12,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "technician_routing_scheduling-under_specified-000-0002",
+   "model": "technician_routing_scheduling",
+   "source_template": "g_scale_all_rows",
+   "label": "ask_relevant",
+   "tried": 6,
+   "valid": 6,
+   "matching": 4,
+   "robust": null
+  },
+  {
+   "id": "technician_routing_scheduling-under_specified-000-0003",
+   "model": "technician_routing_scheduling",
+   "source_template": "g_param",
+   "label": "ask_relevant",
+   "tried": 6,
+   "valid": 6,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "technician_routing_scheduling-under_specified-000-0004",
+   "model": "technician_routing_scheduling",
+   "source_template": "g_scale_all_rows",
+   "label": "ask_relevant",
+   "tried": 6,
+   "valid": 6,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "technician_routing_scheduling-under_specified-000-0005",
+   "model": "technician_routing_scheduling",
+   "source_template": "g_cap_measure_scope",
+   "label": "ask_relevant",
+   "tried": 12,
+   "valid": 12,
+   "matching": 4,
+   "robust": null
+  },
+  {
+   "id": "technician_routing_scheduling-under_specified-000-0006",
+   "model": "technician_routing_scheduling",
+   "source_template": "g_cap_measure_scope",
+   "label": "ask_relevant",
+   "tried": 12,
+   "valid": 12,
+   "matching": 3,
+   "robust": null
+  },
+  {
+   "id": "technician_routing_scheduling-under_specified-000-0007",
+   "model": "technician_routing_scheduling",
+   "source_template": "g_floor_measure_scope",
+   "label": "ask_relevant",
+   "tried": 12,
+   "valid": 12,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "technician_routing_scheduling-under_specified-000-0008",
+   "model": "technician_routing_scheduling",
+   "source_template": "g_cap_measure_total",
+   "label": "ask_relevant",
+   "tried": 3,
+   "valid": 3,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "technician_routing_scheduling-under_specified-000-0009",
+   "model": "technician_routing_scheduling",
+   "source_template": "g_scale_column",
+   "label": "ask_relevant",
+   "tried": 6,
+   "valid": 6,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "technician_routing_scheduling-under_specified-000-0010",
+   "model": "technician_routing_scheduling",
+   "source_template": "g_param",
+   "label": "ask_relevant",
+   "tried": 6,
+   "valid": 6,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "technician_routing_scheduling-under_specified-000-0011",
+   "model": "technician_routing_scheduling",
+   "source_template": "g_scale_all_rows",
+   "label": "ask_relevant",
+   "tried": 6,
+   "valid": 6,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "technician_routing_scheduling-under_specified-000-0012",
+   "model": "technician_routing_scheduling",
+   "source_template": "g_floor_measure_scope",
+   "label": "ask_relevant",
+   "tried": 6,
+   "valid": 6,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "technician_routing_scheduling-under_specified-000-0013",
+   "model": "technician_routing_scheduling",
+   "source_template": "g_cap_measure_scope",
+   "label": "ask_relevant",
+   "tried": 6,
+   "valid": 6,
+   "matching": 4,
+   "robust": null
+  },
+  {
+   "id": "technician_routing_scheduling-under_specified-000-0014",
+   "model": "technician_routing_scheduling",
+   "source_template": "g_set_column",
+   "label": "ask_relevant",
+   "tried": 5,
+   "valid": 5,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "technician_routing_scheduling-under_specified-000-0015",
+   "model": "technician_routing_scheduling",
+   "source_template": "g_cap_measure_scope",
+   "label": "twin",
+   "tried": 6,
+   "valid": 6,
+   "matching": 6,
+   "robust": true
+  },
+  {
+   "id": "technician_routing_scheduling-under_specified-000-0016",
+   "model": "technician_routing_scheduling",
+   "source_template": "g_floor_measure_scope",
+   "label": "ask_relevant",
+   "tried": 12,
+   "valid": 12,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "technician_routing_scheduling-under_specified-000-0017",
+   "model": "technician_routing_scheduling",
+   "source_template": "g_scale_all_rows",
+   "label": "ask_relevant",
+   "tried": 6,
+   "valid": 6,
+   "matching": 4,
+   "robust": null
+  },
+  {
+   "id": "technician_routing_scheduling-under_specified-000-0018",
+   "model": "technician_routing_scheduling",
+   "source_template": "g_scale_column",
+   "label": "ask_relevant",
+   "tried": 12,
+   "valid": 12,
+   "matching": 1,
+   "robust": null
+  },
+  {
+   "id": "technician_routing_scheduling-under_specified-000-0019",
+   "model": "technician_routing_scheduling",
+   "source_template": "g_set_column",
+   "label": "ask_relevant",
+   "tried": 5,
+   "valid": 5,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "wedding_seating-under_specified-000-0000",
+   "model": "wedding_seating",
+   "source_template": "g_remove_row",
+   "label": "ask_relevant",
+   "tried": 12,
+   "valid": 12,
+   "matching": 10,
+   "robust": null
+  },
+  {
+   "id": "wedding_seating-under_specified-000-0001",
+   "model": "wedding_seating",
+   "source_template": "g_remove_row",
+   "label": "ask_relevant",
+   "tried": 12,
+   "valid": 12,
+   "matching": 10,
+   "robust": null
+  },
+  {
+   "id": "wedding_seating-under_specified-000-0002",
+   "model": "wedding_seating",
+   "source_template": "g_add_row",
+   "label": "ask_relevant",
+   "tried": 6,
+   "valid": 6,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "wedding_seating-under_specified-000-0003",
+   "model": "wedding_seating",
+   "source_template": "g_param",
+   "label": "ask_relevant",
+   "tried": 5,
+   "valid": 5,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "wedding_seating-under_specified-000-0004",
+   "model": "wedding_seating",
+   "source_template": "g_remove_row",
+   "label": "ask_relevant",
+   "tried": 12,
+   "valid": 12,
+   "matching": 11,
+   "robust": null
+  },
+  {
+   "id": "wedding_seating-under_specified-000-0005",
+   "model": "wedding_seating",
+   "source_template": "g_remove_row",
+   "label": "ask_relevant",
+   "tried": 12,
+   "valid": 12,
+   "matching": 10,
+   "robust": null
+  },
+  {
+   "id": "wedding_seating-under_specified-000-0006",
+   "model": "wedding_seating",
+   "source_template": "g_remove_row",
+   "label": "ask_relevant",
+   "tried": 12,
+   "valid": 12,
+   "matching": 11,
+   "robust": null
+  },
+  {
+   "id": "wedding_seating-under_specified-000-0007",
+   "model": "wedding_seating",
+   "source_template": "g_remove_row",
+   "label": "ask_relevant",
+   "tried": 12,
+   "valid": 12,
+   "matching": 11,
+   "robust": null
+  },
+  {
+   "id": "wedding_seating-under_specified-000-0008",
+   "model": "wedding_seating",
+   "source_template": "g_param",
+   "label": "ask_relevant",
+   "tried": 6,
+   "valid": 6,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "wedding_seating-under_specified-000-0009",
+   "model": "wedding_seating",
+   "source_template": "g_remove_row",
+   "label": "ask_relevant",
+   "tried": 12,
+   "valid": 12,
+   "matching": 11,
+   "robust": null
+  },
+  {
+   "id": "wedding_seating-under_specified-000-0010",
+   "model": "wedding_seating",
+   "source_template": "g_remove_row",
+   "label": "ask_relevant",
+   "tried": 12,
+   "valid": 12,
+   "matching": 11,
+   "robust": null
+  },
+  {
+   "id": "wedding_seating-under_specified-000-0011",
+   "model": "wedding_seating",
+   "source_template": "g_param",
+   "label": "ask_relevant",
+   "tried": 6,
+   "valid": 6,
+   "matching": 2,
+   "robust": null
+  },
+  {
+   "id": "wedding_seating-under_specified-000-0012",
+   "model": "wedding_seating",
+   "source_template": "g_param",
+   "label": "ask_relevant",
+   "tried": 5,
+   "valid": 5,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "wedding_seating-under_specified-000-0013",
+   "model": "wedding_seating",
+   "source_template": "g_remove_row",
+   "label": "ask_relevant",
+   "tried": 12,
+   "valid": 12,
+   "matching": 10,
+   "robust": null
+  },
+  {
+   "id": "wedding_seating-under_specified-000-0014",
+   "model": "wedding_seating",
+   "source_template": "g_param",
+   "label": "ask_relevant",
+   "tried": 5,
+   "valid": 5,
+   "matching": 0,
+   "robust": null
+  },
+  {
+   "id": "wedding_seating-under_specified-000-0015",
+   "model": "wedding_seating",
+   "source_template": "g_remove_row",
+   "label": "ask_relevant",
+   "tried": 12,
+   "valid": 12,
+   "matching": 10,
+   "robust": null
+  },
+  {
+   "id": "wedding_seating-under_specified-000-0016",
+   "model": "wedding_seating",
+   "source_template": "g_remove_row",
+   "label": "ask_relevant",
+   "tried": 12,
+   "valid": 12,
+   "matching": 10,
+   "robust": null
+  },
+  {
+   "id": "wedding_seating-under_specified-000-0017",
+   "model": "wedding_seating",
+   "source_template": "g_remove_row",
+   "label": "twin",
+   "tried": 12,
+   "valid": 12,
+   "matching": 12,
+   "robust": true
+  },
+  {
+   "id": "wedding_seating-under_specified-000-0018",
+   "model": "wedding_seating",
+   "source_template": "g_remove_row",
+   "label": "ask_relevant",
+   "tried": 12,
+   "valid": 12,
+   "matching": 10,
+   "robust": null
+  },
+  {
+   "id": "wedding_seating-under_specified-000-0019",
+   "model": "wedding_seating",
+   "source_template": "g_remove_row",
+   "label": "ask_relevant",
+   "tried": 12,
+   "valid": 12,
+   "matching": 11,
+   "robust": null
+  }
+ ],
+ "extra_twins": [
+  {
+   "id": "airline_planning-under_specified-100-0000",
+   "model": "airline_planning",
+   "source_template": "g_scale_column",
+   "label": "twin",
+   "tried": 6,
+   "valid": 6,
+   "matching": 6,
+   "robust": true
+  },
+  {
+   "id": "airline_planning-under_specified-100-0009",
+   "model": "airline_planning",
+   "source_template": "g_scale_column",
+   "label": "twin",
+   "tried": 12,
+   "valid": 12,
+   "matching": 12,
+   "robust": true
+  },
+  {
+   "id": "airline_planning-under_specified-100-0023",
+   "model": "airline_planning",
+   "source_template": "g_set_column",
+   "label": "twin",
+   "tried": 6,
+   "valid": 6,
+   "matching": 6,
+   "robust": true
+  },
+  {
+   "id": "airline_planning-under_specified-100-0027",
+   "model": "airline_planning",
+   "source_template": "g_scale_column",
+   "label": "twin",
+   "tried": 12,
+   "valid": 12,
+   "matching": 12,
+   "robust": true
+  },
+  {
+   "id": "airline_planning-under_specified-100-0028",
+   "model": "airline_planning",
+   "source_template": "g_set_column",
+   "label": "twin",
+   "tried": 6,
+   "valid": 6,
+   "matching": 6,
+   "robust": true
+  },
+  {
+   "id": "airline_planning-under_specified-100-0032",
+   "model": "airline_planning",
+   "source_template": "g_set_column",
+   "label": "twin",
+   "tried": 12,
+   "valid": 12,
+   "matching": 12,
+   "robust": true
+  },
+  {
+   "id": "airline_planning-under_specified-100-0035",
+   "model": "airline_planning",
+   "source_template": "g_set_column",
+   "label": "twin",
+   "tried": 6,
+   "valid": 6,
+   "matching": 6,
+   "robust": true
+  },
+  {
+   "id": "assignment_with_constraints-under_specified-100-0005",
+   "model": "assignment_with_constraints",
+   "source_template": "g_scale_column",
+   "label": "twin",
+   "tried": 6,
+   "valid": 6,
+   "matching": 6,
+   "robust": true
+  },
+  {
+   "id": "assignment_with_constraints-under_specified-100-0010",
+   "model": "assignment_with_constraints",
+   "source_template": "g_set_column",
+   "label": "twin",
+   "tried": 2,
+   "valid": 2,
+   "matching": 2,
+   "robust": true
+  },
+  {
+   "id": "assignment_with_constraints-under_specified-100-0012",
+   "model": "assignment_with_constraints",
+   "source_template": "g_scale_column",
+   "label": "twin",
+   "tried": 6,
+   "valid": 6,
+   "matching": 6,
+   "robust": true
+  },
+  {
+   "id": "assignment_with_constraints-under_specified-100-0013",
+   "model": "assignment_with_constraints",
+   "source_template": "g_set_column",
+   "label": "twin",
+   "tried": 6,
+   "valid": 6,
+   "matching": 6,
+   "robust": true
+  },
+  {
+   "id": "assignment_with_constraints-under_specified-100-0017",
+   "model": "assignment_with_constraints",
+   "source_template": "g_scale_column",
+   "label": "twin",
+   "tried": 6,
+   "valid": 6,
+   "matching": 6,
+   "robust": true
+  },
+  {
+   "id": "assignment_with_constraints-under_specified-100-0020",
+   "model": "assignment_with_constraints",
+   "source_template": "g_scale_column",
+   "label": "twin",
+   "tried": 6,
+   "valid": 6,
+   "matching": 6,
+   "robust": true
+  },
+  {
+   "id": "assignment_with_constraints-under_specified-100-0024",
+   "model": "assignment_with_constraints",
+   "source_template": "g_scale_column",
+   "label": "twin",
+   "tried": 6,
+   "valid": 6,
+   "matching": 6,
+   "robust": true
+  },
+  {
+   "id": "assignment_with_constraints-under_specified-100-0025",
+   "model": "assignment_with_constraints",
+   "source_template": "g_set_column",
+   "label": "twin",
+   "tried": 6,
+   "valid": 6,
+   "matching": 6,
+   "robust": true
+  },
+  {
+   "id": "assignment_with_constraints-under_specified-100-0026",
+   "model": "assignment_with_constraints",
+   "source_template": "g_set_column",
+   "label": "twin",
+   "tried": 1,
+   "valid": 1,
+   "matching": 1,
+   "robust": true
+  },
+  {
+   "id": "assignment_with_constraints-under_specified-100-0027",
+   "model": "assignment_with_constraints",
+   "source_template": "g_scale_column",
+   "label": "twin",
+   "tried": 6,
+   "valid": 6,
+   "matching": 6,
+   "robust": true
+  },
+  {
+   "id": "assignment_with_constraints-under_specified-100-0030",
+   "model": "assignment_with_constraints",
+   "source_template": "g_scale_column",
+   "label": "twin",
+   "tried": 6,
+   "valid": 6,
+   "matching": 6,
+   "robust": true
+  },
+  {
+   "id": "assignment_with_constraints-under_specified-100-0031",
+   "model": "assignment_with_constraints",
+   "source_template": "g_scale_column",
+   "label": "twin",
+   "tried": 12,
+   "valid": 12,
+   "matching": 12,
+   "robust": true
+  },
+  {
+   "id": "assignment_with_constraints-under_specified-100-0032",
+   "model": "assignment_with_constraints",
+   "source_template": "g_scale_column",
+   "label": "twin",
+   "tried": 6,
+   "valid": 6,
+   "matching": 6,
+   "robust": true
+  },
+  {
+   "id": "assignment_with_constraints-under_specified-100-0035",
+   "model": "assignment_with_constraints",
+   "source_template": "g_set_column",
+   "label": "twin",
+   "tried": 5,
+   "valid": 5,
+   "matching": 5,
+   "robust": true
+  },
+  {
+   "id": "assignment_with_constraints-under_specified-100-0036",
+   "model": "assignment_with_constraints",
+   "source_template": "g_scale_column",
+   "label": "twin",
+   "tried": 6,
+   "valid": 6,
+   "matching": 6,
+   "robust": true
+  },
+  {
+   "id": "battery_scheduling-under_specified-100-0011",
+   "model": "battery_scheduling",
+   "source_template": "g_scale_column",
+   "label": "twin",
+   "tried": 6,
+   "valid": 6,
+   "matching": 6,
+   "robust": false
+  },
+  {
+   "id": "battery_scheduling-under_specified-100-0023",
+   "model": "battery_scheduling",
+   "source_template": "g_set_column",
+   "label": "twin",
+   "tried": 12,
+   "valid": 12,
+   "matching": 12,
+   "robust": false
+  },
+  {
+   "id": "battery_scheduling-under_specified-100-0033",
+   "model": "battery_scheduling",
+   "source_template": "g_cap_measure_scope",
+   "label": "twin",
+   "tried": 12,
+   "valid": 12,
+   "matching": 12,
+   "robust": false
+  },
+  {
+   "id": "bin_packing-under_specified-100-0000",
+   "model": "bin_packing",
+   "source_template": "g_scale_column",
+   "label": "twin",
+   "tried": 6,
+   "valid": 6,
+   "matching": 6,
+   "robust": true
+  },
+  {
+   "id": "bin_packing-under_specified-100-0001",
+   "model": "bin_packing",
+   "source_template": "g_set_column",
+   "label": "twin",
+   "tried": 12,
+   "valid": 12,
+   "matching": 12,
+   "robust": true
+  },
+  {
+   "id": "bin_packing-under_specified-100-0005",
+   "model": "bin_packing",
+   "source_template": "g_add_row",
+   "label": "twin",
+   "tried": 6,
+   "valid": 6,
+   "matching": 6,
+   "robust": true
+  },
+  {
+   "id": "bin_packing-under_specified-100-0006",
+   "model": "bin_packing",
+   "source_template": "g_remove_row",
+   "label": "twin",
+   "tried": 10,
+   "valid": 10,
+   "matching": 10,
+   "robust": true
+  },
+  {
+   "id": "bin_packing-under_specified-100-0009",
+   "model": "bin_packing",
+   "source_template": "g_scale_column",
+   "label": "twin",
+   "tried": 12,
+   "valid": 12,
+   "matching": 12,
+   "robust": true
+  },
+  {
+   "id": "bin_packing-under_specified-100-0013",
+   "model": "bin_packing",
+   "source_template": "g_scale_column",
+   "label": "twin",
+   "tried": 6,
+   "valid": 6,
+   "matching": 6,
+   "robust": true
+  },
+  {
+   "id": "bin_packing-under_specified-100-0014",
+   "model": "bin_packing",
+   "source_template": "g_add_row",
+   "label": "twin",
+   "tried": 6,
+   "valid": 6,
+   "matching": 6,
+   "robust": true
+  },
+  {
+   "id": "bin_packing-under_specified-100-0018",
+   "model": "bin_packing",
+   "source_template": "g_scale_column",
+   "label": "twin",
+   "tried": 12,
+   "valid": 12,
+   "matching": 12,
+   "robust": true
+  },
+  {
+   "id": "bin_packing-under_specified-100-0022",
+   "model": "bin_packing",
+   "source_template": "g_cap_measure_scope",
+   "label": "twin",
+   "tried": 12,
+   "valid": 12,
+   "matching": 12,
+   "robust": true
+  },
+  {
+   "id": "bin_packing-under_specified-100-0024",
+   "model": "bin_packing",
+   "source_template": "g_cap_measure_scope",
+   "label": "twin",
+   "tried": 12,
+   "valid": 12,
+   "matching": 12,
+   "robust": true
+  },
+  {
+   "id": "bin_packing-under_specified-100-0026",
+   "model": "bin_packing",
+   "source_template": "g_set_column",
+   "label": "twin",
+   "tried": 12,
+   "valid": 12,
+   "matching": 12,
+   "robust": true
+  },
+  {
+   "id": "bin_packing-under_specified-100-0030",
+   "model": "bin_packing",
+   "source_template": "g_remove_row",
+   "label": "twin",
+   "tried": 10,
+   "valid": 10,
+   "matching": 10,
+   "robust": true
+  },
+  {
+   "id": "bin_packing-under_specified-100-0031",
+   "model": "bin_packing",
+   "source_template": "g_remove_row",
+   "label": "twin",
+   "tried": 10,
+   "valid": 10,
+   "matching": 10,
+   "robust": true
+  },
+  {
+   "id": "bin_packing-under_specified-100-0038",
+   "model": "bin_packing",
+   "source_template": "g_remove_row",
+   "label": "twin",
+   "tried": 10,
+   "valid": 10,
+   "matching": 10,
+   "robust": true
+  },
+  {
+   "id": "car_rental-under_specified-100-0036",
+   "model": "car_rental",
+   "source_template": "g_floor_measure_scope",
+   "label": "twin",
+   "tried": 9,
+   "valid": 9,
+   "matching": 9,
+   "robust": true
+  },
+  {
+   "id": "car_rental-under_specified-100-0037",
+   "model": "car_rental",
+   "source_template": "g_set_column",
+   "label": "twin",
+   "tried": 6,
+   "valid": 6,
+   "matching": 6,
+   "robust": true
+  },
+  {
+   "id": "car_rental_2-under_specified-100-0013",
+   "model": "car_rental_2",
+   "source_template": "g_cap_measure_total",
+   "label": "twin",
+   "tried": 5,
+   "valid": 5,
+   "matching": 5,
+   "robust": true
+  },
+  {
+   "id": "car_rental_2-under_specified-100-0026",
+   "model": "car_rental_2",
+   "source_template": "g_cap_measure_total",
+   "label": "twin",
+   "tried": 6,
+   "valid": 6,
+   "matching": 6,
+   "robust": true
+  },
+  {
+   "id": "covid19_facility_location-under_specified-100-0000",
+   "model": "covid19_facility_location",
+   "source_template": "g_scale_column",
+   "label": "twin",
+   "tried": 6,
+   "valid": 6,
+   "matching": 6,
+   "robust": true
+  },
+  {
+   "id": "covid19_facility_location-under_specified-100-0005",
+   "model": "covid19_facility_location",
+   "source_template": "g_param",
+   "label": "twin",
+   "tried": 6,
+   "valid": 6,
+   "matching": 6,
+   "robust": true
+  },
+  {
+   "id": "covid19_facility_location-under_specified-100-0006",
+   "model": "covid19_facility_location",
+   "source_template": "g_set_column",
+   "label": "twin",
+   "tried": 6,
+   "valid": 6,
+   "matching": 6,
+   "robust": true
+  },
+  {
+   "id": "covid19_facility_location-under_specified-100-0012",
+   "model": "covid19_facility_location",
+   "source_template": "g_param",
+   "label": "twin",
+   "tried": 6,
+   "valid": 6,
+   "matching": 6,
+   "robust": true
+  },
+  {
+   "id": "covid19_facility_location-under_specified-100-0034",
+   "model": "covid19_facility_location",
+   "source_template": "g_param",
+   "label": "twin",
+   "tried": 5,
+   "valid": 5,
+   "matching": 5,
+   "robust": true
+  },
+  {
+   "id": "economic_planning-under_specified-100-0000",
+   "model": "economic_planning",
+   "source_template": "g_scale_column",
+   "label": "twin",
+   "tried": 6,
+   "valid": 6,
+   "matching": 6,
+   "robust": true
+  },
+  {
+   "id": "economic_planning-under_specified-100-0004",
+   "model": "economic_planning",
+   "source_template": "g_set_column",
+   "label": "twin",
+   "tried": 5,
+   "valid": 5,
+   "matching": 5,
+   "robust": true
+  },
+  {
+   "id": "factory_planning-under_specified-100-0002",
+   "model": "factory_planning",
+   "source_template": "demand_set",
+   "label": "twin",
+   "tried": 6,
+   "valid": 6,
+   "matching": 6,
+   "robust": true
+  },
+  {
+   "id": "factory_planning_2-under_specified-100-0001",
+   "model": "factory_planning_2",
+   "source_template": "g_set_column",
+   "label": "twin",
+   "tried": 6,
+   "valid": 6,
+   "matching": 6,
+   "robust": true
+  },
+  {
+   "id": "factory_planning_2-under_specified-100-0002",
+   "model": "factory_planning_2",
+   "source_template": "g_set_column",
+   "label": "twin",
+   "tried": 6,
+   "valid": 6,
+   "matching": 6,
+   "robust": true
+  },
+  {
+   "id": "factory_planning_2-under_specified-100-0022",
+   "model": "factory_planning_2",
+   "source_template": "g_scale_column",
+   "label": "twin",
+   "tried": 6,
+   "valid": 6,
+   "matching": 6,
+   "robust": true
+  },
+  {
+   "id": "factory_planning_2-under_specified-100-0029",
+   "model": "factory_planning_2",
+   "source_template": "g_scale_all_rows",
+   "label": "twin",
+   "tried": 6,
+   "valid": 6,
+   "matching": 6,
+   "robust": true
+  },
+  {
+   "id": "factory_planning_2-under_specified-100-0032",
+   "model": "factory_planning_2",
+   "source_template": "g_set_column",
+   "label": "twin",
+   "tried": 5,
+   "valid": 5,
+   "matching": 5,
+   "robust": true
+  },
+  {
+   "id": "fantasy_basketball-under_specified-100-0006",
+   "model": "fantasy_basketball",
+   "source_template": "g_set_column",
+   "label": "twin",
+   "tried": 6,
+   "valid": 6,
+   "matching": 6,
+   "robust": true
+  },
+  {
+   "id": "fantasy_basketball-under_specified-100-0009",
+   "model": "fantasy_basketball",
+   "source_template": "g_scale_column",
+   "label": "twin",
+   "tried": 6,
+   "valid": 6,
+   "matching": 6,
+   "robust": true
+  },
+  {
+   "id": "fantasy_basketball-under_specified-100-0010",
+   "model": "fantasy_basketball",
+   "source_template": "g_scale_column",
+   "label": "twin",
+   "tried": 12,
+   "valid": 12,
+   "matching": 12,
+   "robust": true
+  },
+  {
+   "id": "fantasy_basketball-under_specified-100-0011",
+   "model": "fantasy_basketball",
+   "source_template": "g_scale_column",
+   "label": "twin",
+   "tried": 12,
+   "valid": 12,
+   "matching": 12,
+   "robust": false
+  },
+  {
+   "id": "fantasy_basketball-under_specified-100-0018",
+   "model": "fantasy_basketball",
+   "source_template": "g_scale_column",
+   "label": "twin",
+   "tried": 6,
+   "valid": 6,
+   "matching": 6,
+   "robust": true
+  },
+  {
+   "id": "fantasy_basketball-under_specified-100-0022",
+   "model": "fantasy_basketball",
+   "source_template": "g_set_column",
+   "label": "twin",
+   "tried": 6,
+   "valid": 6,
+   "matching": 6,
+   "robust": true
+  },
+  {
+   "id": "fantasy_basketball-under_specified-100-0031",
+   "model": "fantasy_basketball",
+   "source_template": "g_scale_column",
+   "label": "twin",
+   "tried": 12,
+   "valid": 12,
+   "matching": 12,
+   "robust": true
+  },
+  {
+   "id": "fantasy_basketball-under_specified-100-0033",
+   "model": "fantasy_basketball",
+   "source_template": "g_set_column",
+   "label": "twin",
+   "tried": 6,
+   "valid": 6,
+   "matching": 6,
+   "robust": true
+  },
+  {
+   "id": "fantasy_basketball-under_specified-100-0034",
+   "model": "fantasy_basketball",
+   "source_template": "g_scale_column",
+   "label": "twin",
+   "tried": 12,
+   "valid": 12,
+   "matching": 12,
+   "robust": true
+  },
+  {
+   "id": "fantasy_basketball-under_specified-100-0039",
+   "model": "fantasy_basketball",
+   "source_template": "g_set_column",
+   "label": "twin",
+   "tried": 6,
+   "valid": 6,
+   "matching": 6,
+   "robust": true
+  },
+  {
+   "id": "farm_planning-under_specified-100-0000",
+   "model": "farm_planning",
+   "source_template": "g_scale_column",
+   "label": "twin",
+   "tried": 6,
+   "valid": 6,
+   "matching": 6,
+   "robust": false
+  },
+  {
+   "id": "farm_planning-under_specified-100-0026",
+   "model": "farm_planning",
+   "source_template": "g_scale_column",
+   "label": "twin",
+   "tried": 6,
+   "valid": 6,
+   "matching": 6,
+   "robust": true
+  },
+  {
+   "id": "farm_planning-under_specified-100-0031",
+   "model": "farm_planning",
+   "source_template": "g_scale_column",
+   "label": "twin",
+   "tried": 6,
+   "valid": 6,
+   "matching": 6,
+   "robust": true
+  },
+  {
+   "id": "farm_planning-under_specified-100-0034",
+   "model": "farm_planning",
+   "source_template": "g_add_row",
+   "label": "twin",
+   "tried": 6,
+   "valid": 6,
+   "matching": 6,
+   "robust": true
+  },
+  {
+   "id": "farm_planning-under_specified-100-0036",
+   "model": "farm_planning",
+   "source_template": "g_scale_column",
+   "label": "twin",
+   "tried": 6,
+   "valid": 6,
+   "matching": 6,
+   "robust": true
+  },
+  {
+   "id": "farm_planning-under_specified-100-0037",
+   "model": "farm_planning",
+   "source_template": "g_set_column",
+   "label": "twin",
+   "tried": 6,
+   "valid": 6,
+   "matching": 6,
+   "robust": true
+  },
+  {
+   "id": "farm_planning-under_specified-100-0039",
+   "model": "farm_planning",
+   "source_template": "g_set_column",
+   "label": "twin",
+   "tried": 8,
+   "valid": 8,
+   "matching": 8,
+   "robust": true
+  },
+  {
+   "id": "food_manufacture-under_specified-100-0001",
+   "model": "food_manufacture",
+   "source_template": "g_set_column",
+   "label": "twin",
+   "tried": 6,
+   "valid": 6,
+   "matching": 6,
+   "robust": true
+  },
+  {
+   "id": "food_manufacture-under_specified-100-0009",
+   "model": "food_manufacture",
+   "source_template": "g_scale_column",
+   "label": "twin",
+   "tried": 6,
+   "valid": 6,
+   "matching": 6,
+   "robust": true
+  },
+  {
+   "id": "food_manufacture-under_specified-100-0027",
+   "model": "food_manufacture",
+   "source_template": "g_scale_column",
+   "label": "twin",
+   "tried": 6,
+   "valid": 6,
+   "matching": 6,
+   "robust": true
+  },
+  {
+   "id": "food_manufacture-under_specified-100-0032",
+   "model": "food_manufacture",
+   "source_template": "g_set_column",
+   "label": "twin",
+   "tried": 6,
+   "valid": 6,
+   "matching": 6,
+   "robust": true
+  },
+  {
+   "id": "food_manufacture-under_specified-100-0036",
+   "model": "food_manufacture",
+   "source_template": "g_scale_column",
+   "label": "twin",
+   "tried": 6,
+   "valid": 6,
+   "matching": 6,
+   "robust": true
+  },
+  {
+   "id": "food_manufacture-under_specified-100-0039",
+   "model": "food_manufacture",
+   "source_template": "g_param",
+   "label": "twin",
+   "tried": 5,
+   "valid": 5,
+   "matching": 5,
+   "robust": true
+  },
+  {
+   "id": "food_supply-under_specified-100-0000",
+   "model": "food_supply",
+   "source_template": "g_scale_column",
+   "label": "twin",
+   "tried": 6,
+   "valid": 6,
+   "matching": 6,
+   "robust": true
+  },
+  {
+   "id": "food_supply-under_specified-100-0019",
+   "model": "food_supply",
+   "source_template": "g_set_column",
+   "label": "twin",
+   "tried": 6,
+   "valid": 6,
+   "matching": 6,
+   "robust": false
+  },
+  {
+   "id": "food_supply-under_specified-100-0026",
+   "model": "food_supply",
+   "source_template": "g_floor_measure_scope",
+   "label": "twin",
+   "tried": 12,
+   "valid": 12,
+   "matching": 12,
+   "robust": true
+  },
+  {
+   "id": "food_supply-under_specified-100-0028",
+   "model": "food_supply",
+   "source_template": "g_set_column",
+   "label": "twin",
+   "tried": 12,
+   "valid": 12,
+   "matching": 12,
+   "robust": false
+  },
+  {
+   "id": "food_supply-under_specified-100-0030",
+   "model": "food_supply",
+   "source_template": "g_param",
+   "label": "twin",
+   "tried": 6,
+   "valid": 6,
+   "matching": 6,
+   "robust": true
+  },
+  {
+   "id": "jobshop_ft06-under_specified-100-0003",
+   "model": "jobshop_ft06",
+   "source_template": "g_scale_all_rows",
+   "label": "twin",
+   "tried": 6,
+   "valid": 6,
+   "matching": 6,
+   "robust": true
+  },
+  {
+   "id": "jobshop_ft06-under_specified-100-0006",
+   "model": "jobshop_ft06",
+   "source_template": "g_scale_all_rows",
+   "label": "twin",
+   "tried": 6,
+   "valid": 6,
+   "matching": 6,
+   "robust": true
+  },
+  {
+   "id": "jobshop_ft06-under_specified-100-0014",
+   "model": "jobshop_ft06",
+   "source_template": "g_scale_all_rows",
+   "label": "twin",
+   "tried": 6,
+   "valid": 6,
+   "matching": 6,
+   "robust": true
+  },
+  {
+   "id": "jobshop_ft06-under_specified-100-0038",
+   "model": "jobshop_ft06",
+   "source_template": "g_scale_all_rows",
+   "label": "twin",
+   "tried": 6,
+   "valid": 6,
+   "matching": 6,
+   "robust": true
+  },
+  {
+   "id": "manpower_planning-under_specified-100-0000",
+   "model": "manpower_planning",
+   "source_template": "g_scale_column",
+   "label": "twin",
+   "tried": 6,
+   "valid": 6,
+   "matching": 6,
+   "robust": true
+  },
+  {
+   "id": "manpower_planning-under_specified-100-0006",
+   "model": "manpower_planning",
+   "source_template": "g_floor_measure_scope",
+   "label": "twin",
+   "tried": 8,
+   "valid": 8,
+   "matching": 8,
+   "robust": true
+  },
+  {
+   "id": "manpower_planning-under_specified-100-0007",
+   "model": "manpower_planning",
+   "source_template": "g_scale_column",
+   "label": "twin",
+   "tried": 8,
+   "valid": 8,
+   "matching": 8,
+   "robust": true
+  },
+  {
+   "id": "manpower_planning-under_specified-100-0010",
+   "model": "manpower_planning",
+   "source_template": "g_set_column",
+   "label": "twin",
+   "tried": 6,
+   "valid": 6,
+   "matching": 6,
+   "robust": true
+  },
+  {
+   "id": "manpower_planning-under_specified-100-0011",
+   "model": "manpower_planning",
+   "source_template": "g_scale_column",
+   "label": "twin",
+   "tried": 8,
+   "valid": 8,
+   "matching": 8,
+   "robust": true
+  },
+  {
+   "id": "manpower_planning-under_specified-100-0018",
+   "model": "manpower_planning",
+   "source_template": "g_scale_column",
+   "label": "twin",
+   "tried": 6,
+   "valid": 6,
+   "matching": 6,
+   "robust": true
+  },
+  {
+   "id": "manpower_planning-under_specified-100-0020",
+   "model": "manpower_planning",
+   "source_template": "g_scale_all_rows",
+   "label": "twin",
+   "tried": 6,
+   "valid": 6,
+   "matching": 6,
+   "robust": true
+  },
+  {
+   "id": "manpower_planning-under_specified-100-0027",
+   "model": "manpower_planning",
+   "source_template": "g_set_column",
+   "label": "twin",
+   "tried": 6,
+   "valid": 6,
+   "matching": 6,
+   "robust": true
+  },
+  {
+   "id": "manpower_planning-under_specified-100-0028",
+   "model": "manpower_planning",
+   "source_template": "g_set_column",
+   "label": "twin",
+   "tried": 6,
+   "valid": 6,
+   "matching": 6,
+   "robust": true
+  },
+  {
+   "id": "manpower_planning-under_specified-100-0029",
+   "model": "manpower_planning",
+   "source_template": "g_scale_all_rows",
+   "label": "twin",
+   "tried": 6,
+   "valid": 6,
+   "matching": 6,
+   "robust": true
+  },
+  {
+   "id": "manpower_planning-under_specified-100-0031",
+   "model": "manpower_planning",
+   "source_template": "g_scale_all_rows",
+   "label": "twin",
+   "tried": 6,
+   "valid": 6,
+   "matching": 6,
+   "robust": true
+  },
+  {
+   "id": "manpower_planning-under_specified-100-0032",
+   "model": "manpower_planning",
+   "source_template": "g_set_column",
+   "label": "twin",
+   "tried": 6,
+   "valid": 6,
+   "matching": 6,
+   "robust": true
+  },
+  {
+   "id": "manpower_planning-under_specified-100-0034",
+   "model": "manpower_planning",
+   "source_template": "g_floor_measure_scope",
+   "label": "twin",
+   "tried": 8,
+   "valid": 8,
+   "matching": 8,
+   "robust": true
+  },
+  {
+   "id": "manpower_planning-under_specified-100-0036",
+   "model": "manpower_planning",
+   "source_template": "g_scale_column",
+   "label": "twin",
+   "tried": 8,
+   "valid": 8,
+   "matching": 8,
+   "robust": true
+  },
+  {
+   "id": "manpower_planning-under_specified-100-0037",
+   "model": "manpower_planning",
+   "source_template": "g_set_column",
+   "label": "twin",
+   "tried": 8,
+   "valid": 8,
+   "matching": 8,
+   "robust": true
+  },
+  {
+   "id": "manpower_planning-under_specified-100-0038",
+   "model": "manpower_planning",
+   "source_template": "g_scale_all_rows",
+   "label": "twin",
+   "tried": 6,
+   "valid": 6,
+   "matching": 6,
+   "robust": true
+  },
+  {
+   "id": "multiple_knapsack-under_specified-100-0011",
+   "model": "multiple_knapsack",
+   "source_template": "g_remove_row",
+   "label": "twin",
+   "tried": 4,
+   "valid": 4,
+   "matching": 4,
+   "robust": true
+  },
+  {
+   "id": "multiple_knapsack-under_specified-100-0012",
+   "model": "multiple_knapsack",
+   "source_template": "g_remove_row",
+   "label": "twin",
+   "tried": 4,
+   "valid": 4,
+   "matching": 4,
+   "robust": true
+  },
+  {
+   "id": "multiple_knapsack-under_specified-100-0032",
+   "model": "multiple_knapsack",
+   "source_template": "g_add_row",
+   "label": "twin",
+   "tried": 6,
+   "valid": 6,
+   "matching": 6,
+   "robust": true
+  },
+  {
+   "id": "optimize_power_schedule-under_specified-100-0000",
+   "model": "optimize_power_schedule",
+   "source_template": "g_scale_column",
+   "label": "twin",
+   "tried": 6,
+   "valid": 6,
+   "matching": 6,
+   "robust": true
+  },
+  {
+   "id": "optimize_power_schedule-under_specified-100-0005",
+   "model": "optimize_power_schedule",
+   "source_template": "g_set_column",
+   "label": "twin",
+   "tried": 11,
+   "valid": 11,
+   "matching": 11,
+   "robust": true
+  },
+  {
+   "id": "optimize_power_schedule-under_specified-100-0008",
+   "model": "optimize_power_schedule",
+   "source_template": "g_scale_column",
+   "label": "twin",
+   "tried": 6,
+   "valid": 6,
+   "matching": 6,
+   "robust": true
+  },
+  {
+   "id": "optimize_power_schedule-under_specified-100-0009",
+   "model": "optimize_power_schedule",
+   "source_template": "g_scale_column",
+   "label": "twin",
+   "tried": 6,
+   "valid": 6,
+   "matching": 6,
+   "robust": true
+  },
+  {
+   "id": "optimize_power_schedule-under_specified-100-0012",
+   "model": "optimize_power_schedule",
+   "source_template": "g_set_column",
+   "label": "twin",
+   "tried": 6,
+   "valid": 6,
+   "matching": 6,
+   "robust": true
+  },
+  {
+   "id": "optimize_power_schedule-under_specified-100-0013",
+   "model": "optimize_power_schedule",
+   "source_template": "g_cap_measure_total",
+   "label": "twin",
+   "tried": 1,
+   "valid": 1,
+   "matching": 1,
+   "robust": false
+  },
+  {
+   "id": "optimize_power_schedule-under_specified-100-0014",
+   "model": "optimize_power_schedule",
+   "source_template": "g_set_column",
+   "label": "twin",
+   "tried": 11,
+   "valid": 11,
+   "matching": 11,
+   "robust": true
+  },
+  {
+   "id": "optimize_power_schedule-under_specified-100-0017",
+   "model": "optimize_power_schedule",
+   "source_template": "g_cap_measure_total",
+   "label": "twin",
+   "tried": 1,
+   "valid": 1,
+   "matching": 1,
+   "robust": true
+  },
+  {
+   "id": "optimize_power_schedule-under_specified-100-0018",
+   "model": "optimize_power_schedule",
+   "source_template": "g_scale_column",
+   "label": "twin",
+   "tried": 11,
+   "valid": 11,
+   "matching": 11,
+   "robust": true
+  },
+  {
+   "id": "optimize_power_schedule-under_specified-100-0019",
+   "model": "optimize_power_schedule",
+   "source_template": "g_set_column",
+   "label": "twin",
+   "tried": 5,
+   "valid": 5,
+   "matching": 5,
+   "robust": true
+  },
+  {
+   "id": "optimize_power_schedule-under_specified-100-0020",
+   "model": "optimize_power_schedule",
+   "source_template": "g_scale_all_rows",
+   "label": "twin",
+   "tried": 6,
+   "valid": 6,
+   "matching": 6,
+   "robust": true
+  },
+  {
+   "id": "optimize_power_schedule-under_specified-100-0026",
+   "model": "optimize_power_schedule",
+   "source_template": "g_cap_measure_total",
+   "label": "twin",
+   "tried": 2,
+   "valid": 2,
+   "matching": 2,
+   "robust": false
+  },
+  {
+   "id": "optimize_power_schedule-under_specified-100-0027",
+   "model": "optimize_power_schedule",
+   "source_template": "g_scale_column",
+   "label": "twin",
+   "tried": 6,
+   "valid": 6,
+   "matching": 6,
+   "robust": true
+  },
+  {
+   "id": "optimize_power_schedule-under_specified-100-0029",
+   "model": "optimize_power_schedule",
+   "source_template": "g_scale_all_rows",
+   "label": "twin",
+   "tried": 6,
+   "valid": 6,
+   "matching": 6,
+   "robust": true
+  },
+  {
+   "id": "optimize_power_schedule-under_specified-100-0032",
+   "model": "optimize_power_schedule",
+   "source_template": "g_set_column",
+   "label": "twin",
+   "tried": 11,
+   "valid": 11,
+   "matching": 11,
+   "robust": false
+  },
+  {
+   "id": "optimize_power_schedule-under_specified-100-0033",
+   "model": "optimize_power_schedule",
+   "source_template": "g_floor_measure_scope",
+   "label": "twin",
+   "tried": 12,
+   "valid": 12,
+   "matching": 12,
+   "robust": true
+  },
+  {
+   "id": "optimize_power_schedule-under_specified-100-0034",
+   "model": "optimize_power_schedule",
+   "source_template": "g_scale_column",
+   "label": "twin",
+   "tried": 6,
+   "valid": 6,
+   "matching": 6,
+   "robust": true
+  },
+  {
+   "id": "optimize_power_schedule-under_specified-100-0035",
+   "model": "optimize_power_schedule",
+   "source_template": "g_scale_column",
+   "label": "twin",
+   "tried": 11,
+   "valid": 11,
+   "matching": 11,
+   "robust": true
+  },
+  {
+   "id": "optimize_power_schedule-under_specified-100-0036",
+   "model": "optimize_power_schedule",
+   "source_template": "g_scale_column",
+   "label": "twin",
+   "tried": 6,
+   "valid": 6,
+   "matching": 6,
+   "robust": true
+  },
+  {
+   "id": "optimize_power_schedule-under_specified-100-0037",
+   "model": "optimize_power_schedule",
+   "source_template": "g_scale_column",
+   "label": "twin",
+   "tried": 6,
+   "valid": 6,
+   "matching": 6,
+   "robust": true
+  },
+  {
+   "id": "power_generation_hydro-under_specified-100-0007",
+   "model": "power_generation_hydro",
+   "source_template": "g_cap_measure_scope",
+   "label": "twin",
+   "tried": 10,
+   "valid": 10,
+   "matching": 10,
+   "robust": false
+  },
+  {
+   "id": "power_generation_hydro-under_specified-100-0010",
+   "model": "power_generation_hydro",
+   "source_template": "g_set_column",
+   "label": "twin",
+   "tried": 6,
+   "valid": 6,
+   "matching": 6,
+   "robust": true
+  },
+  {
+   "id": "power_generation_hydro-under_specified-100-0013",
+   "model": "power_generation_hydro",
+   "source_template": "g_scale_column",
+   "label": "twin",
+   "tried": 6,
+   "valid": 6,
+   "matching": 6,
+   "robust": true
+  },
+  {
+   "id": "power_generation_hydro-under_specified-100-0017",
+   "model": "power_generation_hydro",
+   "source_template": "g_cap_measure_scope",
+   "label": "twin",
+   "tried": 10,
+   "valid": 10,
+   "matching": 10,
+   "robust": false
+  },
+  {
+   "id": "power_generation_hydro-under_specified-100-0018",
+   "model": "power_generation_hydro",
+   "source_template": "g_floor_measure_scope",
+   "label": "twin",
+   "tried": 10,
+   "valid": 10,
+   "matching": 10,
+   "robust": true
+  },
+  {
+   "id": "power_generation_hydro-under_specified-100-0021",
+   "model": "power_generation_hydro",
+   "source_template": "g_param",
+   "label": "twin",
+   "tried": 6,
+   "valid": 6,
+   "matching": 6,
+   "robust": true
+  },
+  {
+   "id": "power_generation_hydro-under_specified-100-0026",
+   "model": "power_generation_hydro",
+   "source_template": "g_param",
+   "label": "twin",
+   "tried": 6,
+   "valid": 6,
+   "matching": 6,
+   "robust": true
+  },
+  {
+   "id": "power_generation_hydro-under_specified-100-0028",
+   "model": "power_generation_hydro",
+   "source_template": "g_floor_measure_scope",
+   "label": "twin",
+   "tried": 10,
+   "valid": 10,
+   "matching": 10,
+   "robust": false
+  },
+  {
+   "id": "power_generation_hydro-under_specified-100-0031",
+   "model": "power_generation_hydro",
+   "source_template": "g_add_row",
+   "label": "twin",
+   "tried": 6,
+   "valid": 6,
+   "matching": 6,
+   "robust": true
+  },
+  {
+   "id": "power_generation_hydro-under_specified-100-0033",
+   "model": "power_generation_hydro",
+   "source_template": "g_cap_measure_scope",
+   "label": "twin",
+   "tried": 10,
+   "valid": 10,
+   "matching": 10,
+   "robust": true
+  },
+  {
+   "id": "power_generation_hydro-under_specified-100-0034",
+   "model": "power_generation_hydro",
+   "source_template": "g_floor_measure_scope",
+   "label": "twin",
+   "tried": 10,
+   "valid": 10,
+   "matching": 10,
+   "robust": true
+  },
+  {
+   "id": "railway_dispatching-under_specified-100-0000",
+   "model": "railway_dispatching",
+   "source_template": "g_scale_column",
+   "label": "twin",
+   "tried": 6,
+   "valid": 6,
+   "matching": 6,
+   "robust": true
+  },
+  {
+   "id": "railway_dispatching-under_specified-100-0003",
+   "model": "railway_dispatching",
+   "source_template": "g_cap_measure_scope",
+   "label": "twin",
+   "tried": 1,
+   "valid": 1,
+   "matching": 1,
+   "robust": true
+  },
+  {
+   "id": "railway_dispatching-under_specified-100-0008",
+   "model": "railway_dispatching",
+   "source_template": "g_cap_measure_total",
+   "label": "twin",
+   "tried": 3,
+   "valid": 3,
+   "matching": 3,
+   "robust": true
+  },
+  {
+   "id": "railway_dispatching-under_specified-100-0009",
+   "model": "railway_dispatching",
+   "source_template": "g_scale_column",
+   "label": "twin",
+   "tried": 6,
+   "valid": 6,
+   "matching": 6,
+   "robust": true
+  },
+  {
+   "id": "railway_dispatching-under_specified-100-0010",
+   "model": "railway_dispatching",
+   "source_template": "g_set_column",
+   "label": "twin",
+   "tried": 3,
+   "valid": 3,
+   "matching": 3,
+   "robust": true
+  },
+  {
+   "id": "railway_dispatching-under_specified-100-0012",
+   "model": "railway_dispatching",
+   "source_template": "g_scale_all_rows",
+   "label": "twin",
+   "tried": 6,
+   "valid": 6,
+   "matching": 6,
+   "robust": true
+  },
+  {
+   "id": "railway_dispatching-under_specified-100-0014",
+   "model": "railway_dispatching",
+   "source_template": "g_set_column",
+   "label": "twin",
+   "tried": 1,
+   "valid": 1,
+   "matching": 1,
+   "robust": true
+  },
+  {
+   "id": "railway_dispatching-under_specified-100-0017",
+   "model": "railway_dispatching",
+   "source_template": "g_cap_measure_total",
+   "label": "twin",
+   "tried": 4,
+   "valid": 4,
+   "matching": 4,
+   "robust": true
+  },
+  {
+   "id": "railway_dispatching-under_specified-100-0018",
+   "model": "railway_dispatching",
+   "source_template": "g_scale_column",
+   "label": "twin",
+   "tried": 6,
+   "valid": 6,
+   "matching": 6,
+   "robust": true
+  },
+  {
+   "id": "railway_dispatching-under_specified-100-0020",
+   "model": "railway_dispatching",
+   "source_template": "g_scale_all_rows",
+   "label": "twin",
+   "tried": 6,
+   "valid": 6,
+   "matching": 6,
+   "robust": true
+  },
+  {
+   "id": "railway_dispatching-under_specified-100-0028",
+   "model": "railway_dispatching",
+   "source_template": "g_set_column",
+   "label": "twin",
+   "tried": 1,
+   "valid": 1,
+   "matching": 1,
+   "robust": true
+  },
+  {
+   "id": "railway_dispatching-under_specified-100-0029",
+   "model": "railway_dispatching",
+   "source_template": "g_scale_all_rows",
+   "label": "twin",
+   "tried": 6,
+   "valid": 6,
+   "matching": 6,
+   "robust": true
+  },
+  {
+   "id": "railway_dispatching-under_specified-100-0034",
+   "model": "railway_dispatching",
+   "source_template": "g_scale_column",
+   "label": "twin",
+   "tried": 6,
+   "valid": 6,
+   "matching": 6,
+   "robust": true
+  },
+  {
+   "id": "railway_dispatching-under_specified-100-0036",
+   "model": "railway_dispatching",
+   "source_template": "g_scale_column",
+   "label": "twin",
+   "tried": 6,
+   "valid": 6,
+   "matching": 6,
+   "robust": true
+  },
+  {
+   "id": "railway_dispatching-under_specified-100-0038",
+   "model": "railway_dispatching",
+   "source_template": "g_scale_all_rows",
+   "label": "twin",
+   "tried": 6,
+   "valid": 6,
+   "matching": 6,
+   "robust": true
+  },
+  {
+   "id": "single_machine_scheduling-under_specified-100-0003",
+   "model": "single_machine_scheduling",
+   "source_template": "g_set_column",
+   "label": "twin",
+   "tried": 6,
+   "valid": 6,
+   "matching": 6,
+   "robust": true
+  },
+  {
+   "id": "single_machine_scheduling-under_specified-100-0004",
+   "model": "single_machine_scheduling",
+   "source_template": "g_cap_measure_scope",
+   "label": "twin",
+   "tried": 12,
+   "valid": 12,
+   "matching": 12,
+   "robust": true
+  },
+  {
+   "id": "single_machine_scheduling-under_specified-100-0005",
+   "model": "single_machine_scheduling",
+   "source_template": "g_set_column",
+   "label": "twin",
+   "tried": 6,
+   "valid": 6,
+   "matching": 6,
+   "robust": true
+  },
+  {
+   "id": "single_machine_scheduling-under_specified-100-0008",
+   "model": "single_machine_scheduling",
+   "source_template": "g_set_column",
+   "label": "twin",
+   "tried": 5,
+   "valid": 5,
+   "matching": 5,
+   "robust": true
+  },
+  {
+   "id": "single_machine_scheduling-under_specified-100-0009",
+   "model": "single_machine_scheduling",
+   "source_template": "g_scale_column",
+   "label": "twin",
+   "tried": 6,
+   "valid": 6,
+   "matching": 6,
+   "robust": true
+  },
+  {
+   "id": "single_machine_scheduling-under_specified-100-0010",
+   "model": "single_machine_scheduling",
+   "source_template": "g_set_column",
+   "label": "twin",
+   "tried": 5,
+   "valid": 5,
+   "matching": 5,
+   "robust": true
+  },
+  {
+   "id": "single_machine_scheduling-under_specified-100-0012",
+   "model": "single_machine_scheduling",
+   "source_template": "g_floor_measure_scope",
+   "label": "twin",
+   "tried": 12,
+   "valid": 12,
+   "matching": 12,
+   "robust": true
+  },
+  {
+   "id": "technician_routing_scheduling-under_specified-100-0000",
+   "model": "technician_routing_scheduling",
+   "source_template": "g_scale_column",
+   "label": "twin",
+   "tried": 6,
+   "valid": 6,
+   "matching": 6,
+   "robust": true
+  },
+  {
+   "id": "technician_routing_scheduling-under_specified-100-0005",
+   "model": "technician_routing_scheduling",
+   "source_template": "g_param",
+   "label": "twin",
+   "tried": 6,
+   "valid": 6,
+   "matching": 6,
+   "robust": true
+  },
+  {
+   "id": "technician_routing_scheduling-under_specified-100-0009",
+   "model": "technician_routing_scheduling",
+   "source_template": "g_scale_column",
+   "label": "twin",
+   "tried": 12,
+   "valid": 12,
+   "matching": 12,
+   "robust": true
+  },
+  {
+   "id": "technician_routing_scheduling-under_specified-100-0011",
+   "model": "technician_routing_scheduling",
+   "source_template": "g_scale_all_rows",
+   "label": "twin",
+   "tried": 6,
+   "valid": 6,
+   "matching": 6,
+   "robust": true
+  },
+  {
+   "id": "technician_routing_scheduling-under_specified-100-0012",
+   "model": "technician_routing_scheduling",
+   "source_template": "g_param",
+   "label": "twin",
+   "tried": 6,
+   "valid": 6,
+   "matching": 6,
+   "robust": true
+  },
+  {
+   "id": "technician_routing_scheduling-under_specified-100-0019",
+   "model": "technician_routing_scheduling",
+   "source_template": "g_set_column",
+   "label": "twin",
+   "tried": 6,
+   "valid": 6,
+   "matching": 6,
+   "robust": true
+  },
+  {
+   "id": "technician_routing_scheduling-under_specified-100-0025",
+   "model": "technician_routing_scheduling",
+   "source_template": "g_set_column",
+   "label": "twin",
+   "tried": 1,
+   "valid": 1,
+   "matching": 1,
+   "robust": true
+  },
+  {
+   "id": "technician_routing_scheduling-under_specified-100-0031",
+   "model": "technician_routing_scheduling",
+   "source_template": "g_scale_column",
+   "label": "twin",
+   "tried": 12,
+   "valid": 12,
+   "matching": 12,
+   "robust": true
+  },
+  {
+   "id": "technician_routing_scheduling-under_specified-100-0032",
+   "model": "technician_routing_scheduling",
+   "source_template": "g_param",
+   "label": "twin",
+   "tried": 6,
+   "valid": 6,
+   "matching": 6,
+   "robust": true
+  },
+  {
+   "id": "technician_routing_scheduling-under_specified-100-0036",
+   "model": "technician_routing_scheduling",
+   "source_template": "g_scale_column",
+   "label": "twin",
+   "tried": 6,
+   "valid": 6,
+   "matching": 6,
+   "robust": true
+  },
+  {
+   "id": "technician_routing_scheduling-under_specified-100-0038",
+   "model": "technician_routing_scheduling",
+   "source_template": "g_scale_all_rows",
+   "label": "twin",
+   "tried": 6,
+   "valid": 6,
+   "matching": 6,
+   "robust": true
+  },
+  {
+   "id": "wedding_seating-under_specified-100-0008",
+   "model": "wedding_seating",
+   "source_template": "g_remove_row",
+   "label": "twin",
+   "tried": 12,
+   "valid": 12,
+   "matching": 12,
+   "robust": true
+  }
+ ],
+ "extra_generated": 959,
+ "extra_seed": 100,
+ "robust_checked": true,
+ "seconds": 1832.4
+}
