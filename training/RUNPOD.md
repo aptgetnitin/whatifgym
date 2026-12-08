@@ -448,6 +448,24 @@ Problems: (1) `create-pod` with `minVcpuCountPerGpu: 24` was refused for capacit
 
 Kept: `training/results/run5_seed{2,3}_summary.json`, `results/baselines/pod/trained-run5-seed{2,3}/`. The two adapters (about 132 MB each) are on the Mac outside the repository.
 
+## B1: supervised baseline, then GRPO from it (Dec 8, Pacific)
+
+Goal: the comparison the ICML review ranked first. Does solver-reward RL add anything over supervised fine-tuning on the gold scenarios of the same pool? Code: `grpo_pilot.py --sft-epochs N --sft-data pool|candidates` (commit `e1ef6761`) and one script per pod, `training/pod_b1_run.sh SEED WORKERS SECRET [smoke]`:
+
+1. SFT on the 176 pool tasks' gold scenarios (3 epochs, lr 1e-4, loss on the answer only), scored on the run 5 evaluation sets (`eval_after_sft`), then GRPO 160 steps from there (run 5 recipe);
+2. SFT on all 669 candidates before the pass-rate filter (2 epochs), no GRPO;
+3. full-set scoring (`score_models.py --no-base`) of the three adapters `sft-pool`, `sft-grpo`, `sft-cand`.
+
+Budget: Runpod balance $25.75 (`get-balance`, Dec 8). Community-cloud RTX 4090 at **$0.34/hr** (catalog read) instead of secure at $0.89/hr, so B1 and E3 together fit the balance.
+
+**Smoke test.** Pod `eqkzmken33f2ag`, `whatifgym-b1-smoke`: RTX 4090, 25 vCPU, community cloud, host CUDA 13.0, $0.34/hr, image `runpod/pytorch:1.0.2-cu1281-torch280-ubuntu2404`, 50 GB disk, port `8000/http`. Created 2026-12-08 23:40:06 UTC (3:40 PM Pacific). On-pod deadline 3,600 s (`runpodctl remove pod`), set before any work. `bash training/pod_b1_run.sh 1 20 <secret> smoke` started 23:40:37.
+
+**Community hosts could not give PyTorch the GPU.** Three community RTX 4090 hosts (CUDA 13.0, drivers 580.178 and 580.196) showed the GPU in `nvidia-smi`, but `torch.cuda.is_available()` was False with "CUDA unknown error", both for the image's own torch 2.8 (cu128) and for the venv's torch, and both from `exec-pod` and from the container start command. Pods `eqkzmken33f2ag`, `k0hblr7q1n4jq3`, `63ppm8838oveym`, each terminated within minutes. Community hosts with CUDA 13.2, or with 12.8/12.9, had no capacity. Back to secure cloud ($0.89/hr), where it works.
+
+From now on the pod job starts from the container start command (`entrypoint ["/bin/bash","-c"]`, `cmd` = deadline timer, a GPU check written to the served folder, `git clone`, the pod script, then `sleep infinity`), so no `exec-pod` call is needed and a broken host shows up in the first minute (`gpucheck.txt`).
+
+**Smoke test, secure.** Pod `qv4zwvk2jy51ib`, `whatifgym-b1-smoke5`: RTX 4090, 16 vCPU, EU-RO-1, secure, host CUDA 13.2, $0.89/hr. Created 23:51:23 UTC; GPU check True; set-up started 23:51:33. On-pod deadline 3,600 s.
+
 ## Problems hit, in order
 
 1. `check_gpu.py` said `not sm_89` on the RTX 4090: a false alarm, fixed in `da6e3a8` (an `sm_86` build runs on `sm_89`).
