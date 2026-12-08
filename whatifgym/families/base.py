@@ -253,9 +253,11 @@ class TaskFamily:
             return None
 
     def generate(self, n: int, seed: int = 0, check_solvers: list[str] | None = None,
-                 max_seconds: float | None = None) -> list[Task]:
+                 max_seconds: float | None = None, require_effect: bool = True) -> list[Task]:
         """Generate up to ``n`` tasks. Stops early after ``60 * n`` attempts or ``max_seconds`` of wall time
-        (slow models such as column-enumerated set partitioning may legitimately yield fewer tasks)."""
+        (slow models such as column-enumerated set partitioning may legitimately yield fewer tasks).
+        ``require_effect=False`` keeps candidates whose outcome equals the base plan's (the twin controls of
+        ``whatifgym.readings``, where the hidden detail does not matter); benchmark files never use it."""
         rng = random.Random(seed)
         t_start = time.time()
         templates = self.templates()
@@ -305,7 +307,7 @@ class TaskFamily:
             if ref.scenario_hash in seen:
                 self.skipped["duplicate"] = self.skipped.get("duplicate", 0) + 1
                 continue
-            if ref.status == "optimal" and compare_results(self.ctx.base.to_dict(), ref.to_dict(), kpi_keys, rel_tol=3 * REL_TOL).match:
+            if require_effect and ref.status == "optimal" and compare_results(self.ctx.base.to_dict(), ref.to_dict(), kpi_keys, rel_tol=3 * REL_TOL).match:
                 self.skipped["no effect"] = self.skipped.get("no effect", 0) + 1
                 continue  # "no change" would be accepted: not a task
             stable = True

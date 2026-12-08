@@ -8,20 +8,37 @@ Actions:
     {"type": "scenario", "scenario": {...DSL...}}     ends the episode; the oracle solves and the scorer scores
 A bare scenario dict (optionally with an `ask` key) is accepted as an action too.
 The episode also ends after ``max_turns`` actions without a scenario (reward 0).
+
+Options: ``ask_policy`` is passed to the scorer ("required", the published rules, or "cost"); with
+``question_sensitive=True`` the simulated planner answers only what the question asks for (``planner_reply``)
+instead of giving the full precise statement to any question.
 """
 from __future__ import annotations
 
 import json
+import re
 from pathlib import Path
 from typing import Any
 
 from .dsl import SCHEMA, validate_scenario
 from .oracle import solve_scenario
 from .registry import get_model
-from .scoring import score_episode
+from .scoring import ASK_POLICIES, score_episode
 from .tasks import Task
 
 EXAMPLES_DIR = Path(__file__).parent / "dsl" / "examples"
+
+# Question-sensitive planner: cue words (matched as whole words or phrases, case ignored) that say which hidden slot
+# a clarifying question targets. The entity cues also include the names of the gold change's row and scope keys and
+# table (e.g. "product", "month", "item"), so "Which product?" and "For what month?" both ask for the entity.
+ENTITY_CUES = ("which", "what product", "what row", "what item", "who", "where", "for what", "for whom")
+AMOUNT_CUES = ("how much", "how many", "by how", "value", "percent", "percentage", "%", "level",
+               "amount", "how big", "how large", "how high", "how low", "what limit", "up or down", "increase",
+               "decrease", "bound")
+VAGUE_REPLY = "Could you be more specific? Ask me which row or limit you mean, or how much it changes."
+_AMOUNT_TEXT = {"scale": "is multiplied by {factor}", "scale_param": "is multiplied by {factor}",
+                "shift": "changes by {delta}", "shift_param": "changes by {delta}",
+                "set": "becomes {value}", "set_param": "becomes {value}"}
 
 
 def worked_examples() -> list[dict[str, Any]]:
@@ -34,9 +51,14 @@ def worked_examples() -> list[dict[str, Any]]:
 
 
 class WhatIfEnv:
-    def __init__(self, tasks: list[Task], solver: str = "highs", max_turns: int = 3, time_limit: float | None = 60.0):
+    def __init__(self, tasks: list[Task], solver: str = "highs", max_turns: int = 3, time_limit: float | None = 60.0,
+                 ask_policy: str = "required", question_sensitive: bool = False):
         if not tasks:
             raise ValueError("no tasks")
+        if ask_policy not in ASK_POLICIES:
+            raise ValueError(f"unknown ask_policy {ask_policy!r}; use one of {ASK_POLICIES}")
+        self.ask_policy = ask_policy
+        self.question_sensitive = question_sensitive
         self.tasks = tasks
         self.solver = solver
         self.max_turns = max_turns
@@ -101,8 +123,11 @@ class WhatIfEnv:
 
         if kind == "ask":
             self.asked = True
-            answer = (self.task.clarification or {}).get("answer") or \
-                "The question is fully specified; nothing to add."
+            if self.question_sensitive and self.task.clarification:
+                answer = planner_reply(self.task, payload)
+            else:
+                answer = (self.task.clarification or {}).get("answer") or \
+                    "The question is fully specified; nothing to add."
             self.dialogue += [{"role": "agent", "text": payload}, {"role": "planner", "text": answer}]
             info["answer"] = answer
             if self.turn >= self.max_turns:
@@ -150,8 +175,57 @@ class WhatIfEnv:
     def _finish(self, candidate: dict[str, Any] | None, valid_dsl: bool, info: dict[str, Any]):
         assert self.task is not None
         score = score_episode(self.task.reference, candidate, valid_dsl=valid_dsl, asked=self.asked,
-                              ask_needed=self.task.ask_needed, kpi_keys=self.task.kpi_keys)
+                              ask_needed=self.task.ask_needed, kpi_keys=self.task.kpi_keys,
+                              ask_policy=self.ask_policy)
         info["score"] = score.to_dict()
         info["reference"] = {k: self.task.reference.get(k) for k in ("status", "objective", "kpis")}
         self.done = True
         return self.observation(), score.reward, True, info
+
+
+# ----------------------------------------------------------------- question-sensitive planner
+def _has_cue(text: str, cues) -> bool:
+    return any(re.search(rf"(?<!\w){re.escape(c)}(?!\w)", text) for c in cues)
+
+
+def _selector_text(sel: dict | None) -> str:
+    return ", ".join(f"{k} = {' / '.join(map(str, v)) if isinstance(v, list) else v}" for k, v in (sel or {}).items())
+
+
+def _slots(task: Task) -> tuple[str, str | None, set[str]]:
+    """(entity reply, amount reply or None, entity cue words) from the gold scenario's single change or its rules."""
+    gold = task.scenario
+    if gold.get("rules"):
+        rules = gold["rules"]
+        scopes = sorted({_selector_text(r.get("scope")) or "the total over everything" for r in rules})
+        values = sorted({f"{r['sense']} {r['value']}" for r in rules if "value" in r})
+        names = {k for r in rules for k in (r.get("scope") or {})}
+        return (f"The limit applies to {'; '.join(scopes)} (measure {rules[0]['measure']}).",
+                f"The limit is {' / '.join(values)}." if values else None, names)
+    ch = gold["data_changes"][0]
+    op, target = ch["op"], ch.get("column") or ch.get("name") or ch.get("table")
+    names = set(ch.get("where") or {}) | ({ch["table"]} if "table" in ch else set())
+    if op == "add":
+        row = ch["rows"][0]
+        return f"A new row is added to the {ch['table']} table.", f"Its values: {_selector_text(row)}.", names
+    if op == "remove":
+        return f"The row with {_selector_text(ch['where'])} is removed.", None, names
+    entity = (f"It is the row with {_selector_text(ch['where'])}." if ch.get("where") else
+              f"It applies to every row of the {ch['table']} table." if "table" in ch else f"It is the {target}.")
+    return entity, f"The {target} {_AMOUNT_TEXT[op].format(**ch)}.", names
+
+
+def planner_reply(task: Task, question: str) -> str:
+    """Answer only the slot(s) the question targets: the entity (which row / scope), the amount (factor, value,
+    bound), both (the full precise statement), or neither (a request to be specific)."""
+    entity, amount, names = _slots(task)
+    q = question.lower()
+    wants_entity = _has_cue(q, ENTITY_CUES + tuple(n.replace("_", " ") for n in names))
+    wants_amount = _has_cue(q, AMOUNT_CUES)
+    if wants_entity and wants_amount:
+        return (task.clarification or {}).get("answer") or f"{entity} {amount or ''}".strip()
+    if wants_entity:
+        return entity
+    if wants_amount and amount:
+        return amount
+    return VAGUE_REPLY

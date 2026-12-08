@@ -11,7 +11,7 @@ whatifgym is a clean-room benchmark and reinforcement-learning environment for *
 > | Base models | 25 of 30, verified on HiGHS, SCIP and CBC |
 > | Task families | 10 of 10 |
 > | Tasks (current set) | 3,722 template tasks + 914 verified paraphrases (2 for each of the 457 fully specified test tasks), in 386 files; shared outcomes removed (`_v1`, section 11) |
-> | Tests | 766 pass, 7 slow tests skipped |
+> | Tests | 774 pass, 7 slow tests skipped |
 > | Untrained LLMs (current set, Nov 12) | Qwen3 4B 25.3 %, 8B 59.1 %, 14B 72.2 %, gpt-oss 20B 89.4 % (section 11) |
 > | Training result | GRPO on the training base (Qwen3-4B-Instruct-2507, 4-bit; not the Ollama Qwen3 4B of the baseline table), one GPU. Three base models held out, 80 steps: 55.7 % → 67.0 % on the held-out models (+11.3 points, 3 seeds). 14 base models held out, 160 steps: 52.8 % → 67.9 % (+15.1 points, 3 seeds; section 11) |
 
@@ -47,7 +47,7 @@ Total time: about 10 minutes.
    git clone https://github.com/aptgetnitin/whatifgym && cd whatifgym
    ```
 2. Set up and check (about 5 minutes): `./setup.sh`, then `source .venv/bin/activate`.
-3. Run the tests (about 30 minutes): `python -m pytest -q`. Expect `766 passed, 7 skipped`.
+3. Run the tests (about 30 minutes): `python -m pytest -q`. Expect `774 passed, 7 skipped`.
 4. Score the trivial agents on one file (10 seconds):
    ```bash
    python scripts/run_baseline.py --tasks tasks/mining/new_limit_v0.jsonl --agent oracle   # mean reward 1.100
@@ -167,7 +167,7 @@ tasks/frozen.txt                files that published results cite (never overwri
 tasks/superseded.txt            files left out of the current set (shared outcomes); kept on disk
 results/                        trivial_baselines_v1.md (current set), trivial_baselines.md (_v0),
                                 baselines/ (frontier and local LLM runs, on _v0)
-tests/                          pytest, 474 tests
+tests/                          pytest, 774 tests
 docs/                           base_models.md (shortlist), PORTING_GUIDE.md
 ```
 
@@ -316,6 +316,13 @@ Actions:
 3. A bare DSL object also works. **An ask-only object counts as a question, in any wrapper** (fix of Oct 6, see section 11).
 
 An episode lasts at most 3 turns. `info` carries the full score breakdown and any validation errors.
+
+Two options, both off by default (the published numbers use the defaults):
+
+| Option | Default | Alternative |
+|---|---|---|
+| `WhatIfEnv(..., ask_policy=)` | `"required"`: a needed question not asked scores 0; a needless one costs 0.2 | `"cost"`: every question costs 0.05; an answer without a question is scored on its result |
+| `WhatIfEnv(..., question_sensitive=)` | `False`: the planner returns the stored precise statement to any question | `True`: the planner reveals only what the question asks for (which row, how much, or both), by cue words; a vague question gets a request to be specific |
 
 ---
 
@@ -569,6 +576,22 @@ On the 486 under-specified tasks:
 
 Claude, Qwen3 32B and Qwen3 8B with thinking never asked, so their earlier results do not change.
 
+#### When does asking matter? Readings and twins (Dec 8)
+
+`whatifgym/readings.py` re-solves up to 12 plausible precise readings of a vague request (the hidden amount, row or bound varied over a fixed grid). If every reading reaches the gold outcome, asking cannot change the answer: the task is a **twin**. Otherwise it is **ask-relevant**. `--robust` also requires the twin to hold when float inputs are jittered by up to 10 % (3 seeds).
+
+```bash
+python training/label_readings.py --robust --jobs 14     # about 30 min on 14 processes
+python training/rescore_ask_policy.py                    # stored episodes under both ask policies
+```
+
+| Set | Twins | Ask-relevant |
+|---|---|---|
+| Current under-specified tasks (486) | 5 (all robust) | 481 |
+| Extra draws with the no-effect filter off (959, seed 100) | 172 (159 robust) | 787 |
+
+Almost every current task needs its question, because every benchmark task must change the plan. Twins come from requests whose plausible readings leave the plan unchanged; the 172 extra twins are in `training/results/readings_twins.jsonl` (load with `load_tasks`), the labels in `training/results/readings_labels.json`.
+
 ### Training: first GRPO pilot (Nov 1)
 
 Qwen3-4B-Instruct-2507, 4-bit with a LoRA adapter (rank 32), GRPO with the environment's reward, 80 steps of 8 questions with 4 answers each, one RTX 4090 (about 80 minutes, about $1.20). Scored on the same 200 test tasks, greedy, before and after training (single-turn families, prompts up to 7,000 tokens, `_v0` set):
@@ -622,7 +645,7 @@ About 2.7 hours of one RTX 4090 per seed for training and the 9 evaluations (pod
 ### Tests and model checks (about 3 minutes)
 
 ```bash
-python -m pytest -q                       # 766 passed, 7 skipped
+python -m pytest -q                       # 774 passed, 7 skipped
 python scripts/verify_models.py           # every model x every solver vs reference.json
 ```
 
@@ -758,7 +781,10 @@ flowchart TB
 | done | Trivial agents exact on every file; probes 0.1 % and 1.7 % on the current set |
 | done | Frontier baseline (Sonnet 59/60, Opus 60/60); LLM ladder on the first 399 tasks |
 | done | Untrained LLMs on the current set (3,722 tasks, 25 base models, Nov 12): Qwen3 4B 25.3 %, 8B 59.1 %, 14B 72.2 %, gpt-oss 20B 89.4 % |
-| next | Frontier APIs on all 10 families, with pinned ids |
+| next | Frontier models on all 10 families, with pinned ids: DeepSeek V4 (open weights) and Claude Fable 5.2 on a subset |
+| done | Readings and twins: 5 of 486 current under-specified tasks are twins; 172 extra twins generated; `ask_policy="cost"` and a question-sensitive planner (Dec 8) |
+| next | Supervised fine-tuning on the pool's gold scenarios, alone and followed by GRPO (the baseline that isolates what RL adds) |
+| next | Two-turn GRPO on under-specified tasks and twins, with `ask_policy="cost"` and the question-sensitive planner |
 | done | All 10 families: `infeasible_request` and `chained_scenario` built Oct 7 |
 | done | Shared outcomes removed: 16 files regenerated as `_v1`, 4 paraphrase files dropped; probe 1.7 % (Nov 1) |
 | done | GRPO pilot on one RTX 4090: Qwen3 4B, 51.5 % → 56.0 % on 200 test tasks, one seed (Nov 1) |

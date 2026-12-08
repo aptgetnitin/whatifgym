@@ -8,6 +8,9 @@ Rules (from the paper plan):
 * an unnecessary clarifying question costs 0.2; a needed question that was not asked scores 0;
 * route correctness (ask vs. answer) is reported separately, never folded into the number silently.
 
+``ask_policy="cost"`` is a simpler alternative to the last two rules: every question costs ``ASK_COST``, needed or
+not, and answering without asking is scored on its result like any other answer (no shaped zero).
+
 Two equivalent scenarios spelled differently produce the same solve, so they earn the same reward — the
 scorer looks only at results, never at the scenario text.
 """
@@ -21,6 +24,8 @@ REL_TOL = 1e-3
 ABS_TOL = 1e-6
 VALID_DSL_BONUS = 0.1
 UNNEEDED_ASK_PENALTY = 0.2
+ASK_COST = 0.05
+ASK_POLICIES = ("required", "cost")
 
 
 def close(a: Any, b: Any, rel: float = REL_TOL, abs_tol: float = ABS_TOL) -> bool:
@@ -103,20 +108,26 @@ class Score:
 
 
 def score_episode(reference: dict[str, Any], candidate: dict[str, Any] | None, *, valid_dsl: bool,
-                  asked: bool, ask_needed: bool, kpi_keys: list[str] | None = None) -> Score:
+                  asked: bool, ask_needed: bool, kpi_keys: list[str] | None = None,
+                  ask_policy: str = "required") -> Score:
     """Score one finished episode.
 
     ``candidate`` is the oracle's result for the agent's final scenario (None when the agent never submitted one
     or its scenario was invalid). ``asked`` = the agent used its clarifying question; ``ask_needed`` = the task
-    was under-specified and required one.
+    was under-specified and required one. ``ask_policy``: ``"required"`` (the published rules) or ``"cost"``
+    (a flat ``ASK_COST`` per question, no zero for not asking).
     """
+    if ask_policy not in ASK_POLICIES:
+        raise ValueError(f"unknown ask_policy {ask_policy!r}; use one of {ASK_POLICIES}")
     comparison = compare_results(reference, candidate, kpi_keys) if candidate is not None else None
     correct = bool(comparison and comparison.match)
-    if ask_needed and not asked:
+    if ask_policy == "required" and ask_needed and not asked:
         return Score(reward=0.0, correct=False, valid_dsl=valid_dsl, asked=asked, ask_needed=ask_needed,
                      route_correct=False, comparison=comparison, notes="needed clarification not asked")
     reward = (1.0 if correct else 0.0) + (VALID_DSL_BONUS if valid_dsl else 0.0)
-    if asked and not ask_needed:
+    if asked and ask_policy == "cost":
+        reward -= ASK_COST
+    elif asked and not ask_needed:
         reward -= UNNEEDED_ASK_PENALTY
     reward = max(0.0, round(reward, 6))
     route_correct = asked == ask_needed
