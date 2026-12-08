@@ -15,7 +15,11 @@ What it does:
 * writes the LoRA adapter, the log history and a summary (peak GPU memory, seconds per step, reward per step).
 
 Single-turn pilot: `under_specified` tasks (they need a second turn) are left out, and a clarifying question on a
-clear task earns 0. The multi-turn ask action comes in a later stage.
+clear task earns 0. The multi-turn ask action is in `training/grpo_multiturn.py`.
+
+Supervised baseline (B1): `--sft-epochs N` first fine-tunes the same LoRA on the gold scenarios of the training rows
+(`--sft-data pool`: the pass-rate-filtered pool; `candidates`: every candidate before the filter), scores the
+evaluation sets (`eval_after_sft`), then runs GRPO from there. `--max-steps 0` stops after the supervised phase.
 """
 from __future__ import annotations
 
@@ -88,7 +92,8 @@ def build_rows(files: list[str], tokenizer, max_prompt_tokens: int, limit: int |
             if n > max_prompt_tokens:
                 too_long += 1
                 continue
-            rows.append({"prompt": messages, "task_id": t.id, "family": t.family, "model": t.model})
+            rows.append({"prompt": messages, "task_id": t.id, "family": t.family, "model": t.model,
+                         "gold": json.dumps(t.scenario)})
     random.Random(seed).shuffle(rows)
     print(f"dataset ({split}): {len(rows)} tasks fit in {max_prompt_tokens} prompt tokens; {too_long} longer ones left out")
     return rows[:limit] if limit else rows
@@ -123,6 +128,41 @@ def pass_rates(model, tokenizer, rows: list[dict], pool, k: int, max_tokens: int
     return {r["task_id"]: sum(x >= 1.0 for x in rewards[i * k:(i + 1) * k]) / k for i, r in enumerate(rows)}
 
 
+def supervised_phase(model, tokenizer, rows: list[dict], args, out: Path) -> dict:
+    """Fine-tune the LoRA on the gold scenario of each row (loss on the answer only), then save it to out/lora_sft.
+
+    The target is the gold scenario as compact JSON, the exact form the system prompt asks for."""
+    import time as _time
+
+    from datasets import Dataset
+    from trl import SFTConfig, SFTTrainer
+
+    data = Dataset.from_list([{"prompt": r["prompt"], "completion": [{"role": "assistant", "content": r["gold"]}]}
+                              for r in rows])
+    wanted = dict(output_dir=str(out / "sft"), learning_rate=args.sft_lr, num_train_epochs=args.sft_epochs,
+                  per_device_train_batch_size=1, gradient_accumulation_steps=args.grad_accum, optim="adamw_8bit",
+                  lr_scheduler_type="constant", warmup_ratio=0.0, max_length=args.max_prompt_tokens + args.max_completion,
+                  completion_only_loss=True, packing=False, logging_steps=1, save_strategy="no", report_to="none",
+                  seed=args.seed)
+    known = SFTConfig.__dataclass_fields__
+    dropped = sorted(k for k in wanted if k not in known)
+    if dropped:
+        print(f"note: this TRL version's SFTConfig has no {dropped}; running without them", flush=True)
+    trainer = SFTTrainer(model=model, processing_class=tokenizer, train_dataset=data,
+                         args=SFTConfig(**{k: v for k, v in wanted.items() if k in known}))
+    t0 = _time.perf_counter()
+    trainer.train()
+    seconds = round(_time.perf_counter() - t0, 1)
+    model.save_lora(str(out / "lora_sft"))
+    tokenizer.save_pretrained(str(out / "lora_sft"))
+    losses = [h["loss"] for h in trainer.state.log_history if "loss" in h]
+    info = {"rows": len(rows), "data": args.sft_data, "epochs": args.sft_epochs, "lr": args.sft_lr, "seconds": seconds,
+            "loss_first": losses[0] if losses else None, "loss_last": losses[-1] if losses else None,
+            "dropped_config_options": dropped}
+    print("SFT " + json.dumps(info), flush=True)
+    return info
+
+
 # ------------------------------------------------------------------ main
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -147,6 +187,10 @@ def main(argv=None) -> int:
                     help="only sample K answers per training task, write pass_rates.json and stop")
     ap.add_argument("--pass-rates", default=None, help="pass_rates.json from --measure-pass: train only on tasks ...")
     ap.add_argument("--pass-range", type=float, nargs=2, default=(0.1, 0.9), help="... with a pass rate in [LO, HI]")
+    ap.add_argument("--sft-epochs", type=float, default=0, help="supervised epochs on gold scenarios before GRPO; 0 = none")
+    ap.add_argument("--sft-lr", type=float, default=1e-4, help="learning rate of the supervised phase")
+    ap.add_argument("--sft-data", choices=("pool", "candidates"), default="pool",
+                    help="supervised rows: the pass-rate-filtered pool, or every candidate before the filter")
     ap.add_argument("--out", default=str(ROOT / "results" / "training" / "pilot"))
     args = ap.parse_args(argv)
     if args.smoke:
@@ -171,6 +215,7 @@ def main(argv=None) -> int:
     files = task_files(families_excluded=("under_specified",))
     holdout = set(args.holdout_models)
     rows = [r for r in build_rows(files, tokenizer, args.max_prompt_tokens, None, args.seed) if r["model"] not in holdout]
+    candidates = list(rows)
     if args.pass_rates:
         rates = json.loads(Path(args.pass_rates).read_text(encoding="utf-8"))
         lo, hi = args.pass_range
@@ -211,6 +256,26 @@ def main(argv=None) -> int:
     dataset = Dataset.from_list(rows)
     eval_before = {n: evaluate(model, tokenizer, rs, pool, args.max_completion) for n, rs in eval_sets.items()}
     print(f"EVAL before training: {json.dumps(eval_before)}", flush=True)
+    eval_after_sft, sft_info = None, None
+    if args.sft_epochs > 0:
+        sft_rows = rows if args.sft_data == "pool" else candidates
+        sft_rows = sft_rows[:args.tasks_limit] if args.tasks_limit else sft_rows
+        sft_info = supervised_phase(model, tokenizer, sft_rows, args, out)
+        sft_lora = model.load_lora(str(out / "lora_sft"))
+        eval_after_sft = {n: evaluate(model, tokenizer, rs, pool, args.max_completion, lora_request=sft_lora)
+                          for n, rs in eval_sets.items()}
+        print(f"EVAL after SFT: {json.dumps(eval_after_sft)}", flush=True)
+    if args.max_steps <= 0:  # supervised baseline only
+        import shutil
+
+        shutil.copytree(out / "lora_sft", out / "lora", dirs_exist_ok=True)
+        pool.shutdown()
+        summary = {"model": args.model, "seed": args.seed, "holdout_models": sorted(holdout), "steps": 0,
+                   "tasks": len(rows), "sft": sft_info, "eval_before": eval_before, "eval_after_sft": eval_after_sft,
+                   "eval_after": eval_after_sft, "gpu": torch.cuda.get_device_name(0)}
+        (out / "summary.json").write_text(json.dumps(summary, indent=1), encoding="utf-8")
+        print("SUMMARY " + json.dumps(summary), flush=True)
+        return 0
     reward_seconds: list[float] = []
 
     def whatifgym_reward(prompts, completions, task_id, **kwargs):
@@ -273,6 +338,7 @@ def main(argv=None) -> int:
         "model": args.model, "seed": args.seed, "holdout_models": sorted(holdout), "pass_rates": args.pass_rates,
         "pass_range": list(args.pass_range) if args.pass_rates else None,
         "steps": args.max_steps, "tasks": len(rows), "num_generations": args.num_generations,
+        "sft": sft_info, "eval_after_sft": eval_after_sft,
         "prompts_per_step": args.grad_accum, "eval_before": eval_before, "eval_after": eval_after, "eval_curve": eval_curve,
         "max_prompt_tokens": args.max_prompt_tokens, "max_completion": args.max_completion,
         "peak_gpu_memory_gb": round(torch.cuda.max_memory_reserved() / 1e9, 2),
