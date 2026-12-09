@@ -6,7 +6,9 @@
 #   b: SFT (3 seeds) and SFT -> GRPO (3 seeds) with both
 # The "examples only" result needs no run: it is the "both" run with every retried episode scored invalid.
 # The Mac uploads each adapter as NAME.tgz, then SHA256SUMS last, with PUT https://<pod>-8000.proxy.runpod.net/SECRET/FILE;
-# progress and results: GET .../SECRET/{status.txt,score.log,result.tgz}. `smoke`: 2 tasks per file.
+# progress and results: GET .../SECRET/{status.txt,score.log,LABEL.tgz}. Each model's folder is published as LABEL.tgz
+# (with a `PART LABEL SHA256 BYTES` status line) as soon as it is scored, so a pod lost mid-run keeps what it finished.
+# `smoke`: 2 tasks per file.
 SECRET=$1; W=$2; GROUP=$3; SMOKE=$4
 cd "$(dirname "$0")/.." || exit 1
 P=/root/pub/$SECRET; mkdir -p "$P" /root/adapters; touch /root/score.log
@@ -19,6 +21,15 @@ pip install -q uv && uv venv .venv-train --python 3.12 && source .venv-train/bin
   && uv pip install vllm-bnb-plugin --torch-backend=auto && uv pip install 'highspy==1.15.1' \
   || { echo "SETUP_FAILED $(date -u +%T)" >> /root/status.txt; exit 1; }
 echo "SETUP_DONE $(date -u +%T)" >> /root/status.txt
+publish_scored() {    # every label with a SCORED line in score.log, once: tar to a temp name, then move into the served folder
+    grep '^SCORED ' /root/score.log | grep -o '"label": "[^"]*"' | cut -d'"' -f4 | while read -r label; do
+        [ -f "$P/$label.tgz" ] && continue
+        tar czf "/root/$label.tgz.part" -C /root/out "$label" && mv "/root/$label.tgz.part" "$P/$label.tgz" \
+          && echo "PART $label $(sha256sum "$P/$label.tgz" | cut -c1-64) $(wc -c < "$P/$label.tgz" | tr -d ' ') $(date -u +%T)" \
+             >> /root/status.txt
+    done
+}
+(while true; do publish_scored; sleep 30; done) & PUBLISHER=$!
 case $GROUP in
   a) PAIRS="trained-run5-seed1:run5_seed1 trained-run5-seed2:run5_seed2 trained-run5-seed3:run5_seed3
             sft-pool-ask-seed1:sft_ask_seed1 sft-pool-ask-seed2:sft_ask_seed2 sft-pool-ask-seed3:sft_ask_seed3" ;;
@@ -45,5 +56,5 @@ BASE=""; [ "$GROUP" = b ] && BASE="--no-base"
 python training/score_models.py $COMMON $BASE --prompt-examples all --retry-invalid 2 --adapters "${ADAPTERS[@]}" \
     >> /root/score.log 2>&1
 echo "SCORE_EXIT $? $(date -u +%T)" >> /root/status.txt
-tar czf /root/result.tgz -C /root out
-echo "TAR_DONE $(sha256sum /root/result.tgz | cut -c1-64) $(stat -c %s /root/result.tgz) $(date -u +%T)" >> /root/status.txt
+kill $PUBLISHER; publish_scored
+echo "ALL_PUBLISHED $(date -u +%T)" >> /root/status.txt
