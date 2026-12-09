@@ -1,0 +1,1 @@
+{"version":"0.1","base_model":"farm_planning","rules":[{"name":"beet_sale_cap","measure":"sell_beet","scope":{"year":"year"},"sense":"<=","value":100}]}

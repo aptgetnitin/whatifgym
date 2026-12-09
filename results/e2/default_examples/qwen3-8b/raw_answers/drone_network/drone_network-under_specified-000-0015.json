@@ -1,0 +1,16 @@
+{
+ "version": "0.1",
+ "base_model": "drone_network",
+ "rules": [
+  {
+   "name": "cap_linked_load",
+   "measure": "linked_load",
+   "scope": {
+    "location": "*"
+   },
+   "sense": "<=",
+   "value": 0.5
+  }
+ ],
+ "note": "Capping the linked_load at 0.5 hours per location to prevent excessive queue buildup."
+}

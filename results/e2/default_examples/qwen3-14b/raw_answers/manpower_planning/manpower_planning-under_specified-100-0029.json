@@ -1,0 +1,12 @@
+{
+  "version": "0.1",
+  "base_model": "manpower_planning",
+  "data_changes": [
+    {
+      "op": "scale_param",
+      "name": "overmanning_cost",
+      "factor": 0.75
+    }
+  ],
+  "note": "The overmanning cost per worker is reduced by 25% for all skill levels."
+}

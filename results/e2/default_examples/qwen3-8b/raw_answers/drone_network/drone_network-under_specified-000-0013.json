@@ -1,0 +1,16 @@
+{
+ "version": "0.1",
+ "base_model": "drone_network",
+ "data_changes": [
+  {
+   "op": "scale",
+   "table": "incidents",
+   "column": "incidents",
+   "where": {
+    "location": "*"
+   },
+   "factor": 1.5
+  }
+ ],
+ "note": "A general increase in cardiac arrests across all locations is modeled by scaling the incidents column for all locations."
+}

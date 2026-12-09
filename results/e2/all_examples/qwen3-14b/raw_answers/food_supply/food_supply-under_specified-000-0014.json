@@ -1,0 +1,5 @@
+{
+  "version": "0.1",
+  "base_model": "food_supply",
+  "ask": "By how much does the number of beneficiaries for camp Jubb_al_Jarrah move, and in which direction (increase or decrease)?"
+}

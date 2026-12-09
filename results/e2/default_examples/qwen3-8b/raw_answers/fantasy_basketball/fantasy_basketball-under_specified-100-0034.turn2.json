@@ -1,0 +1,16 @@
+{
+ "version": "0.1",
+ "base_model": "fantasy_basketball",
+ "data_changes": [
+  {
+   "op": "set",
+   "table": "players",
+   "column": "salary",
+   "where": {
+    "player": "Jayson Tatum"
+   },
+   "value": 13000
+  }
+ ],
+ "note": "The salary for Jayson Tatum is set to 13000."
+}

@@ -1,0 +1,17 @@
+{
+  "version": "0.1",
+  "base_model": "fantasy_basketball",
+  "data_changes": [
+    {
+      "op": "scale",
+      "table": "players",
+      "column": "predicted_points",
+      "where": {
+        "player": [
+          "James Harden",
+          "LeBron James",
+          "Russell Westbrook",
+          "Kevin Durant",
+          "Joel Embiid",
+          "Ben Simmons",
+          "Karl-Anth

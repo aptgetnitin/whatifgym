@@ -1,0 +1,1 @@
+{"version":"0.1","base_model":"food_supply","data_changes":[{"op":"set","table":"local_prices","column":"price","where":{"supplier":"Hassakeh","food":"oil"},"value":2591.32}]}

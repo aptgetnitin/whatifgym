@@ -1,0 +1,16 @@
+{
+ "version": "0.1",
+ "base_model": "food_supply",
+ "data_changes": [
+  {
+   "op": "scale",
+   "table": "camps",
+   "column": "beneficiaries",
+   "where": {
+    "camp": "Jubb_al_Jarrah"
+   },
+   "factor": "set"
+  }
+ ],
+ "note": "The number of beneficiaries for camp Jubb_al_Jarrah is changed, which affects the total cost, rations, purchases, and flows."
+}

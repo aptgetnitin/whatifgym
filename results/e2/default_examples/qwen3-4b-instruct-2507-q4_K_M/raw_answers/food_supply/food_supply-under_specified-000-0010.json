@@ -1,0 +1,16 @@
+{
+  "version": "0.1",
+  "base_model": "food_supply",
+  "data_changes": [
+    {
+      "op": "shift",
+      "table": "camps",
+      "column": "beneficiaries",
+      "where": {
+        "camp": "Idleb"
+      },
+      "delta": 10000
+    }
+  ],
+  "note": "A change in the number of beneficiaries is modeled as a shift in the beneficiaries column of the camps table for a specific camp."
+}

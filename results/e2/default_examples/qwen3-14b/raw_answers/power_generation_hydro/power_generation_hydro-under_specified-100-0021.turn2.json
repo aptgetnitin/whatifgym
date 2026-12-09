@@ -1,0 +1,12 @@
+{
+ "version": "0.1",
+ "base_model": "power_generation_hydro",
+ "data_changes": [
+  {
+   "op": "scale_param",
+   "name": "reserve_margin",
+   "factor": 1.25
+  }
+ ],
+ "note": "The reserve margin parameter is scaled by 1.25 to reflect the new value."
+}

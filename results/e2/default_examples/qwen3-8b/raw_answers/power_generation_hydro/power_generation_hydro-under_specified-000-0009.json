@@ -1,0 +1,5 @@
+{
+ "version": "0.1",
+ "base_model": "power_generation_hydro",
+ "ask": "What specific change to the units_available for Thermal0 are you considering?"
+}

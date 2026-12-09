@@ -1,0 +1,16 @@
+{
+  "version": "0.1",
+  "base_model": "optimize_power_schedule",
+  "data_changes": [
+    {
+      "op": "set",
+      "table": "hours",
+      "column": "demand_mwh",
+      "where": {
+        "hour": 3
+      },
+      "value": 0
+    }
+  ],
+  "note": "Changing the demand for hour 3 to 0 MWh to observe the impact on the power generation schedule."
+}

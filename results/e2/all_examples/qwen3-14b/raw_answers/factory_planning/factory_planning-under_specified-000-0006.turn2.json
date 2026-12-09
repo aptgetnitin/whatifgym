@@ -1,0 +1,19 @@
+{
+  "version": "0.1",
+  "base_model": "factory_planning",
+  "rules": [
+    {
+      "name": "prod3_prod4_make_limit",
+      "measure": "make",
+      "scope": {
+        "product": [
+          "Prod3",
+          "Prod4"
+        ],
+        "month": "Jan"
+      },
+      "sense": "<=",
+      "value": 0
+    }
+  ]
+}

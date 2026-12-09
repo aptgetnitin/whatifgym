@@ -1,0 +1,16 @@
+{
+ "version": "0.1",
+ "base_model": "economic_planning",
+ "data_changes": [
+  {
+   "op": "set",
+   "table": "industries",
+   "column": "labor_per_unit_capacity",
+   "where": {
+    "industry": "transport"
+   },
+   "value": 0.1
+  }
+ ],
+ "note": "The question asks for a change in the manpower per unit of capacity built for industry transport, which is represented by the 'labor_per_unit_capacity' column in the 'industries' table."
+}

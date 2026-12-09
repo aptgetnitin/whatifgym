@@ -1,0 +1,16 @@
+{
+ "version": "0.1",
+ "base_model": "manpower_planning",
+ "data_changes": [
+  {
+   "op": "set",
+   "table": "skills",
+   "column": "current_strength",
+   "where": {
+    "skill": "skilled"
+   },
+   "value": "30% higher"
+  }
+ ],
+ "note": "The current workforce for the skilled skill level is set to 30% higher."
+}

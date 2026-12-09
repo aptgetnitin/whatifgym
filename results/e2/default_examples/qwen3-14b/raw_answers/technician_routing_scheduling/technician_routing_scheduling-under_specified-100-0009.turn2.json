@@ -1,0 +1,16 @@
+{
+  "version": "0.1",
+  "base_model": "technician_routing_scheduling",
+  "data_changes": [
+    {
+      "op": "scale",
+      "table": "skills",
+      "column": "qualified",
+      "where": {
+        "technician": "Doris",
+        "job_type": "Equipment Setup"
+      },
+      "factor": 1.3
+    }
+  ]
+}

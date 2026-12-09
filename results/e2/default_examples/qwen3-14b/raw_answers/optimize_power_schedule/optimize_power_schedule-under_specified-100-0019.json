@@ -1,0 +1,12 @@
+{
+  "version": "0.1",
+  "base_model": "optimize_power_schedule",
+  "data_changes": [
+    {
+      "op": "set_param",
+      "name": "fuels.operating_cost",
+      "value": 0
+    }
+  ],
+  "note": "Setting the operating cost for fuel NUC to 0 to observe its impact on the model."
+}

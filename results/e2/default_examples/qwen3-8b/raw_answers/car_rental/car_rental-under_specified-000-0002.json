@@ -1,0 +1,17 @@
+{
+ "version": "0.1",
+ "base_model": "car_rental",
+ "data_changes": [
+  {
+   "op": "set",
+   "table": "transfer_costs",
+   "column": "cost",
+   "where": {
+    "from_depot": "Glasgow",
+    "to_depot": "Plymouth"
+   },
+   "value": 0
+  }
+ ],
+ "note": "Setting the transfer cost for damaged cars from Glasgow to Plymouth to 0 effectively imposes an upper limit on such transfers."
+}

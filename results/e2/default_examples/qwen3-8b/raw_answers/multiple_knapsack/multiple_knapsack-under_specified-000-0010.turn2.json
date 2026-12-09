@@ -1,0 +1,1 @@
+{"version": "0.1","base_model":"multiple_knapsack","data_changes":[{"op":"set","table":"items","column":"value","where":{"item":"item8"},"value":45}],"note":"The value of item8 is set to 45."}

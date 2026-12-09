@@ -1,0 +1,17 @@
+{
+ "version": "0.1",
+ "base_model": "railway_dispatching",
+ "relax": [
+  {
+   "constraint": "capacity",
+   "scope": {
+    "resource": [
+     1,
+     3,
+     5
+    ]
+   }
+  }
+ ],
+ "note": "Relaxing the capacity constraint on tracks to allow more train pairs to share a resource at the same time."
+}

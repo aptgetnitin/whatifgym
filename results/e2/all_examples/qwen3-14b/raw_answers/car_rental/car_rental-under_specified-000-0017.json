@@ -1,0 +1,5 @@
+{
+  "version": "0.1",
+  "base_model": "car_rental",
+  "ask": "What is the new price for a one-day rental returned to another depot?"
+}

@@ -1,0 +1,17 @@
+{
+  "version": "0.1",
+  "base_model": "single_machine_scheduling",
+  "rules": [
+    {
+      "name": "max_direct_successors",
+      "measure": "follows",
+      "scope": {
+        "from_job": {
+          "type": "string"
+        }
+      },
+      "sense": "<=",
+      "value": 1
+    }
+  ]
+}

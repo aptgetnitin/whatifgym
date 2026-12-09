@@ -1,0 +1,21 @@
+{
+ "version": "0.1",
+ "base_model": "car_rental",
+ "rules": [
+  {
+   "name": "rentals_cap",
+   "measure": "rentals",
+   "scope": {
+    "depot": [
+      "Glasgow",
+      "Manchester",
+      "Birmingham",
+      "Plymouth"
+    ]
+   },
+   "sense": "<=",
+   "value": 1920
+  }
+ ],
+ "note": "A cap on the total number of rentals across all depots."
+}

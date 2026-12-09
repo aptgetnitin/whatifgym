@@ -1,0 +1,1 @@
+{"version":"0.1","base_model":"jobshop_ft06","rules":[{"name":"end_time_floor","measure":"end","scope":{"job":"J0","step":3},"sense":">=","value":14}],"note":"A floor on the end time of J0's step 3."}

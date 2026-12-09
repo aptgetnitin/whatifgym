@@ -1,0 +1,16 @@
+{
+ "version": "0.1",
+ "base_model": "farm_planning",
+ "data_changes": [
+  {
+   "op": "scale",
+   "table": "land_groups",
+   "column": "area",
+   "where": {
+    "land_group": "Group3"
+   },
+   "factor": 1.5
+  }
+ ],
+ "note": "Scaling the area of land group Group3 by 1.5 represents a 50% increase in grain-suitable acres."
+}

@@ -1,0 +1,1 @@
+{"version":"0.1","base_model":"Power generation schedule, unit commitment with health costs (Gurobi modeling-examples)","data_changes":[{"op":"set","table":"health_costs","column":"health_cost","where":{"plant":"Bowen","hour":20},"value":100}]}

@@ -1,0 +1,22 @@
+{
+ "version": "0.1",
+ "base_model": "factory_planning",
+ "rules": [
+  {
+   "name": "make_limit_prod4_prod6_jun",
+   "measure": "make",
+   "scope": {
+    "product": [
+     "Prod4",
+     "Prod6"
+    ],
+    "month": [
+     "Jun"
+    ]
+   },
+   "sense": "<=",
+   "value": 100
+  }
+ ],
+ "note": "An upper limit on units made for specific products and month."
+}

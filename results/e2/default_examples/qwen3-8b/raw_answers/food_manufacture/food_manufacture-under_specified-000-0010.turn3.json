@@ -1,0 +1,18 @@
+{
+ "version": "0.1",
+ "base_model": "food_manufacture",
+ "rules": [
+  {
+   "name": "buy_cap_jun",
+   "measure": "buy",
+   "scope": {
+    "month": [
+     "Jun"
+    ]
+   },
+   "sense": "<=",
+   "value": 1000
+  }
+ ],
+ "note": "A limit on the total tons of oil bought in June."
+}

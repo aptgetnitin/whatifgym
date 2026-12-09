@@ -1,0 +1,16 @@
+{
+ "version": "0.1",
+ "base_model": "bin_packing",
+ "data_changes": [
+  {
+   "op": "set",
+   "table": "bins",
+   "column": "capacity",
+   "where": {
+    "bin": "bin0"
+   },
+   "value": 150
+  }
+ ],
+ "note": "Resizing a single bin's capacity to 150 units."
+}

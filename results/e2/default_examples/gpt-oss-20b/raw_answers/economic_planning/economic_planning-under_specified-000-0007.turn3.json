@@ -1,0 +1,16 @@
+{
+  "version": "0.1",
+  "base_model": "economic_planning",
+  "rules": [
+    {
+      "name": "steel_min_output",
+      "measure": "production",
+      "scope": {
+        "industry": "steel"
+      },
+      "sense": ">=",
+      "value": 1150
+    }
+  ],
+  "note": "Enforce a minimum total output of 1150 million USD for steel over the planning horizon."
+}

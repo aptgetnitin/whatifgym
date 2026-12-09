@@ -1,0 +1,1 @@
+{"version":"0.1","base_model":"power_generation_hydro","data_changes":[{"op":"set","table":"hydro_units","column":"startup_cost","where":{"hydro":"HydroA"},"value":500}]}

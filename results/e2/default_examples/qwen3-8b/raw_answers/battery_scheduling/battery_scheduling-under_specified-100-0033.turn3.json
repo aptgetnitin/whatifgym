@@ -1,0 +1,21 @@
+{
+ "version": "0.1",
+ "base_model": "battery_scheduling",
+ "rules": [
+  {
+   "name": "discharge_limit_19-20",
+   "measure": "discharge",
+   "scope": {
+    "hour": "19-20"
+   },
+   "sense": "<=",
+   "value": 1.8
+  }
+ ],
+ "objective": [
+  {
+   "sense": "max",
+   "measure": "original"
+  }
+ ]
+}

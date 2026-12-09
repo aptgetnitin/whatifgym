@@ -1,0 +1,16 @@
+{
+ "version": "0.1",
+ "base_model": "drone_network",
+ "data_changes": [
+  {
+   "op": "scale",
+   "table": "incidents",
+   "column": "incidents",
+   "where": {
+    "location": "*"
+   },
+   "factor": 1.0
+  }
+ ],
+ "note": "The question is ambiguous. It refers to 'shifts' but does not specify whether the incidents are increased, decreased, or shifted in some other way. Without further clarification, it is not possible to construct a precise scenario."
+}

@@ -1,0 +1,15 @@
+{
+  "version": "0.1",
+  "base_model": "optimize_power_schedule",
+  "rules": [
+    {
+      "name": "upper_limit_other_coal",
+      "measure": "output",
+      "scope": {
+        "plant": "OTHER COAL"
+      },
+      "sense": "<=",
+      "value": 0
+    }
+  ]
+}

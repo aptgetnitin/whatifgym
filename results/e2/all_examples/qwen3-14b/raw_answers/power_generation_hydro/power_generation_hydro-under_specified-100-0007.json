@@ -1,0 +1,5 @@
+{
+  "version": "0.1",
+  "base_model": "power_generation_hydro",
+  "ask": "What is the maximum allowed reservoir level (in metres) above its lowest point in the day?"
+}

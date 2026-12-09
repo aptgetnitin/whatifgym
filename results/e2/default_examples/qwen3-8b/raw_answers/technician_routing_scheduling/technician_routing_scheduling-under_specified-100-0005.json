@@ -1,0 +1,12 @@
+{
+ "version": "0.1",
+ "base_model": "technician_routing_scheduling",
+ "data_changes": [
+  {
+   "op": "scale_param",
+   "name": "window_violation_penalty",
+   "factor": 1.5
+  }
+ ],
+ "note": "The penalty per minute outside the time window is scaled by 1.5 to observe the impact on the plan."
+}

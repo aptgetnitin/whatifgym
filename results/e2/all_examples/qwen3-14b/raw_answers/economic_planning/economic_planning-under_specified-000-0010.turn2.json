@@ -1,0 +1,5 @@
+{
+  "version": "0.1",
+  "base_model": "economic_planning",
+  "ask": "By how much does the initial productive capacity for industry steel move?"
+}

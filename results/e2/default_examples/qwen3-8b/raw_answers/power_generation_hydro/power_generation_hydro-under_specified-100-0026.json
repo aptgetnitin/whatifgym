@@ -1,0 +1,12 @@
+{
+ "version": "0.1",
+ "base_model": "power_generation_hydro",
+ "data_changes": [
+  {
+   "op": "set_param",
+   "name": "reserve_margin",
+   "value": 0.2
+  }
+ ],
+ "note": "The reserve margin is increased to 20%, which will affect the reserve constraint and potentially change the optimal solution."
+}

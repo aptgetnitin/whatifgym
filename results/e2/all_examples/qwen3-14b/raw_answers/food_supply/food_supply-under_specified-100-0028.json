@@ -1,0 +1,5 @@
+{
+  "version": "0.1",
+  "base_model": "food_supply",
+  "ask": "Which local price value changes, by how much, and for which supplier and food?"
+}

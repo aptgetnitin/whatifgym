@@ -1,0 +1,16 @@
+{
+ "version": "0.1",
+ "base_model": "airline_planning",
+ "data_changes": [
+  {
+   "op": "set",
+   "table": "flights",
+   "column": "arrival",
+   "where": {
+    "flight": 81
+   },
+   "value": "arrival"
+  }
+ ],
+ "note": "The arrival time for flight 81 is changed, which may affect the scheduling and operations of the aircraft."
+}

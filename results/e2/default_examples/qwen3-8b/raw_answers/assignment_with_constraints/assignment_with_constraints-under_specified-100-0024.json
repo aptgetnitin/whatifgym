@@ -1,0 +1,15 @@
+{
+ "version": "0.1",
+ "base_model": "assignment_with_constraints",
+ "data_changes": [
+  {
+   "op": "remove",
+   "table": "allowed_teams",
+   "where": {
+    "team": "team_2_3",
+    "worker": "worker_2"
+   }
+  }
+ ],
+ "note": "Removing worker_2 from the allowed team team_2_3."
+}

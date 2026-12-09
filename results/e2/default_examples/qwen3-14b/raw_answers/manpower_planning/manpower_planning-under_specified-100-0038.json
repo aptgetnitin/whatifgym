@@ -1,0 +1,12 @@
+{
+  "version": "0.1",
+  "base_model": "manpower_planning",
+  "data_changes": [
+    {
+      "op": "scale_param",
+      "name": "redundancy_cost",
+      "factor": 1.5
+    }
+  ],
+  "note": "Scaling the redundancy cost parameter across all skill levels."
+}

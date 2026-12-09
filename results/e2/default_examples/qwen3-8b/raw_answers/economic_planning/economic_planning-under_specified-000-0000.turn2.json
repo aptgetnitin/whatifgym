@@ -1,0 +1,5 @@
+{
+ "version": "0.1",
+ "base_model": "economic_planning",
+ "ask": "What is the upper limit on output produced (million USD) and which industries are affected?"
+}

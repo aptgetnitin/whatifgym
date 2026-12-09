@@ -1,0 +1,5 @@
+{
+  "version": "0.1",
+  "base_model": "economic_planning",
+  "ask": "What is the new value of manpower per unit of capacity built for the transport industry?"
+}

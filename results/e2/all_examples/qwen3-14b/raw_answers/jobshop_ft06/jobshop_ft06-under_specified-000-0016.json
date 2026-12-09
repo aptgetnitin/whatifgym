@@ -1,0 +1,1 @@
+{"version":"0.1","base_model":"jobshop_ft06","rules":[{"name":"floor_on_operation_end_time","measure":"end","scope":{"job":"*","step":"*"},"sense":">=","value":0}]}

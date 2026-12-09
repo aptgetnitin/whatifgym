@@ -1,0 +1,17 @@
+{
+ "version": "0.1",
+ "base_model": "car_rental",
+ "rules": [
+  {
+   "name": "damaged_cars_floor",
+   "measure": "damaged_stock",
+   "scope": {
+    "day": "Wednesday",
+    "depot": "Glasgow"
+   },
+   "sense": ">=",
+   "value": 10
+  }
+ ],
+ "note": "A floor on the damaged cars at the depot in the morning."
+}

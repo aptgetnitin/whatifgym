@@ -1,0 +1,12 @@
+{
+ "version": "0.1",
+ "base_model": "technician_routing_scheduling",
+ "data_changes": [
+  {
+   "op": "set_param",
+   "name": "day_length_min",
+   "value": 480
+  }
+ ],
+ "note": "Changing the working day length to 480 minutes."
+}

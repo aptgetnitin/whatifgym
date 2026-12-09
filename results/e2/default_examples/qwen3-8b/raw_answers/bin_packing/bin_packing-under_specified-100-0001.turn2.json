@@ -1,0 +1,16 @@
+{
+ "version": "0.1",
+ "base_model": "bin_packing",
+ "data_changes": [
+  {
+   "op": "set",
+   "table": "bins",
+   "column": "capacity",
+   "where": {
+    "bin": "bin5"
+   },
+   "value": 75
+  }
+ ],
+ "note": "The capacity of bin5 is set to 75."
+}

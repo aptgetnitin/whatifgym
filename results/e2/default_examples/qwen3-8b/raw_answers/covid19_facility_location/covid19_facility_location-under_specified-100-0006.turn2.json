@@ -1,0 +1,16 @@
+{
+ "version": "0.1",
+ "base_model": "covid19_facility_location",
+ "data_changes": [
+  {
+   "op": "set",
+   "table": "facilities",
+   "column": "capacity",
+   "where": {
+    "facility": "T20"
+   },
+   "value": 150
+  }
+ ],
+ "note": "The capacity for facility T20 is set to 150 beds."
+}

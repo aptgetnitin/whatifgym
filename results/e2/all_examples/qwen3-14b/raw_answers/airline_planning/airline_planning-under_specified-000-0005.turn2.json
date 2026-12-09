@@ -1,0 +1,16 @@
+{
+  "version": "0.1",
+  "base_model": "airline_planning",
+  "data_changes": [
+    {
+      "op": "scale",
+      "table": "flights",
+      "column": "revenue",
+      "where": {
+        "flight": 4700
+      },
+      "factor": 1.0
+    }
+  ],
+  "ask": "By what factor does the ticket revenue for flight 4700 change?"
+}

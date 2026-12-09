@@ -1,0 +1,17 @@
+{
+ "version": "0.1",
+ "base_model": "assignment_with_constraints",
+ "data_changes": [
+  {
+   "op": "set",
+   "table": "allowed_teams",
+   "column": "works",
+   "where": {
+    "team": "team_5_7",
+    "worker": "worker_5"
+   },
+   "value": 0
+  }
+ ],
+ "note": "The question is about changing the allowed team for worker_5 to team_5_7, which is represented by setting the works column to 0 for worker_5 in the team_5_7 row."
+}

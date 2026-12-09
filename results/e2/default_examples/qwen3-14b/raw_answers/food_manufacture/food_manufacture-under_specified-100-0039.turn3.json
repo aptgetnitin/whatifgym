@@ -1,0 +1,12 @@
+{
+  "version": "0.1",
+  "base_model": "food_manufacture",
+  "data_changes": [
+    {
+      "op": "set_param",
+      "name": "storage_capacity",
+      "value": 2000
+    }
+  ],
+  "note": "The storage capacity per oil is increased from the original value to 2000 tons."
+}

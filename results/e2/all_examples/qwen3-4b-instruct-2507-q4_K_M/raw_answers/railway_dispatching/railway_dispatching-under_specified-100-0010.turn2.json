@@ -1,0 +1,1 @@
+{"version": "0.1", "base_model": "railway_dispatching", "ask": "What is the current capacity of resource 0, and how does changing it affect the total delay in the railway dispatching model?"}

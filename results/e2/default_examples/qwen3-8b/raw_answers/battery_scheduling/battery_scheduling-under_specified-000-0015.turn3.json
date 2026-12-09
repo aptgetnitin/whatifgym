@@ -1,0 +1,46 @@
+{
+ "version": "0.1",
+ "base_model": "battery_scheduling",
+ "data_changes": [
+  {
+   "op": "set",
+   "table": "params",
+   "column": "energy_capacity_kwh",
+   "where": {
+    "energy_capacity_kwh": 13.5
+   },
+   "value": 20
+  }
+ ],
+ "rules": [
+  {
+   "name": "terminal_soc_kwh",
+   "measure": "soc",
+   "scope": {
+    "hour": [
+     "23-24"
+    ]
+   },
+   "sense": ">=",
+   "value": 13.5
+  }
+ ],
+ "objective": [
+  {
+   "sense": "max",
+   "measure": "original"
+  }
+ ],
+ "fixed_decisions": [
+  {
+   "measure": "terminal_soc_kwh",
+   "scope": {
+    "hour": [
+     "23-24"
+    ]
+   },
+   "value": 13.5
+  }
+ ],
+ "note": "The upper limit on battery stored energy is increased to 20 kWh, and the terminal SOC is set to 13.5 kWh."
+}

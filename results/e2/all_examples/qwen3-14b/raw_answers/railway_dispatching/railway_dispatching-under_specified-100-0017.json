@@ -1,0 +1,17 @@
+{
+  "version": "0.1",
+  "base_model": "railway_dispatching",
+  "rules": [
+    {
+      "name": "cap_train_pairs",
+      "measure": "meet",
+      "scope": {
+        "resource": {
+          "kind": "track"
+        }
+      },
+      "sense": "<=",
+      "value": 1
+    }
+  ]
+}

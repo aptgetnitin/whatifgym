@@ -1,0 +1,33 @@
+{
+ "version": "0.1",
+ "base_model": "single_machine_scheduling",
+ "data_changes": [
+  {
+   "op": "set",
+   "table": "jobs",
+   "column": "duration",
+   "where": {
+    "job": "job_0"
+   },
+   "value": 52000
+  }
+ ],
+ "rules": [
+  {
+   "name": "job_0_duration",
+   "measure": "duration",
+   "scope": {
+    "job": "job_0"
+   },
+   "sense": "==",
+   "value": 52000
+  }
+ ],
+ "objective": [
+  {
+   "sense": "min",
+   "measure": "original"
+  }
+ ],
+ "note": "The processing time for job_0 is set to 52000, and the objective is to minimize the makespan."
+}

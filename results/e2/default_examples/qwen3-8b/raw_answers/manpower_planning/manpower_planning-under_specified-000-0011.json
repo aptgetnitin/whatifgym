@@ -1,0 +1,5 @@
+{
+ "version": "0.1",
+ "base_model": "manpower_planning",
+ "ask": "What does changing the current workforce for the skilled skill level do?"
+}

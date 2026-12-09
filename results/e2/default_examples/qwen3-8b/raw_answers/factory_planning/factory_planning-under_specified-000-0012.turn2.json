@@ -1,0 +1,20 @@
+{
+ "version": "0.1",
+ "base_model": "factory_planning",
+ "data_changes": [
+  {
+   "op": "set",
+   "table": "max_sales",
+   "column": "max_sales",
+   "where": {
+    "product": "Prod6",
+    "month": [
+     "Jan",
+     "Feb"
+    ]
+   },
+   "value": 100
+  }
+ ],
+ "note": "A cap on the units made is implemented as a set on the max_sales column for the specified product and month."
+}

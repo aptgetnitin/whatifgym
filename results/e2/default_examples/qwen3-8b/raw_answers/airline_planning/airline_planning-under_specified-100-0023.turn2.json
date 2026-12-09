@@ -1,0 +1,16 @@
+{
+ "version": "0.1",
+ "base_model": "airline_planning",
+ "data_changes": [
+  {
+   "op": "set",
+   "table": "flights",
+   "column": "passengers",
+   "where": {
+    "flight": 4508
+   },
+   "value": 0
+  }
+ ],
+ "note": "Setting the booked passengers for flight 4508 to 0 affects the revenue calculation for that flight."
+}

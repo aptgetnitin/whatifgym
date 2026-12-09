@@ -1,0 +1,31 @@
+{
+ "version": "0.1",
+ "base_model": "factory_planning_2",
+ "data_changes": [
+  {
+   "op": "scale",
+   "table": "process_hours",
+   "column": "hours_per_unit",
+   "where": {
+    "machine": [
+     "grinder",
+     "vertDrill",
+     "horiDrill",
+     "borer",
+     "planer"
+    ],
+    "product": [
+     "Prod1",
+     "Prod2",
+     "Prod3",
+     "Prod4",
+     "Prod5",
+     "Prod6",
+     "Prod7"
+    ]
+   },
+   "factor": 1
+  }
+ ],
+ "note": "Scaling the hours_per_unit column for all rows in the process_hours table by a factor of 1 (no change)."
+}

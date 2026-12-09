@@ -1,0 +1,23 @@
+{
+ "version": "0.1",
+ "base_model": "optimize_power_schedule",
+ "data_changes": [
+  {
+   "op": "scale",
+   "table": "fuels",
+   "column": "operating_cost",
+   "where": {
+    "fuel": [
+     "SUB",
+     "BIT",
+     "NUC",
+     "BLQ",
+     "NG",
+     "WAT"
+    ]
+   },
+   "factor": 1.0
+  }
+ ],
+ "note": "The operating cost per hour on shifts for every row of the fuels table."
+}

@@ -1,0 +1,15 @@
+{
+  "version": "0.1",
+  "base_model": "covid19_facility_location",
+  "rules": [
+    {
+      "name": "upper_limit_on_patients_assigned_to_T18",
+      "measure": "assign",
+      "scope": {
+        "facility": "T18"
+      },
+      "sense": "<=",
+      "value": 0
+    }
+  ]
+}

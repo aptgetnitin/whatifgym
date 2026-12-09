@@ -1,0 +1,24 @@
+{
+ "version": "0.1",
+ "base_model": "technician_routing_scheduling",
+ "data_changes": [
+  {
+   "op": "scale",
+   "table": "customers",
+   "column": "window_start",
+   "where": {
+    "customer": [
+     "Customer1",
+     "Customer2",
+     "Customer3",
+     "Customer4",
+     "Customer5",
+     "Customer6",
+     "Customer7"
+    ]
+   },
+   "factor": 1.2
+  }
+ ],
+ "note": "Scaling the window_start column for all customers by a factor of 1.2 represents a change in the time window start across the board."
+}

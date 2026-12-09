@@ -1,0 +1,16 @@
+{
+  "version": "0.1",
+  "base_model": "factory_planning_2",
+  "data_changes": [
+    {
+      "op": "set",
+      "table": "params",
+      "column": "store_target",
+      "where": {
+        "product": "Prod1"
+      },
+      "value": 100
+    }
+  ],
+  "note": "The closing stock target for Prod1 is set to 100 units, changing from the original value of 50."
+}

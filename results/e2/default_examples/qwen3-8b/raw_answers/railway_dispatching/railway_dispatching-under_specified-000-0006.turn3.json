@@ -1,0 +1,16 @@
+{
+ "version": "0.1",
+ "base_model": "railway_dispatching",
+ "rules": [
+  {
+   "name": "entry_time_cap_resource_6",
+   "measure": "entry_time",
+   "scope": {
+    "resource": 6
+   },
+   "sense": "<=",
+   "value": 83
+  }
+ ],
+ "note": "A limit on the sum of entry times for all trains at resource 6."
+}

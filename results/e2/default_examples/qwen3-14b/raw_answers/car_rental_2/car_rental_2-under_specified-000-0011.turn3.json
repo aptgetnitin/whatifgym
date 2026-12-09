@@ -1,0 +1,14 @@
+{
+  "version": "0.1",
+  "base_model": "car_rental_2",
+  "data_changes": [
+    {
+      "op": "scale",
+      "table": "rental_lengths",
+      "column": "marginal_cost",
+      "where": {},
+      "factor": 1.2
+    }
+  ],
+  "note": "The marginal cost per rental is increased by 20% for all rental lengths."
+}

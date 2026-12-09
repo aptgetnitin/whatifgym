@@ -1,0 +1,20 @@
+{
+ "version": "0.1",
+ "base_model": "manpower_planning",
+ "rules": [
+  {
+   "name": "minimum_short_time",
+   "measure": "short_time",
+   "scope": {
+    "skill": [
+      "unskilled",
+      "semi_skilled",
+      "skilled"
+    ]
+   },
+   "sense": ">=",
+   "value": 50
+  }
+ ],
+ "note": "A rule to enforce a minimum number of workers on short-time working across all skill levels."
+}

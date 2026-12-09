@@ -1,0 +1,16 @@
+{
+ "version": "0.1",
+ "base_model": "food_manufacture",
+ "data_changes": [
+  {
+   "op": "set",
+   "table": "oils",
+   "column": "hardness",
+   "where": {
+    "oil": "OIL1"
+   },
+   "value": "new_hardness"
+  }
+ ],
+ "note": "The hardness of oil OIL1 is changed to a new value, which affects the blend's hardness and potentially the optimal solution."
+}

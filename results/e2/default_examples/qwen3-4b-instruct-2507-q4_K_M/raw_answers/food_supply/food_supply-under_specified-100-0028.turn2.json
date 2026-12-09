@@ -1,0 +1,1 @@
+{"version":"0.1","base_model":"food_supply","data_changes":[{"op":"set","table":"local_prices","column":"price","where":{"supplier":"Hama","food":"Bulgur"},"value":1000}]}

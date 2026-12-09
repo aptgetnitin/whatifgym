@@ -1,0 +1,5 @@
+{
+  "version": "0.1",
+  "base_model": "power_generation_hydro",
+  "ask": "What is the new number of units available for generator type Thermal0?"
+}

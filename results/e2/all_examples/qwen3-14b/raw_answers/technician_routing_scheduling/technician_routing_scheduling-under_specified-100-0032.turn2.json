@@ -1,0 +1,11 @@
+{
+  "version": "0.1",
+  "base_model": "technician_routing_scheduling",
+  "data_changes": [
+    {
+      "op": "set_param",
+      "name": "window_violation_penalty",
+      "value": 92
+    }
+  ]
+}

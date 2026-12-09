@@ -1,0 +1,1 @@
+{"version":"0.1","base_model":"factory_planning_2","data_changes":[],"rules":[{"name":"sell_cap_feb","measure":"sell","scope":{"product":"Prod1","month":"Feb"},"sense":"<=","value":100}],"note":"A cap on units sold is a rule limiting the sum of sell over a specific product and month."}

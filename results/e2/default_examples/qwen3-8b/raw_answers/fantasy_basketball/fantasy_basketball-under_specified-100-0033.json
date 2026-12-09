@@ -1,0 +1,16 @@
+{
+ "version": "0.1",
+ "base_model": "fantasy_basketball",
+ "data_changes": [
+  {
+   "op": "set",
+   "table": "players",
+   "column": "salary",
+   "where": {
+    "player": "Josh Huestis"
+   },
+   "value": 0
+  }
+ ],
+ "note": "The salary for Josh Huestis is set to 0."
+}

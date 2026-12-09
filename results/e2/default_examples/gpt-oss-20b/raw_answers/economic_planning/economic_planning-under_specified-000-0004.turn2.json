@@ -1,0 +1,5 @@
+{
+  "version": "0.1",
+  "base_model": "economic_planning",
+  "ask": "What is the floor value and which industries or overall production should it apply to?"
+}

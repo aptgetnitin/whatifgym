@@ -1,0 +1,16 @@
+{
+  "version": "0.1",
+  "base_model": "manpower_planning",
+  "data_changes": [
+    {
+      "op": "set",
+      "table": "costs",
+      "column": "overmanning_cost",
+      "where": {
+        "skill": "unskilled"
+      },
+      "value": 1200
+    }
+  ],
+  "note": "The overmanning cost for unskilled workers is set to 1200."
+}

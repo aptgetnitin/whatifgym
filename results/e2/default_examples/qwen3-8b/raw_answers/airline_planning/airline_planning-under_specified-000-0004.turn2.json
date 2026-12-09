@@ -1,0 +1,16 @@
+{
+ "version": "0.1",
+ "base_model": "airline_planning",
+ "data_changes": [
+  {
+   "op": "set",
+   "table": "flights",
+   "column": "revenue",
+   "where": {
+    "flight": 3068
+   },
+   "value": 10850
+  }
+ ],
+ "note": "The ticket revenue for flight 3068 is set to 10850."
+}

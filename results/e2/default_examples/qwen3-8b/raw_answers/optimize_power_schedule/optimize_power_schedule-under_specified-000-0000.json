@@ -1,0 +1,5 @@
+{
+ "version": "0.1",
+ "base_model": "optimize_power_schedule",
+ "ask": "What is the impact of changing the hourly power demand for hour 3?"
+}

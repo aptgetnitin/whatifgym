@@ -1,0 +1,21 @@
+{
+ "version": "0.1",
+ "base_model": "railway_dispatching",
+ "data_changes": [
+  {
+   "op": "remove",
+   "table": "trains",
+   "where": {
+    "train": [
+     "A",
+     "B",
+     "C",
+     "D",
+     "E",
+     "F"
+    ]
+   }
+  }
+ ],
+ "note": "Removing a train row from the trains table simulates the train dropping out."
+}

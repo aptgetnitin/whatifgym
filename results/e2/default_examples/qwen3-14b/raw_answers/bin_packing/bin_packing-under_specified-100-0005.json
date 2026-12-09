@@ -1,0 +1,17 @@
+{
+  "version": "0.1",
+  "base_model": "bin_packing",
+  "data_changes": [
+    {
+      "op": "add",
+      "table": "bins",
+      "rows": [
+        {
+          "bin": "bin11",
+          "capacity": 100
+        }
+      ]
+    }
+  ],
+  "note": "A new bin is added to the bins table with a capacity of 100 units."
+}

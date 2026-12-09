@@ -1,0 +1,16 @@
+{
+ "version": "0.1",
+ "base_model": "mining",
+ "data_changes": [
+  {
+   "op": "set",
+   "table": "mines",
+   "column": "capacity",
+   "where": {
+    "mine": "Mine4"
+   },
+   "value": 5737500
+  }
+ ],
+ "note": "Add a limit: the tons of ore extracted, summed over everything with mine = Mine4, must stay at or below 5737500."
+}

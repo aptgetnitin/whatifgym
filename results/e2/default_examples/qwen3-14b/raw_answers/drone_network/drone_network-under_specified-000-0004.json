@@ -1,0 +1,1 @@
+{"version":"0.1","base_model":"drone_network","data_changes":[{"op":"set","table":"incidents","column":"incidents","where":{"location":"5600 MEER ST"},"value":0}],"note":"Assuming the incident count for 5600 MEER ST is set to zero as a possible scenario."}

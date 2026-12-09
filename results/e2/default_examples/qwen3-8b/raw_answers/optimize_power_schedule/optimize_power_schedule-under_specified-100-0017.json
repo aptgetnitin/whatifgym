@@ -1,0 +1,32 @@
+{
+ "version": "0.1",
+ "base_model": "optimize_power_schedule",
+ "rules": [
+  {
+   "name": "shut_down_cap",
+   "measure": "stop",
+   "scope": {
+    "plant": [
+     "Scherer",
+     "Bowen",
+     "Jack McDonough",
+     "Edwin I Hatch",
+     "Vogtle",
+     "OIL",
+     "BIOMASS",
+     "GAS",
+     "HYDRO",
+     "OTHER COAL"
+    ]
+   },
+   "sense": "<=",
+   "value": 219
+  }
+ ],
+ "objective": [
+  {
+   "sense": "min",
+   "measure": "original"
+  }
+ ]
+}

@@ -1,0 +1,19 @@
+{
+  "version": "0.1",
+  "base_model": "factory_planning",
+  "rules": [
+    {
+      "name": "make_cap_prod6_jan_feb",
+      "measure": "make",
+      "scope": {
+        "product": "Prod6",
+        "month": [
+          "Jan",
+          "Feb"
+        ]
+      },
+      "sense": "<=",
+      "value": 100
+    }
+  ]
+}

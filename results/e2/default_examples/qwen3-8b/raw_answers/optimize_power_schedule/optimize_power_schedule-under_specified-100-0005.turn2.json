@@ -1,0 +1,12 @@
+{
+ "version": "0.1",
+ "base_model": "optimize_power_schedule",
+ "data_changes": [
+  {
+   "op": "set_param",
+   "name": "startup_cost",
+   "value": 54
+  }
+ ],
+ "note": "The start-up cost for fuel NG becomes 54."
+}

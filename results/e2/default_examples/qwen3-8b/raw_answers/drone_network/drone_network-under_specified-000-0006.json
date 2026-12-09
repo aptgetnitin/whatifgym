@@ -1,0 +1,1 @@
+{"version": "0.1","base_model":"drone_network","rules":[{"name":"base_queue_load_cap","measure":"queue_load","scope":{"base":["5145 RURITAN COURT Rescue Squad"]},"sense":"<=","value":1}],"note":"A cap on the queue load for the specific base."}

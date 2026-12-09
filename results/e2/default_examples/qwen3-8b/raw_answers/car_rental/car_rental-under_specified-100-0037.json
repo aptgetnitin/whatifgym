@@ -1,0 +1,5 @@
+{
+ "version": "0.1",
+ "base_model": "car_rental",
+ "ask": "What is the transfer cost per car for origin depot Manchester, destination depot Plymouth?"
+}

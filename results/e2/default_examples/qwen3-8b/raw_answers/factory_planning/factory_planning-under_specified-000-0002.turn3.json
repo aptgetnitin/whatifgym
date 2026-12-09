@@ -1,0 +1,5 @@
+{
+ "version": "0.1",
+ "base_model": "factory_planning",
+ "ask": "Please specify the change in the number of installed horiDrill machines (e.g., increase by 2, decrease by 1, etc.) to proceed with the scenario."
+}

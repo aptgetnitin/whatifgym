@@ -1,0 +1,1 @@
+{"version": "0.1","base_model":"optimize_power_schedule","rules":[{"name":"start_up_cap","measure":"start","scope":{"plant":["Bowen","Jack McDonough","Scherer"]},"sense":"<=","value":1}],"note":"Capping the number of start-ups for specific plants."}

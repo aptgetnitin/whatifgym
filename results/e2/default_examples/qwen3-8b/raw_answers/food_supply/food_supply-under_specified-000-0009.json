@@ -1,0 +1,16 @@
+{
+ "version": "0.1",
+ "base_model": "food_supply",
+ "data_changes": [
+  {
+   "op": "scale",
+   "table": "camps",
+   "column": "beneficiaries",
+   "where": {
+    "camp": "Hassakeh"
+   },
+   "factor": "scale"
+  }
+ ],
+ "note": "The question is ambiguous. The number of beneficiaries could increase or decrease, so the scale factor is left as a placeholder for the user to specify."
+}

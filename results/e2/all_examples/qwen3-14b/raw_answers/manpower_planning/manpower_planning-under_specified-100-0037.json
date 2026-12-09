@@ -1,0 +1,5 @@
+{
+  "version": "0.1",
+  "base_model": "manpower_planning",
+  "ask": "Which skill level's overmanning cost is different, and by how much?"
+}

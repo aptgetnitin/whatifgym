@@ -1,0 +1,16 @@
+{
+ "version": "0.1",
+ "base_model": "bin_packing",
+ "data_changes": [
+  {
+   "op": "set",
+   "table": "bins",
+   "column": "capacity",
+   "where": {
+    "bin": "bin9"
+   },
+   "value": 150
+  }
+ ],
+ "note": "The bin capacity for bin9 is changed to 150."
+}

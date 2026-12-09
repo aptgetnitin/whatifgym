@@ -1,0 +1,27 @@
+{
+ "version": "0.1",
+ "base_model": "economic_planning",
+ "rules": [
+  {
+   "name": "output_floor",
+   "measure": "production",
+   "scope": {
+    "industry": [
+     "coal",
+     "steel",
+     "transport"
+    ],
+    "year": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ]
+   },
+   "sense": ">=",
+   "value": 1000
+  }
+ ],
+ "note": "A floor on the total output produced (million USD) for each industry and year."
+}

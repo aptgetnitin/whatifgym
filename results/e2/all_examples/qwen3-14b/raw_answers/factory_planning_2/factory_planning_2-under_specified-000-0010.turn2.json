@@ -1,0 +1,1 @@
+{"version":"0.1","base_model":"factory_planning_2","ask":"What is the maximum cap on units sold, and for which products and months?","note":"The planner needs to specify the cap value, the products, and the months for which the cap applies."}

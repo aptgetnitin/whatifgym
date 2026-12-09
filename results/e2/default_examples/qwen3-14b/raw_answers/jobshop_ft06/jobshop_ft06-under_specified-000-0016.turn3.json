@@ -1,0 +1,16 @@
+{
+  "version": "0.1",
+  "base_model": "jobshop_ft06",
+  "rules": [
+    {
+      "name": "operation_end_time_floor",
+      "measure": "end",
+      "scope": {
+        "job": "J2",
+        "step": 6
+      },
+      "sense": ">=",
+      "value": 370
+    }
+  ]
+}

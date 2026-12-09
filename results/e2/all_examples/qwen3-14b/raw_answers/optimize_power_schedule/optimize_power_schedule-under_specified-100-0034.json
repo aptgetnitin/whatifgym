@@ -1,0 +1,11 @@
+{
+  "version": "0.1",
+  "base_model": "Power generation schedule, unit commitment with health costs",
+  "data_changes": [
+    {
+      "op": "set_param",
+      "name": "fuels.shutdown_cost",
+      "value": "fuels.startup_cost"
+    }
+  ]
+}

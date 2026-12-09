@@ -1,0 +1,16 @@
+{
+ "version": "0.1",
+ "base_model": "food_supply",
+ "data_changes": [
+  {
+   "op": "set",
+   "table": "food_nutrients",
+   "column": "amount",
+   "where": {
+    "food": "Soya-fortified bulgur wheat",
+    "nutrient": "Fat(g)"
+   },
+   "value": 0
+  }
+ ]
+}

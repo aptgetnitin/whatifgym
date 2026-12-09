@@ -1,0 +1,17 @@
+{
+  "version": "0.1",
+  "base_model": "food_supply",
+  "rules": [
+    {
+      "name": "ration_floor",
+      "measure": "ration",
+      "scope": {
+        "food": "all",
+        "camp": "all"
+      },
+      "sense": ">=",
+      "value": 0.5
+    }
+  ],
+  "note": "A floor on the ration per person is implemented as a rule that the sum of the ration measure over all foods and camps must be at least 0.5 units (100 g) per person."
+}

@@ -1,0 +1,15 @@
+{
+  "version": "0.1",
+  "base_model": "bin_packing",
+  "data_changes": [
+    {
+      "op": "scale",
+      "table": "bins",
+      "column": "capacity",
+      "where": {
+        "bin": "bin7"
+      },
+      "factor": 0.8
+    }
+  ]
+}

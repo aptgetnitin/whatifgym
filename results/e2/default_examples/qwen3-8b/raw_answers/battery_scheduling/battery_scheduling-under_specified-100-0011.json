@@ -1,0 +1,16 @@
+{
+ "version": "0.1",
+ "base_model": "battery_scheduling",
+ "data_changes": [
+  {
+   "op": "set",
+   "table": "hours",
+   "column": "export_price",
+   "where": {
+    "hour": "07-08"
+   },
+   "value": 0.12
+  }
+ ],
+ "note": "The export price for hour 07-08 is set to 0.12 EUR/kWh."
+}

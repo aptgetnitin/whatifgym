@@ -1,0 +1,1 @@
+{"version":"0.1","base_model":"bin_packing","rules":[{"name":"max_items_per_bin","measure":"x","scope":{"bin":"bin0","item":["item0","item1"]},"sense":"<=","value":2}]}

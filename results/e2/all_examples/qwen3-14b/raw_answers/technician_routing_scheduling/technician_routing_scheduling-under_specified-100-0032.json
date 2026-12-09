@@ -1,0 +1,5 @@
+{
+  "version": "0.1",
+  "base_model": "technician_routing_scheduling",
+  "ask": "What is the new value for the penalty per minute outside the time window?"
+}

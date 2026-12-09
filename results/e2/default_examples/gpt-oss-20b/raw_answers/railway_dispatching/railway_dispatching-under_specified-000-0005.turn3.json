@@ -1,0 +1,1 @@
+{"version":"0.1","base_model":"railway_dispatching","rules":[{"name":"max_goes_first","measure":"goes_first","sense":"<=","value":50}],"note":"Upper limit on the number of trains that can clear a resource before another train enters it: <= 50."}

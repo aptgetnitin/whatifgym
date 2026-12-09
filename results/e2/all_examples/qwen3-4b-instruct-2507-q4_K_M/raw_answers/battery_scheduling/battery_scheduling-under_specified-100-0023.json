@@ -1,0 +1,1 @@
+{"version": "0.1", "base_model": "battery_scheduling", "ask": "Which grid export price (EUR/kWh) value changes, by how much, and in which hour?"}

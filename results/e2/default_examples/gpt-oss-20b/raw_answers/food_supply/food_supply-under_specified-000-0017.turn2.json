@@ -1,0 +1,1 @@
+{"version":"0.1","base_model":"food_supply","data_changes":[{"op":"scale","table":"arcs","column":"transport_cost","where":{"from_city":["Aleppo","Amman","Ar Raqqa","As_Suweida","Beirut","Damascus","Daraa","Dayr_Az_Zor","Gaziantep","Hama","Hassakeh","Homs","Idleb","Jubb_al_Jarrah"]},"factor":0.75}],"note":"Transport cost per unit multiplied by 0.75 across all arcs."}

@@ -1,0 +1,17 @@
+{
+ "version": "0.1",
+ "base_model": "manpower_planning",
+ "data_changes": [
+  {
+   "op": "scale",
+   "table": "retraining",
+   "column": "cost",
+   "where": {
+    "from_skill": "unskilled",
+    "to_skill": "semi_skilled"
+   },
+   "factor": 0.8
+  }
+ ],
+ "note": "The retraining cost per worker for unskilled to semi_skilled is scaled by 0.8."
+}

@@ -1,0 +1,17 @@
+{
+ "version": "0.1",
+ "base_model": "car_rental",
+ "data_changes": [
+  {
+   "op": "scale",
+   "table": "transfer_costs",
+   "column": "cost",
+   "where": {
+    "from_depot": "Manchester",
+    "to_depot": "Plymouth"
+   },
+   "factor": 1.2
+  }
+ ],
+ "note": "The transfer cost per car for origin depot Manchester, destination depot Plymouth increases by 20%."
+}

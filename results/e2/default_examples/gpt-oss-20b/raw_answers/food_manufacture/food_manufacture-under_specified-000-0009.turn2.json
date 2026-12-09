@@ -1,0 +1,1 @@
+{"version":"0.1","base_model":"food_manufacture","data_changes":[{"op":"set","table":"oils","column":"hardness","where":{"oil":"VEG2"},"value":7.32}],"note":"Hardness of VEG2 multiplied by 1.2."}

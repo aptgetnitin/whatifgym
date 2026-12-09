@@ -1,0 +1,15 @@
+{
+  "version": "0.1",
+  "base_model": "economic_planning",
+  "rules": [
+    {
+      "name": "output_floor_transport",
+      "measure": "production",
+      "scope": {
+        "industry": "transport"
+      },
+      "sense": ">=",
+      "value": 0
+    }
+  ]
+}

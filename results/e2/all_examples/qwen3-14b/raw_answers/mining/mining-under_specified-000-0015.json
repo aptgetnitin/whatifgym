@@ -1,0 +1,13 @@
+{
+  "version": "0.1",
+  "base_model": "mining",
+  "data_changes": [
+    {
+      "op": "shift",
+      "table": "mines",
+      "column": "royalty",
+      "where": {},
+      "delta": 0
+    }
+  ]
+}

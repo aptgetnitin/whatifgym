@@ -1,0 +1,16 @@
+{
+ "version": "0.1",
+ "base_model": "technician_routing_scheduling",
+ "data_changes": [
+  {
+   "op": "scale",
+   "table": "job_types",
+   "column": "duration_min",
+   "where": {
+    "job_type": "Equipment Installation"
+   },
+   "factor": "scale"
+  }
+ ],
+ "note": "Changing the duration of the job type Equipment Installation affects the capacity constraints and the total time required for each technician to complete their assigned jobs."
+}

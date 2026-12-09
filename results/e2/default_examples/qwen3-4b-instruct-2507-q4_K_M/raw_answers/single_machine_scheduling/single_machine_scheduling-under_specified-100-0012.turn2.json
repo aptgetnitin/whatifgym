@@ -1,0 +1,1 @@
+{"version":"0.1","base_model":"single_machine_scheduling","rules":[{"name":"minimum_start_time","measure":"start_time","scope":{"job":["job_5"]},"sense":">=","value":0}]}

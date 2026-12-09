@@ -1,0 +1,16 @@
+{
+ "version": "0.1",
+ "base_model": "optimize_power_schedule",
+ "data_changes": [
+  {
+   "op": "scale",
+   "table": "fuels",
+   "column": "startup_cost",
+   "where": {
+    "fuel": "NG"
+   },
+   "factor": 1.1
+  }
+ ],
+ "note": "The start-up cost for natural gas (NG) is increased by 10%."
+}

@@ -1,0 +1,5 @@
+{
+ "version": "0.1",
+ "base_model": "car_rental",
+ "ask": "Which row or limit are you referring to, or how much does the price change?"
+}

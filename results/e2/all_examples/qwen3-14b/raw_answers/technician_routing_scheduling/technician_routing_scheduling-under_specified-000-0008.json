@@ -1,0 +1,20 @@
+{
+  "version": "0.1",
+  "base_model": "technician_routing_scheduling",
+  "rules": [
+    {
+      "name": "job_assignment_cap",
+      "measure": "assign",
+      "scope": {
+        "customer": {
+          "technician": "Albert",
+          "Bob": "Carlos",
+          "Doris": "Ed",
+          "Flor": "Gina"
+        }
+      },
+      "sense": "<=",
+      "value": 5
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "version": "0.1",
+  "base_model": "railway_dispatching",
+  "data_changes": [
+    {
+      "op": "set",
+      "table": "resources",
+      "column": "duration",
+      "where": {
+        "resource": 0
+      },
+      "value": 0
+    }
+  ],
+  "note": "The planner's question refers to changing the minimum time on resource 0. The value is set to 0 as a placeholder for the new minimum time."
+}

@@ -1,0 +1,16 @@
+{
+ "version": "0.1",
+ "base_model": "airline_planning",
+ "data_changes": [
+  {
+   "op": "set",
+   "table": "flights",
+   "column": "revenue",
+   "where": {
+    "flight": 4700
+   },
+   "value": 0
+  }
+ ],
+ "note": "The ticket revenue for flight 4700 is set to 0."
+}

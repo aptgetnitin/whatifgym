@@ -1,0 +1,1 @@
+{"version":"0.1","base_model":"manpower_planning","data_changes":[{"op":"set_param","name":"max_short_time","value":38}],"note":"A change in the short-time working limit per skill level alters the feasible set and may affect total cost and redundancy levels, but the minimum redundancy remains unchanged due to its uniqueness in the model."}

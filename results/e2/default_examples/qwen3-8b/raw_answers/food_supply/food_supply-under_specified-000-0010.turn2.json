@@ -1,0 +1,16 @@
+{
+ "version": "0.1",
+ "base_model": "food_supply",
+ "data_changes": [
+  {
+   "op": "set",
+   "table": "camps",
+   "column": "beneficiaries",
+   "where": {
+    "camp": "Ar Raqqa"
+   },
+   "value": 2000
+  }
+ ],
+ "note": "The question refers to a change in the number of beneficiaries for a specific camp, which is implemented by setting the beneficiaries column for the Ar Raqqa camp to 2000."
+}

@@ -1,0 +1,12 @@
+{
+  "version": "0.1",
+  "base_model": "manpower_planning",
+  "data_changes": [
+    {
+      "op": "set_param",
+      "name": "short_time_productivity",
+      "value": 0.6
+    }
+  ],
+  "note": "The short-time working cost per worker for the skilled level is adjusted by changing the short_time_productivity parameter."
+}

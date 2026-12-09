@@ -1,0 +1,16 @@
+{
+  "version": "0.1",
+  "base_model": "manpower_planning",
+  "data_changes": [
+    {
+      "op": "scale",
+      "table": "costs",
+      "column": "redundancy_cost",
+      "where": {
+        "skill": "skilled"
+      },
+      "factor": 1.1
+    }
+  ],
+  "note": "Redundancy payment for skilled workers increased by 10%."
+}

@@ -1,0 +1,5 @@
+{
+  "version": "0.1",
+  "base_model": "technician_routing_scheduling",
+  "ask": "What is the new working day length (in minutes) and how does it affect the model?"
+}

@@ -1,0 +1,5 @@
+{
+  "version": "0.1",
+  "base_model": "battery_scheduling",
+  "ask": "By what percentage or absolute value does the grid import price change? Are there any specific hours or time periods affected?"
+}

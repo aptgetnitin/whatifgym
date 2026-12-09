@@ -1,0 +1,5 @@
+{
+ "version": "0.1",
+ "base_model": "assignment_with_constraints",
+ "ask": "Please specify the new cost value for the assignment of worker_9 to task_2."
+}

@@ -1,0 +1,17 @@
+{
+ "version": "0.1",
+ "base_model": "food_manufacture",
+ "data_changes": [
+  {
+   "op": "set",
+   "table": "purchase_prices",
+   "column": "price",
+   "where": {
+    "month": "Feb",
+    "oil": "VEG2"
+   },
+   "value": 15
+  }
+ ],
+ "note": "The purchase price for VEG2 in February is set to 15 USD/ton."
+}

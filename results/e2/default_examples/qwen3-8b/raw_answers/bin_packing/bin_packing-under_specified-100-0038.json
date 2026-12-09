@@ -1,0 +1,43 @@
+{
+ "version": "0.1",
+ "base_model": "bin_packing",
+ "data_changes": [
+  {
+   "op": "remove",
+   "table": "bins",
+   "where": {
+    "bin": "bin0"
+   }
+  }
+ ],
+ "rules": [
+  {
+   "name": "max_bins_used",
+   "measure": "y",
+   "scope": {
+    "bin": [
+     "bin0",
+     "bin1",
+     "bin2",
+     "bin3",
+     "bin4",
+     "bin5",
+     "bin6",
+     "bin7",
+     "bin8",
+     "bin9",
+     "bin10"
+    ]
+   },
+   "sense": "<=",
+   "value": 10
+  }
+ ],
+ "objective": [
+  {
+   "sense": "min",
+   "measure": "original"
+  }
+ ],
+ "note": "Removing a bin and limiting the maximum number of bins used to 10 to ensure feasibility."
+}

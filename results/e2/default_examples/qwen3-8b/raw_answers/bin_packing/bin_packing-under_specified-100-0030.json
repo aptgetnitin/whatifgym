@@ -1,0 +1,14 @@
+{
+ "version": "0.1",
+ "base_model": "bin_packing",
+ "data_changes": [
+  {
+   "op": "remove",
+   "table": "bins",
+   "where": {
+    "bin": "bin0"
+   }
+  }
+ ],
+ "note": "Removing a bin reduces the available capacity, potentially increasing the number of bins needed."
+}

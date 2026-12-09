@@ -1,0 +1,20 @@
+{
+  "version": "0.1",
+  "base_model": "bin_packing",
+  "rules": [
+    {
+      "name": "item_count_cap",
+      "measure": "x",
+      "scope": {
+        "item": {
+          "all": true
+        },
+        "bin": {
+          "all": true
+        }
+      },
+      "sense": "<=",
+      "value": 10
+    }
+  ]
+}

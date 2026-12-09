@@ -1,0 +1,5 @@
+{
+ "version": "0.1",
+ "base_model": "farm_planning",
+ "ask": "What is the new grain yield for land group Group1, and by how much does the acreage change?"
+}

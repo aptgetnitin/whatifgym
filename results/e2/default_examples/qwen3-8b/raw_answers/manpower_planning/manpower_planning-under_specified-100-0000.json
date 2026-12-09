@@ -1,0 +1,14 @@
+{
+ "version": "0.1",
+ "base_model": "manpower_planning",
+ "data_changes": [
+  {
+   "op": "set_param",
+   "name": "redundancy_cost",
+   "value": {
+    "skill": "skilled"
+   }
+  }
+ ],
+ "note": "The redundancy payment per worker for skilled workers is changed."
+}

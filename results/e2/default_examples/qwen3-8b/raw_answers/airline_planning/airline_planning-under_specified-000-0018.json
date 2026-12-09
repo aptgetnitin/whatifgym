@@ -1,0 +1,16 @@
+{
+ "version": "0.1",
+ "base_model": "airline_planning",
+ "data_changes": [
+  {
+   "op": "set",
+   "table": "flights",
+   "column": "revenue",
+   "where": {
+    "flight": 4576
+   },
+   "value": 2
+  }
+ ],
+ "note": "The revenue for flight 4576 is updated to double its original value."
+}

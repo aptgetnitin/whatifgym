@@ -1,0 +1,16 @@
+{
+  "version": "0.1",
+  "base_model": "jobshop_ft06",
+  "rules": [
+    {
+      "name": "operation_start_floor",
+      "measure": "start",
+      "scope": {
+        "job": "J0",
+        "step": 5
+      },
+      "sense": ">=",
+      "value": 290
+    }
+  ]
+}

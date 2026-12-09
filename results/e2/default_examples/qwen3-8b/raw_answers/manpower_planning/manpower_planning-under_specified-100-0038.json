@@ -1,0 +1,58 @@
+{
+ "version": "0.1",
+ "base_model": "manpower_planning",
+ "data_changes": [
+  {
+   "op": "set_param",
+   "name": "downgrade_attrition",
+   "value": 0.1
+  },
+  {
+   "op": "set_param",
+   "name": "max_overmanned",
+   "value": 250
+  },
+  {
+   "op": "set_param",
+   "name": "max_short_time",
+   "value": 100
+  },
+  {
+   "op": "set_param",
+   "name": "short_time_productivity",
+   "value": 0.6
+  }
+ ],
+ "rules": [
+  {
+   "name": "redundant_cost",
+   "measure": "redundant",
+   "scope": {
+    "skill": [
+     "unskilled",
+     "semi_skilled",
+     "skilled"
+    ]
+   },
+   "sense": ">=",
+   "relative_to": {
+    "measure": "redundant",
+    "scope": {
+     "skill": [
+      "unskilled",
+      "semi_skilled",
+      "skilled"
+     ]
+    }
+   },
+   "factor": 1.0
+  }
+ ],
+ "objective": [
+  {
+   "sense": "min",
+   "measure": "original"
+  }
+ ],
+ "note": "The redundancy payment per worker changes across the board, which affects the total cost and the redundancy objective."
+}

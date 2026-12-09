@@ -1,0 +1,16 @@
+{
+ "version": "0.1",
+ "base_model": "railway_dispatching",
+ "data_changes": [
+  {
+   "op": "set",
+   "table": "resources",
+   "column": "capacity",
+   "where": {
+    "resource": 0
+   },
+   "value": 3
+  }
+ ],
+ "note": "The capacity of resource 0 is changed to 3."
+}

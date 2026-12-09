@@ -1,0 +1,16 @@
+{
+  "version": "0.1",
+  "base_model": "railway_dispatching",
+  "data_changes": [
+    {
+      "op": "set",
+      "table": "resources",
+      "column": "duration",
+      "where": {
+        "resource": 4
+      },
+      "value": 0
+    }
+  ],
+  "note": "The duration of resource 4 is set to 0 to simulate the minimum time on the resource moving."
+}

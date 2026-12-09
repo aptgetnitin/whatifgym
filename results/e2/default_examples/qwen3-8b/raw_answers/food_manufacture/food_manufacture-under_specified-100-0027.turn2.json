@@ -1,0 +1,5 @@
+{
+ "version": "0.1",
+ "base_model": "food_manufacture",
+ "ask": "Please specify the new purchase price for April, VEG1 to proceed with the scenario."
+}

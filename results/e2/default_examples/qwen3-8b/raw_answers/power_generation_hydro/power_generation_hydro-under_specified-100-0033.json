@@ -1,0 +1,22 @@
+{
+ "version": "0.1",
+ "base_model": "power_generation_hydro",
+ "rules": [
+  {
+   "name": "reservoir_level_limit",
+   "measure": "reservoir_level",
+   "scope": {
+    "period": [
+     "00-06",
+     "06-09",
+     "09-15",
+     "15-18",
+     "18-24"
+    ]
+   },
+   "sense": "<=",
+   "value": 100
+  }
+ ],
+ "note": "Imposing an upper limit on the reservoir level introduces a new constraint that affects the optimal generation and pumping schedule."
+}

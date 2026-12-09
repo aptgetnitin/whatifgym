@@ -1,0 +1,14 @@
+{
+  "version": "0.1",
+  "base_model": "food_manufacture",
+  "data_changes": [
+    {
+      "op": "scale",
+      "table": "purchase_prices",
+      "column": "price",
+      "where": {},
+      "factor": 0.75
+    }
+  ],
+  "note": "All purchase prices are scaled by 75% (25% lower) across all rows in the purchase_prices table."
+}

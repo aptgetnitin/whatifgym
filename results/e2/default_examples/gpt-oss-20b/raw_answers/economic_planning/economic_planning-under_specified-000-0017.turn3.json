@@ -1,0 +1,4 @@
+{
+  "version": "0.1",
+  "ask": "What cap value would you like to impose on stock[year, industry]?"
+}

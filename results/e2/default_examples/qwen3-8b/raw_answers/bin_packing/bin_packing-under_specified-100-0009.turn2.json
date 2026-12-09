@@ -1,0 +1,16 @@
+{
+ "version": "0.1",
+ "base_model": "bin_packing",
+ "data_changes": [
+  {
+   "op": "set",
+   "table": "bins",
+   "column": "capacity",
+   "where": {
+    "bin": "bin7"
+   },
+   "value": 80
+  }
+ ],
+ "note": "The bin capacity for bin bin7 is reduced by 20%."
+}

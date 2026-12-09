@@ -1,0 +1,5 @@
+{
+ "version": "0.1",
+ "base_model": "farm_planning",
+ "ask": "What is the new grain yield for land group Group3, and how many acres are now suitable for grain in that group?"
+}

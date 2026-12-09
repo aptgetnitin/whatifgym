@@ -1,0 +1,16 @@
+{
+  "version": "0.1",
+  "base_model": "single_machine_scheduling",
+  "data_changes": [
+    {
+      "op": "set",
+      "table": "setup_times",
+      "column": "setup_time",
+      "where": {
+        "from_job": "job_4",
+        "to_job": "job_8"
+      },
+      "value": 3000
+    }
+  ]
+}

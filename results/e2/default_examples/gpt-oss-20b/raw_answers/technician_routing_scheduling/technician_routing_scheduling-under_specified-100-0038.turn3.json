@@ -1,0 +1,13 @@
+{
+  "version": "0.1",
+  "base_model": "technician_routing_scheduling",
+  "data_changes": [
+    {
+      "op": "scale",
+      "table": "customers",
+      "column": "window_start",
+      "factor": 0.75
+    }
+  ],
+  "note": "Reduce time window start by 25% for all customers."
+}

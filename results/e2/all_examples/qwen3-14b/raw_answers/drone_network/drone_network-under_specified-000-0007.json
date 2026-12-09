@@ -1,0 +1,5 @@
+{
+  "version": "0.1",
+  "base_model": "drone_network",
+  "ask": "What is the minimum number of incident locations that must be assigned to a base?"
+}

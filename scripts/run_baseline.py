@@ -39,7 +39,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from whatifgym.env import WhatIfEnv  # noqa: E402
+from whatifgym.env import EXAMPLES_DIR, WhatIfEnv  # noqa: E402
+from whatifgym.scoring import ASK_POLICIES  # noqa: E402
 from whatifgym.tasks import current_task_files, load_tasks  # noqa: E402
 
 
@@ -154,7 +155,15 @@ def _compact_schema(schema: dict) -> dict:
             "constraints": schema.get("constraints", {})}
 
 
-def build_prompt(obs: dict) -> str:
+def all_examples() -> list[dict]:
+    """Every documented example in whatifgym/dsl/examples (each part of the language plus the ask example), in file
+    order; `obs["examples"]` holds only the two marked `_worked_example`."""
+    exs = [json.loads(p.read_text(encoding="utf-8")) for p in sorted(EXAMPLES_DIR.glob("*.json"))]
+    return [{"question": ex.get("_question", ""), "scenario": {k: v for k, v in ex.items() if not k.startswith("_")}}
+            for ex in exs]
+
+
+def build_prompt(obs: dict, prompt_examples: str = "default") -> str:
     parts = [
         f"# Base model: {obs['title']} (`{obs['model']}`)", obs["description"],
         "# Model schema (tables, columns, parameters)", json.dumps(_compact_schema(obs["schema"]), indent=1),
@@ -166,7 +175,7 @@ def build_prompt(obs: dict) -> str:
         "# Scenario DSL JSON Schema", json.dumps(obs["dsl_schema"], separators=(",", ":")),
         "# Worked examples",
     ]
-    for ex in obs["examples"]:
+    for ex in (all_examples() if prompt_examples == "all" else obs["examples"]):
         parts += [f"Question: {ex['question']}", json.dumps(ex["scenario"], indent=1)]
     if obs.get("history"):
         parts += ["# Earlier questions and the scenarios already applied for them",
@@ -174,7 +183,12 @@ def build_prompt(obs: dict) -> str:
                   "Answer with the complete scenario: every earlier change that still applies, plus the new one."]
     if obs["dialogue"]:
         parts += ["# Dialogue so far", json.dumps(obs["dialogue"], indent=1)]
-    parts += [f"# Planner's question\n{obs['question']}", "Answer with the JSON object only."]
+    parts += [f"# Planner's question\n{obs['question']}"]
+    if obs.get("retry_feedback"):   # --retry-invalid: the previous reply and the validator's errors
+        parts += ["# Your previous answer", obs["retry_feedback"]["answer"],
+                  "# It failed validation with these errors", json.dumps(obs["retry_feedback"]["errors"], indent=1),
+                  "Fix every error and answer with the complete corrected JSON object."]
+    parts += ["Answer with the JSON object only."]
     return "\n\n".join(parts)
 
 
@@ -259,7 +273,8 @@ def _ollama_request(host: str, path: str, body: dict | None = None, timeout: flo
 
 def make_ollama_agent(model_name: str, host: str = "http://localhost:11434", num_ctx: int = 16384, think: str = "off",
                       max_tokens: int = 2000, temperature: float = 0.0, json_mode: bool = True,
-                      save_dir: str | None = None, timeout: float = 900.0, think_max_tokens: int = 8192):
+                      save_dir: str | None = None, timeout: float = 900.0, think_max_tokens: int = 8192,
+                      prompt_examples: str = "default"):
     """A local open-weight model through Ollama's native /api/chat.
 
     Pre-flight: the server answers, the model is pulled, and its native context length is at least --num-ctx
@@ -285,7 +300,7 @@ def make_ollama_agent(model_name: str, host: str = "http://localhost:11434", num
     budget = max_tokens if think == "off" else max(max_tokens, think_max_tokens)
 
     def agent(obs, task, state):
-        prompt = build_prompt(obs)
+        prompt = build_prompt(obs, prompt_examples)
         body = {"model": model_name, "stream": False,
                 "messages": [{"role": "system", "content": SYSTEM_PROMPT}, {"role": "user", "content": prompt}],
                 "options": {"num_ctx": num_ctx, "temperature": temperature, "num_predict": budget, "seed": 0}}
@@ -378,8 +393,30 @@ def export_prompts(tasks, out_dir: Path) -> int:
 
 
 # ------------------------------------------------------------------------------------------------ driver
-def run(tasks, agent, solver="highs", verbose=False):
-    env = WhatIfEnv(tasks, solver=solver)
+def _retry_invalid(env, obs, task, state, agent, action, max_retries: int):
+    """--retry-invalid: while the agent's scenario fails validation, show it the validator's errors and ask again
+    (at most `max_retries` times); questions pass through. Returns the last action."""
+    from whatifgym.dsl import validate_scenario
+
+    model, data = env._model(task.model)
+    for _ in range(max_retries):
+        kind, payload = WhatIfEnv._parse(action)
+        if kind != "scenario":
+            return action
+        errors = validate_scenario(payload, model, data, raise_on_error=False)
+        if not errors:
+            return action
+        attempt = {"answer": state.pop("raw_output", None) or json.dumps(payload), "errors": errors}
+        for key in ("parse_error", "request_error", "cut_off"):   # belong to the failed attempt, not the final one
+            if key in state:
+                attempt[key] = state.pop(key)
+        state.setdefault("invalid_retries", []).append(attempt)
+        action = agent({**obs, "retry_feedback": attempt}, task, state)
+    return action
+
+
+def run(tasks, agent, solver="highs", verbose=False, ask_policy="required", question_sensitive=False, retry_invalid=0):
+    env = WhatIfEnv(tasks, solver=solver, ask_policy=ask_policy, question_sensitive=question_sensitive)
     records = []
     for task in tasks:
         obs = env.reset(task)
@@ -387,13 +424,19 @@ def run(tasks, agent, solver="highs", verbose=False):
         done, reward, info = False, 0.0, {}
         actions = []
         while not done:
+            if retry_invalid:
+                state.pop("raw_output", None)   # so a failed request is not shown a stale reply from an earlier turn
             action = agent(obs, task, state)
+            if retry_invalid:
+                action = _retry_invalid(env, obs, task, state, agent, action, retry_invalid)
             actions.append(action)
             obs, reward, done, info = env.step(action)
         rec = {"task_id": task.id, "template": task.template, "difficulty": task.difficulty, "split": task.split,
                "reward": reward, **{k: info["score"][k] for k in ("correct", "valid_dsl", "asked", "route_correct", "ask_needed")},
                "notes": info["score"].get("notes", ""), "validation_errors": info.get("validation_errors", []),
                "final_action": actions[-1], "agent_state": state}
+        if question_sensitive:   # which planner replies the questions earned (E2); off by default
+            rec["dialogue"] = list(env.dialogue)
         if "result" in info:
             rec["candidate_objective"] = info["result"].get("objective")
             rec["reference_objective"] = task.reference.get("objective")
@@ -448,6 +491,13 @@ def summarise(records) -> str:
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--tasks", required=True)
+    ap.add_argument("--task-file", action="append", default=[], metavar="PATH", help="extra task file, added after --tasks (repeatable)")
+    ap.add_argument("--task-ids", default=None, metavar="PATH", help="JSON list of task ids: run only these (every id must be loaded)")
+    ap.add_argument("--ask-policy", default="required", choices=ASK_POLICIES, help="scoring of questions (see whatifgym/scoring.py)")
+    ap.add_argument("--question-sensitive", action="store_true", help="the simulated planner reveals only what the question asks for")
+    ap.add_argument("--prompt-examples", default="default", choices=["default", "all"],
+                    help="Ollama prompt: the two worked examples (default) or all 12 documented examples, the ask example included")
+    ap.add_argument("--retry-invalid", type=int, default=0, metavar="N", help="re-ask up to N times with the validator's errors when a scenario is invalid")
     ap.add_argument("--split", default=None, help="train | dev | test (default: all)")
     ap.add_argument("--agent", default="oracle", choices=["oracle", "noop", "ask_then_oracle", "nearest_example", "random_valid", "anthropic", "ollama", "answers"])
     ap.add_argument("--answers-dir", default=None, help="for --agent answers: folder of <task_id>.json replies")
@@ -468,6 +518,14 @@ def main(argv=None) -> int:
     args = ap.parse_args(argv)
 
     tasks = load_tasks(args.tasks, split=args.split)
+    for path in args.task_file:
+        tasks = tasks + load_tasks(path, split=args.split)
+    if args.task_ids:
+        wanted = set(json.loads(Path(args.task_ids).read_text(encoding="utf-8")))
+        missing = wanted - {t.id for t in tasks}
+        if missing:
+            raise SystemExit(f"{len(missing)} ids in {args.task_ids} are not in the loaded tasks, e.g. {sorted(missing)[:3]}")
+        tasks = [t for t in tasks if t.id in wanted]
     if args.limit:
         tasks = tasks[:args.limit]
     if args.export_prompts:
@@ -480,12 +538,14 @@ def main(argv=None) -> int:
         agent = make_anthropic_agent(args.model, max_tokens=args.max_tokens)
     elif args.agent == "ollama":
         agent = make_ollama_agent(args.model, host=args.host, num_ctx=args.num_ctx, think=args.think, max_tokens=args.max_tokens,
-                                  json_mode=not args.no_json_mode, save_dir=args.save_answers, think_max_tokens=args.think_max_tokens)
+                                  json_mode=not args.no_json_mode, save_dir=args.save_answers, think_max_tokens=args.think_max_tokens,
+                                  prompt_examples=args.prompt_examples)
     elif args.agent == "answers":
         if not args.answers_dir:
             raise SystemExit("--agent answers needs --answers-dir")
         agent = make_answers_agent(args.answers_dir, args.label or Path(args.answers_dir).name)
-    records = run(tasks, agent, solver=args.solver, verbose=args.verbose)
+    records = run(tasks, agent, solver=args.solver, verbose=args.verbose, ask_policy=args.ask_policy,
+                  question_sensitive=args.question_sensitive, retry_invalid=args.retry_invalid)
     if args.agent == "anthropic":
         suffix = "." + args.model
     elif args.agent == "ollama":

@@ -1,0 +1,1 @@
+{"version": "0.1","base_model": "factory_planning","data_changes": [{"op": "set_param","name": "max_inventory","value": 550}],"note": "Setting the max_inventory parameter to 550 units caps the total inventory across all products and months."}

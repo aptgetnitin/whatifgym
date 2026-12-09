@@ -1,0 +1,66 @@
+{
+ "qwen3:4b-instruct-2507-q4_K_M": {
+  "ask_relevant": {
+   "n": 481,
+   "ask_rate": 0.3285,
+   "accuracy": 0.2225,
+   "accuracy_asked": 0.6203,
+   "mean_reward_cost": 0.2836
+  },
+  "twin": {
+   "n": 5,
+   "ask_rate": 0.2,
+   "accuracy": 0.4,
+   "accuracy_asked": 0.0,
+   "mean_reward_cost": 0.44
+  }
+ },
+ "qwen3:14b": {
+  "ask_relevant": {
+   "n": 481,
+   "ask_rate": 0.4865,
+   "accuracy": 0.4304,
+   "accuracy_asked": 0.8632,
+   "mean_reward_cost": 0.4881
+  },
+  "twin": {
+   "n": 5,
+   "ask_rate": 0.0,
+   "accuracy": 0.6,
+   "accuracy_asked": null,
+   "mean_reward_cost": 0.66
+  }
+ },
+ "qwen3:8b": {
+  "ask_relevant": {
+   "n": 481,
+   "ask_rate": 0.4699,
+   "accuracy": 0.3617,
+   "accuracy_asked": 0.708,
+   "mean_reward_cost": 0.4213
+  },
+  "twin": {
+   "n": 5,
+   "ask_rate": 0.2,
+   "accuracy": 0.8,
+   "accuracy_asked": 1.0,
+   "mean_reward_cost": 0.87
+  }
+ },
+ "gpt-oss:20b": {
+  "ask_relevant": {
+   "n": 481,
+   "ask_rate": 0.9938,
+   "accuracy": 0.6798,
+   "accuracy_asked": 0.6841,
+   "mean_reward_cost": 0.7161
+  },
+  "twin": {
+   "n": 5,
+   "ask_rate": 0.8,
+   "accuracy": 0.6,
+   "accuracy_asked": 0.75,
+   "mean_reward_cost": 0.65
+  }
+ }
+}

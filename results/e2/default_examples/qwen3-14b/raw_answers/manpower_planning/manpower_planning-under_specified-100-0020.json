@@ -1,0 +1,12 @@
+{
+  "version": "0.1",
+  "base_model": "manpower_planning",
+  "data_changes": [
+    {
+      "op": "scale_param",
+      "name": "retraining.cost",
+      "factor": 1.1
+    }
+  ],
+  "note": "Scaling the retraining cost parameter across all relevant rows by 10%."
+}

@@ -1,0 +1,16 @@
+{
+ "version": "0.1",
+ "base_model": "bin_packing",
+ "rules": [
+  {
+   "name": "max_items_per_bin",
+   "measure": "x",
+   "scope": {
+    "bin": "bin0"
+   },
+   "sense": "<=",
+   "value": 2
+  }
+ ],
+ "note": "A rule limits the number of items that can be packed into a specific bin."
+}

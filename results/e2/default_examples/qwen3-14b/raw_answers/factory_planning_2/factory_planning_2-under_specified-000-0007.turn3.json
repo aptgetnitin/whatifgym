@@ -1,0 +1,15 @@
+{
+  "version": "0.1",
+  "base_model": "factory_planning_2",
+  "rules": [
+    {
+      "name": "upper_limit_make_mar",
+      "measure": "make",
+      "scope": {
+        "month": "Mar"
+      },
+      "sense": "<=",
+      "value": 0
+    }
+  ]
+}

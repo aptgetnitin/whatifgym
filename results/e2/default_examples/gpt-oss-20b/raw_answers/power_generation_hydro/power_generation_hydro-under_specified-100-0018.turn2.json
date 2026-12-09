@@ -1,0 +1,52 @@
+{
+  "version": "0.1",
+  "base_model": "power_generation_hydro",
+  "rules": [
+    {
+      "name": "min_reservoir_00-06",
+      "measure": "reservoir_level",
+      "scope": {
+        "period": "00-06"
+      },
+      "sense": ">=",
+      "value": 1.12
+    },
+    {
+      "name": "min_reservoir_06-09",
+      "measure": "reservoir_level",
+      "scope": {
+        "period": "06-09"
+      },
+      "sense": ">=",
+      "value": 1.12
+    },
+    {
+      "name": "min_reservoir_09-15",
+      "measure": "reservoir_level",
+      "scope": {
+        "period": "09-15"
+      },
+      "sense": ">=",
+      "value": 1.12
+    },
+    {
+      "name": "min_reservoir_15-18",
+      "measure": "reservoir_level",
+      "scope": {
+        "period": "15-18"
+      },
+      "sense": ">=",
+      "value": 1.12
+    },
+    {
+      "name": "min_reservoir_18-24",
+      "measure": "reservoir_level",
+      "scope": {
+        "period": "18-24"
+      },
+      "sense": ">=",
+      "value": 1.12
+    }
+  ],
+  "note": "Enforce a minimum reservoir level of 1.12 m in each period."
+}

@@ -1,0 +1,1 @@
+{"version":"0.1","base_model":"food_supply","data_changes":[{"op":"set","table":"camps","column":"beneficiaries","where":{"camp":"Hassakeh"},"value":0}],"note":"The question is ambiguous about the new number of beneficiaries for camp Hassakeh. Assuming it is set to 0 as a placeholder."}

@@ -1,0 +1,18 @@
+{
+  "version": "0.1",
+  "base_model": "single_machine_scheduling",
+  "data_changes": [
+    {
+      "op": "shift",
+      "table": "setup_times",
+      "column": "setup_time",
+      "where": {
+        "from_job": {
+          "not": "start"
+        }
+      },
+      "delta": 1000
+    }
+  ],
+  "note": "Shifts setup times for all rows in setup_times table where from_job is not 'start' by 1000 units."
+}

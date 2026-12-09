@@ -1,0 +1,5 @@
+{
+  "version": "0.1",
+  "base_model": "railway_dispatching",
+  "ask": "By how much does the minimum time on the resource change, and for which resources?"
+}

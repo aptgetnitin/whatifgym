@@ -1,0 +1,16 @@
+{
+  "version": "0.1",
+  "base_model": "single_machine_scheduling",
+  "rules": [
+    {
+      "name": "min_start_job5",
+      "measure": "start_time",
+      "scope": {
+        "job": "job_5"
+      },
+      "sense": ">=",
+      "value": 3050
+    }
+  ],
+  "note": "Require job_5 to start no earlier than 3050."
+}

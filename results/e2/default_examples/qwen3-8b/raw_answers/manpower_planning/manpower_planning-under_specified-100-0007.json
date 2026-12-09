@@ -1,0 +1,16 @@
+{
+ "version": "0.1",
+ "base_model": "manpower_planning",
+ "data_changes": [
+  {
+   "op": "set",
+   "table": "costs",
+   "column": "redundancy_cost",
+   "where": {
+    "skill": "skilled"
+   },
+   "value": 800
+  }
+ ],
+ "note": "The redundancy payment per skilled worker is set to $800."
+}

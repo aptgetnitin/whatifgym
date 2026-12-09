@@ -1,0 +1,12 @@
+{
+ "version": "0.1",
+ "base_model": "optimize_power_schedule",
+ "data_changes": [
+  {
+   "op": "set_param",
+   "name": "shutdown_cost",
+   "value": 0
+  }
+ ],
+ "note": "The question is about the impact of changing the shut-down cost for fuel BLQ, which is modeled as a parameter in the fuels table."
+}

@@ -1,0 +1,27 @@
+{
+ "version": "0.1",
+ "base_model": "economic_planning",
+ "rules": [
+  {
+   "name": "capacity_floor",
+   "measure": "extra_capacity",
+   "scope": {
+    "industry": [
+      "coal",
+      "steel",
+      "transport"
+    ],
+    "year": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+   },
+   "sense": ">=",
+   "value": 0
+  }
+ ],
+ "note": "A floor on the capacity built (million USD/year) is applied to all industries and years."
+}

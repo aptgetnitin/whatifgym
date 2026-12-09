@@ -1,0 +1,5 @@
+{
+  "version": "0.1",
+  "base_model": "car_rental_2",
+  "ask": "By what percentage does the base repair capacity change?"
+}

@@ -1,0 +1,16 @@
+{
+  "version": "0.1",
+  "base_model": "car_rental",
+  "rules": [
+    {
+      "name": "damaged_left_plymouth_floor",
+      "measure": "damaged_left",
+      "scope": {
+        "depot": "Plymouth"
+      },
+      "sense": ">=",
+      "value": 2.8
+    }
+  ],
+  "note": "Floor on damaged cars kept overnight at Plymouth."
+}

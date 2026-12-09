@@ -1,0 +1,5 @@
+{
+ "version": "0.1",
+ "base_model": "technician_routing_scheduling",
+ "ask": "Please specify which technician and job type the qualified flag value refers to."
+}

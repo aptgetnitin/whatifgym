@@ -1,0 +1,16 @@
+{
+ "version": "0.1",
+ "base_model": "assignment_with_constraints",
+ "data_changes": [
+  {
+   "op": "set",
+   "table": "workers",
+   "column": "size_capacity",
+   "where": {
+    "worker": "worker_3"
+   },
+   "value": 25
+  }
+ ],
+ "note": "The question is about changing the size limit for worker_3, which is a data change in the workers table."
+}

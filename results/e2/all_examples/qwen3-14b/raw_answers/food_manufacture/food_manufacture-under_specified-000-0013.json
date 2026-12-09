@@ -1,0 +1,20 @@
+{
+  "version": "0.1",
+  "base_model": "food_manufacture",
+  "rules": [
+    {
+      "name": "buy_cap",
+      "measure": "buy",
+      "scope": {
+        "month": {
+          "all": true
+        },
+        "oil": {
+          "all": true
+        }
+      },
+      "sense": "<=",
+      "value": 1000
+    }
+  ]
+}

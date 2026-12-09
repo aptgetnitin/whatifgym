@@ -1,0 +1,13 @@
+{
+ "version": "0.1",
+ "base_model": "railway_dispatching",
+ "relax": [
+  {
+   "constraint": "capacity",
+   "scope": {
+    "resource": 3
+   }
+  }
+ ],
+ "note": "The capacity for resource 3 is relaxed to allow any number of trains to occupy it simultaneously."
+}

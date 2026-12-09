@@ -1,0 +1,1 @@
+{"version":"0.1","base_model":"factory_planning","rules":[{"name":"cap_on_prod1_make","measure":"make","scope":{"product":"Prod1"},"sense":"<=","value":500}],"note":"A cap on units made for Prod1 is added as a rule."}

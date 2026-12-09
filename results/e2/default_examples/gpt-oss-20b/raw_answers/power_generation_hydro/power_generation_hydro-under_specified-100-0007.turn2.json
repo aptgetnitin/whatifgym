@@ -1,0 +1,12 @@
+{
+  "version": "0.1",
+  "base_model": "power_generation_hydro",
+  "rules": [
+    {
+      "measure": "reservoir_level",
+      "sense": "<=",
+      "value": 2.1
+    }
+  ],
+  "note": "Cap the reservoir level at 2.1 m for every period."
+}

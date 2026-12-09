@@ -1,0 +1,23 @@
+{
+ "version": "0.1",
+ "base_model": "railway_dispatching",
+ "data_changes": [
+  {
+   "op": "shift",
+   "table": "trains",
+   "column": "ready_time",
+   "where": {
+    "train": [
+     "A",
+     "B",
+     "C",
+     "D",
+     "E",
+     "F"
+    ]
+   },
+   "delta": 10
+  }
+ ],
+ "note": "The ready time for all trains is shifted by 10 minutes."
+}

@@ -1,0 +1,5 @@
+{
+ "version": "0.1",
+ "base_model": "factory_planning_2",
+ "ask": "Please specify the cap on the units made, including which product(s) and month(s) it applies to."
+}

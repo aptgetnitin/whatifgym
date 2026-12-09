@@ -1,0 +1,12 @@
+{
+  "version": "0.1",
+  "base_model": "power_generation_hydro",
+  "data_changes": [
+    {
+      "op": "scale_param",
+      "name": "pump_mwh_per_m",
+      "factor": 0.75
+    }
+  ],
+  "note": "Reducing the pumping energy per metre by 25 % lowers the cost of pumping, potentially increasing the amount of water pumped back into the reservoir and allowing more hydro generation in later periods."
+}

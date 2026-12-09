@@ -1,0 +1,1 @@
+{"version":"0.1","base_model":"railway_dispatching","data_changes":[{"op":"scale","table":"trains","column":"ready_time","where":{"train":["A","B","C","D","E","F"]},"factor":1.2}],"note":"ready_time multiplied by 1.2 for all trains"}

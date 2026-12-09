@@ -1,0 +1,5 @@
+{
+  "version": "0.1",
+  "base_model": "factory_planning_2",
+  "ask": "What is the new machine hours per unit for grinder, product Prod7?"
+}

@@ -1,0 +1,5 @@
+{
+ "version": "0.1",
+ "base_model": "food_supply",
+ "ask": "Could you be more specific? Ask me which row or limit you mean, or how much it changes."
+}

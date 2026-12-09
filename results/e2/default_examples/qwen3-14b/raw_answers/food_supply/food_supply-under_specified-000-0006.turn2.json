@@ -1,0 +1,16 @@
+{
+ "version": "0.1",
+ "base_model": "food_supply",
+ "data_changes": [
+  {
+   "op": "set",
+   "table": "foods",
+   "column": "international_price",
+   "where": {
+    "food": "Dried skim milk (enriched) (DSM)"
+   },
+   "value": 0
+  }
+ ],
+ "note": "The international price for Dried skim milk (enriched) (DSM) is set to 0."
+}

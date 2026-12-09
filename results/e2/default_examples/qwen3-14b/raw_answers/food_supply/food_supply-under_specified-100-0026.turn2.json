@@ -1,0 +1,15 @@
+{
+  "version": "0.1",
+  "base_model": "food_supply",
+  "rules": [
+    {
+      "name": "food_shipped_floor",
+      "measure": "flow",
+      "scope": {
+        "food": "Maize meal"
+      },
+      "sense": ">=",
+      "value": 55
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+ "version": "0.1",
+ "base_model": "farm_planning",
+ "data_changes": [
+  {
+   "op": "add",
+   "table": "land_groups",
+   "rows": [
+    {
+     "land_group": "Group5",
+     "area": 25,
+     "grain_yield": 1.0
+    }
+   ]
+  }
+ ],
+ "note": "A new land group suitable for grain is added to the land_groups table."
+}

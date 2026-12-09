@@ -1,0 +1,16 @@
+{
+ "version": "0.1",
+ "base_model": "farm_planning",
+ "data_changes": [
+  {
+   "op": "scale",
+   "table": "land_groups",
+   "column": "grain_yield",
+   "where": {
+    "land_group": "Group4"
+   },
+   "factor": 1
+  }
+ ],
+ "note": "The question is about a change in the grain yield per acre for land group Group4, which is represented by scaling the grain_yield column for Group4."
+}

@@ -1,0 +1,1 @@
+{"version": "0.1","base_model": "single_machine_scheduling","data_changes": [{"op": "shift","table": "jobs","column": "release_date","where": {"job": "job_12"},"delta": 12438}],"note": "The release date of job job_12 is now 12438."}

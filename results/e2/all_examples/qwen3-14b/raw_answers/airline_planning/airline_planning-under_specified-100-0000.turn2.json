@@ -1,0 +1,15 @@
+{
+ "version": "0.1",
+ "base_model": "airline_planning",
+ "data_changes": [
+  {
+   "op": "scale",
+   "table": "flights",
+   "column": "departure",
+   "where": {
+    "flight": 58
+   },
+   "factor": 1.25
+  }
+ ]
+}

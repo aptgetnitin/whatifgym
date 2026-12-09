@@ -1,0 +1,80 @@
+{
+ "version": "0.1",
+ "base_model": "food_manufacture",
+ "data_changes": [
+  {
+   "op": "set",
+   "table": "purchase_prices",
+   "column": "price",
+   "where": {
+    "month": "Jun",
+    "oil": "VEG1"
+   },
+   "value": 25
+  },
+  {
+   "op": "scale",
+   "table": "purchase_prices",
+   "column": "price",
+   "where": {
+    "month": "Mar",
+    "oil": "OIL1"
+   },
+   "factor": 0.9
+  },
+  {
+   "op": "scale",
+   "table": "purchase_prices",
+   "column": "price",
+   "where": {
+    "month": "Mar",
+    "oil": "OIL2"
+   },
+   "factor": 0.9
+  },
+  {
+   "op": "scale",
+   "table": "purchase_prices",
+   "column": "price",
+   "where": {
+    "month": "Mar",
+    "oil": "OIL3"
+   },
+   "factor": 0.9
+  },
+  {
+   "op": "remove",
+   "table": "purchase_prices",
+   "where": {
+    "month": "Feb",
+    "oil": "OIL2"
+   }
+  }
+ ],
+ "rules": [
+  {
+   "name": "buy_cap",
+   "measure": "buy",
+   "scope": {
+    "month": [
+     "Jan",
+     "Feb",
+     "Mar",
+     "Apr",
+     "May",
+     "Jun"
+    ],
+    "oil": [
+     "VEG1",
+     "VEG2",
+     "OIL1",
+     "OIL2",
+     "OIL3"
+    ]
+   },
+   "sense": "<=",
+   "value": 1000
+  }
+ ],
+ "note": "A cap on the tons of oil bought is applied across all months and oils."
+}

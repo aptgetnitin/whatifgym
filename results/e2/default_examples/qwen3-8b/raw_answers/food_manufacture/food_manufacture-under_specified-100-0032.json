@@ -1,0 +1,16 @@
+{
+ "version": "0.1",
+ "base_model": "food_manufacture",
+ "data_changes": [
+  {
+   "op": "set",
+   "table": "oils",
+   "column": "hardness",
+   "where": {
+    "oil": "OIL3"
+   },
+   "value": 5.5
+  }
+ ],
+ "note": "The oil hardness for OIL3 is changed to 5.5."
+}

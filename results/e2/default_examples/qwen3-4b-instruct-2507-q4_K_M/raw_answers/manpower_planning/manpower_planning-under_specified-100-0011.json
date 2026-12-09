@@ -1,0 +1,1 @@
+{"version":"0.1","base_model":"manpower_planning","data_changes":[{"op":"set","table":"costs","column":"cost","where":{"skill":"unskilled"},"value":100},{"op":"set","table":"costs","column":"cost","where":{"skill":"semi_skilled"},"value":100},{"op":"set","table":"costs","column":"cost","where":{"skill":"skilled"},"value":100}]}

@@ -1,0 +1,13 @@
+{
+  "version": "0.1",
+  "base_model": "food_supply",
+  "data_changes": [
+    {
+      "op": "shift",
+      "table": "arcs",
+      "column": "transport_cost",
+      "where": {},
+      "delta": 0
+    }
+  ]
+}

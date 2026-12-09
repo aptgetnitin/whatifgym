@@ -1,0 +1,17 @@
+{
+  "version": "0.1",
+  "base_model": "factory_planning_2",
+  "data_changes": [
+    {
+      "op": "scale",
+      "table": "process_hours",
+      "column": "hours_per_unit",
+      "where": {
+        "machine": "grinder",
+        "product": "Prod5"
+      },
+      "factor": 1.3
+    }
+  ],
+  "note": "Increase process hours for grinder on Prod5 by 30%."
+}

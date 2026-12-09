@@ -1,0 +1,16 @@
+{
+ "version": "0.1",
+ "base_model": "fantasy_basketball",
+ "data_changes": [
+  {
+   "op": "set",
+   "table": "players",
+   "column": "salary",
+   "where": {
+    "player": "Cedi Osman"
+   },
+   "value": 10000
+  }
+ ],
+ "note": "The salary for Cedi Osman is set to 10000."
+}

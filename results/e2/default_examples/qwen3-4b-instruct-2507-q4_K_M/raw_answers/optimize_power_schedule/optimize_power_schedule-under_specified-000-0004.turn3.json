@@ -1,0 +1,1 @@
+{"version":"0.1","base_model":"optimize_power_schedule","relax":[{"constraint":"must_run","scope":{"plant":["Edwin I Hatch"]}}],"note":"Allowing Vogtle to switch off removes its must-run requirement, enabling a different generation schedule with potential cost changes."}

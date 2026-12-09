@@ -1,0 +1,5 @@
+{
+ "version": "0.1",
+ "base_model": "factory_planning_2",
+ "ask": "Please specify the change in machine hours per unit for horiDrill and Prod1."
+}

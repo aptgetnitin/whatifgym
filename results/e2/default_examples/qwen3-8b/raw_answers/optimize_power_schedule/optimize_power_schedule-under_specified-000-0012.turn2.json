@@ -1,0 +1,17 @@
+{
+ "version": "0.1",
+ "base_model": "optimize_power_schedule",
+ "data_changes": [
+  {
+   "op": "add",
+   "table": "plants",
+   "rows": [
+    {
+     "plant": "BIOMASS",
+     "capacity_mwh": "new_capacity"
+    }
+   ]
+  }
+ ],
+ "note": "The generation capacity for the BIOMASS plant is changed to a new value."
+}

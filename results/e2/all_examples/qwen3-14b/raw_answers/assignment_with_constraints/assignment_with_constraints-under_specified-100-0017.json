@@ -1,0 +1,5 @@
+{
+  "version": "0.1",
+  "base_model": "assignment_with_constraints",
+  "ask": "By how much does the assignment cost for worker worker_9, task task_4 change?"
+}

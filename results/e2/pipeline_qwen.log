@@ -1,0 +1,2483 @@
+ollama: qwen3:4b-instruct-2507-q4_K_M ready (num_ctx=16384, think=off, json_mode=True, native context=262144)
+episodes: 27
+mean reward: 0.196
+accuracy: 0.148
+valid DSL: 0.481
+route correct: 0.519
+| group | n | accuracy |
+|---|---|---|
+| difficulty=medium | 27 | 0.15 |
+| template=ask_g_cap_measure_scope | 3 | 0.00 |
+| template=ask_g_cap_measure_total | 3 | 0.00 |
+| template=ask_g_scale_all_rows | 3 | 0.00 |
+| template=ask_g_scale_column | 7 | 0.29 |
+| template=ask_g_set_column | 11 | 0.18 |
+API tokens: 345701 in / 3445 out; mean latency 3.01s
+
+wrote results/e2/default_examples/qwen3-4b-instruct-2507-q4_K_M/airline_planning.partial
+done   results/e2/default_examples/qwen3-4b-instruct-2507-q4_K_M/airline_planning.jsonl in 83s
+ollama: qwen3:4b-instruct-2507-q4_K_M ready (num_ctx=16384, think=off, json_mode=True, native context=262144)
+episodes: 35
+mean reward: 0.447
+accuracy: 0.371
+valid DSL: 0.886
+route correct: 0.371
+| group | n | accuracy |
+|---|---|---|
+| difficulty=medium | 35 | 0.37 |
+| template=ask_g_floor_measure_scope | 3 | 0.00 |
+| template=ask_g_scale_all_rows | 6 | 0.00 |
+| template=ask_g_scale_column | 15 | 0.60 |
+| template=ask_g_set_column | 11 | 0.36 |
+API tokens: 273926 in / 6255 out; mean latency 6.21s
+answers cut off at max tokens: 2
+unparseable model outputs: 2
+
+wrote results/e2/default_examples/qwen3-4b-instruct-2507-q4_K_M/assignment_with_constraints.partial
+done   results/e2/default_examples/qwen3-4b-instruct-2507-q4_K_M/assignment_with_constraints.jsonl in 218s
+ollama: qwen3:4b-instruct-2507-q4_K_M ready (num_ctx=16384, think=off, json_mode=True, native context=262144)
+episodes: 23
+mean reward: 0.100
+accuracy: 0.043
+valid DSL: 0.565
+route correct: 0.043
+| group | n | accuracy |
+|---|---|---|
+| difficulty=medium | 23 | 0.04 |
+| template=ask_g_cap_measure_scope | 4 | 0.00 |
+| template=ask_g_cap_measure_total | 6 | 0.00 |
+| template=ask_g_floor_measure_scope | 1 | 0.00 |
+| template=ask_g_param | 3 | 0.00 |
+| template=ask_g_scale_all_rows | 3 | 0.00 |
+| template=ask_g_scale_column | 3 | 0.33 |
+| template=ask_g_set_column | 3 | 0.00 |
+API tokens: 123707 in / 2513 out; mean latency 3.44s
+
+wrote results/e2/default_examples/qwen3-4b-instruct-2507-q4_K_M/battery_scheduling.partial
+done   results/e2/default_examples/qwen3-4b-instruct-2507-q4_K_M/battery_scheduling.jsonl in 79s
+ollama: qwen3:4b-instruct-2507-q4_K_M ready (num_ctx=16384, think=off, json_mode=True, native context=262144)
+episodes: 34
+mean reward: 0.494
+accuracy: 0.412
+valid DSL: 0.853
+route correct: 0.059
+| group | n | accuracy |
+|---|---|---|
+| difficulty=medium | 34 | 0.41 |
+| template=ask_g_add_row | 5 | 0.00 |
+| template=ask_g_cap_measure_scope | 2 | 1.00 |
+| template=ask_g_remove_row | 6 | 0.83 |
+| template=ask_g_scale_all_rows | 2 | 0.00 |
+| template=ask_g_scale_column | 8 | 0.62 |
+| template=ask_g_set_column | 11 | 0.18 |
+API tokens: 129320 in / 1513 out; mean latency 1.30s
+
+wrote results/e2/default_examples/qwen3-4b-instruct-2507-q4_K_M/bin_packing.partial
+done   results/e2/default_examples/qwen3-4b-instruct-2507-q4_K_M/bin_packing.jsonl in 45s
+ollama: qwen3:4b-instruct-2507-q4_K_M ready (num_ctx=16384, think=off, json_mode=True, native context=262144)
+episodes: 22
+mean reward: 0.184
+accuracy: 0.136
+valid DSL: 0.591
+route correct: 0.409
+| group | n | accuracy |
+|---|---|---|
+| difficulty=medium | 22 | 0.14 |
+| template=ask_g_cap_measure_scope | 3 | 0.00 |
+| template=ask_g_cap_measure_total | 4 | 0.00 |
+| template=ask_g_floor_measure_scope | 4 | 0.50 |
+| template=ask_g_param | 2 | 0.00 |
+| template=ask_g_scale_all_rows | 3 | 0.00 |
+| template=ask_g_scale_column | 3 | 0.00 |
+| template=ask_g_set_column | 3 | 0.33 |
+API tokens: 221886 in / 1595 out; mean latency 2.77s
+
+wrote results/e2/default_examples/qwen3-4b-instruct-2507-q4_K_M/car_rental.partial
+done   results/e2/default_examples/qwen3-4b-instruct-2507-q4_K_M/car_rental.jsonl in 61s
+ollama: qwen3:4b-instruct-2507-q4_K_M ready (num_ctx=16384, think=off, json_mode=True, native context=262144)
+episodes: 22
+mean reward: 0.089
+accuracy: 0.045
+valid DSL: 0.500
+route correct: 0.318
+| group | n | accuracy |
+|---|---|---|
+| difficulty=medium | 22 | 0.05 |
+| template=ask_g_cap_measure_scope | 4 | 0.00 |
+| template=ask_g_cap_measure_total | 5 | 0.00 |
+| template=ask_g_floor_measure_scope | 3 | 0.33 |
+| template=ask_g_param | 3 | 0.00 |
+| template=ask_g_scale_all_rows | 5 | 0.00 |
+| template=ask_g_scale_column | 1 | 0.00 |
+| template=ask_g_set_column | 1 | 0.00 |
+API tokens: 264586 in / 1599 out; mean latency 3.31s
+
+wrote results/e2/default_examples/qwen3-4b-instruct-2507-q4_K_M/car_rental_2.partial
+done   results/e2/default_examples/qwen3-4b-instruct-2507-q4_K_M/car_rental_2.jsonl in 74s
+ollama: qwen3:4b-instruct-2507-q4_K_M ready (num_ctx=16384, think=off, json_mode=True, native context=262144)
+episodes: 25
+mean reward: 0.364
+accuracy: 0.280
+valid DSL: 0.920
+route correct: 0.160
+| group | n | accuracy |
+|---|---|---|
+| difficulty=medium | 25 | 0.28 |
+| template=ask_g_add_row | 3 | 0.33 |
+| template=ask_g_cap_measure_scope | 1 | 1.00 |
+| template=ask_g_cap_measure_total | 1 | 0.00 |
+| template=ask_g_param | 4 | 0.25 |
+| template=ask_g_remove_row | 3 | 0.00 |
+| template=ask_g_scale_all_rows | 2 | 0.50 |
+| template=ask_g_scale_column | 5 | 0.40 |
+| template=ask_g_set_column | 6 | 0.17 |
+API tokens: 121547 in / 1468 out; mean latency 2.06s
+
+wrote results/e2/default_examples/qwen3-4b-instruct-2507-q4_K_M/covid19_facility_location.partial
+done   results/e2/default_examples/qwen3-4b-instruct-2507-q4_K_M/covid19_facility_location.jsonl in 54s
+ollama: qwen3:4b-instruct-2507-q4_K_M ready (num_ctx=32768, think=off, json_mode=True, native context=262144)
+episodes: 20
+mean reward: 0.115
+accuracy: 0.050
+valid DSL: 0.750
+route correct: 0.250
+| group | n | accuracy |
+|---|---|---|
+| difficulty=medium | 20 | 0.05 |
+| template=ask_g_cap_measure_scope | 2 | 0.00 |
+| template=ask_g_cap_measure_total | 1 | 0.00 |
+| template=ask_g_floor_measure_scope | 4 | 0.00 |
+| template=ask_g_param | 2 | 0.00 |
+| template=ask_g_scale_all_rows | 4 | 0.00 |
+| template=ask_g_scale_column | 2 | 0.00 |
+| template=ask_g_set_column | 5 | 0.20 |
+API tokens: 460223 in / 3914 out; mean latency 9.34s
+
+wrote results/e2/default_examples/qwen3-4b-instruct-2507-q4_K_M/drone_network.partial
+done   results/e2/default_examples/qwen3-4b-instruct-2507-q4_K_M/drone_network.jsonl in 201s
+ollama: qwen3:4b-instruct-2507-q4_K_M ready (num_ctx=16384, think=off, json_mode=True, native context=262144)
+episodes: 22
+mean reward: 0.120
+accuracy: 0.045
+valid DSL: 0.818
+route correct: 0.318
+| group | n | accuracy |
+|---|---|---|
+| difficulty=medium | 22 | 0.05 |
+| template=ask_g_cap_measure_scope | 3 | 0.00 |
+| template=ask_g_cap_measure_total | 2 | 0.00 |
+| template=ask_g_floor_measure_scope | 5 | 0.00 |
+| template=ask_g_scale_all_rows | 3 | 0.00 |
+| template=ask_g_scale_column | 4 | 0.25 |
+| template=ask_g_set_column | 5 | 0.00 |
+API tokens: 146170 in / 1866 out; mean latency 2.81s
+
+wrote results/e2/default_examples/qwen3-4b-instruct-2507-q4_K_M/economic_planning.partial
+done   results/e2/default_examples/qwen3-4b-instruct-2507-q4_K_M/economic_planning.jsonl in 62s
+ollama: qwen3:4b-instruct-2507-q4_K_M ready (num_ctx=16384, think=off, json_mode=True, native context=262144)
+episodes: 21
+mean reward: 0.143
+accuracy: 0.095
+valid DSL: 0.619
+route correct: 0.571
+| group | n | accuracy |
+|---|---|---|
+| difficulty=medium | 21 | 0.10 |
+| template=ask_cap_each_month | 1 | 0.00 |
+| template=ask_cap_make_months | 1 | 0.00 |
+| template=ask_cap_store_month | 1 | 0.00 |
+| template=ask_cap_total_make | 2 | 0.00 |
+| template=ask_cap_total_store | 2 | 0.00 |
+| template=ask_cap_two_products_month | 2 | 0.00 |
+| template=ask_demand_scale | 3 | 0.00 |
+| template=ask_demand_set | 1 | 1.00 |
+| template=ask_demand_zero | 1 | 1.00 |
+| template=ask_install | 1 | 0.00 |
+| template=ask_margin_scale | 1 | 0.00 |
+| template=ask_margin_set | 1 | 0.00 |
+| template=ask_outage | 1 | 0.00 |
+| template=ask_outage_cancel | 1 | 0.00 |
+| template=ask_retire | 2 | 0.00 |
+API tokens: 181648 in / 1741 out; mean latency 2.76s
+
+wrote results/e2/default_examples/qwen3-4b-instruct-2507-q4_K_M/factory_planning.partial
+done   results/e2/default_examples/qwen3-4b-instruct-2507-q4_K_M/factory_planning.jsonl in 58s
+ollama: qwen3:4b-instruct-2507-q4_K_M ready (num_ctx=16384, think=off, json_mode=True, native context=262144)
+episodes: 25
+mean reward: 0.238
+accuracy: 0.200
+valid DSL: 0.480
+route correct: 0.680
+| group | n | accuracy |
+|---|---|---|
+| difficulty=medium | 25 | 0.20 |
+| template=ask_g_cap_measure_scope | 4 | 0.25 |
+| template=ask_g_cap_measure_total | 1 | 0.00 |
+| template=ask_g_floor_measure_scope | 1 | 0.00 |
+| template=ask_g_param | 6 | 0.17 |
+| template=ask_g_scale_all_rows | 4 | 0.25 |
+| template=ask_g_scale_column | 5 | 0.20 |
+| template=ask_g_set_column | 4 | 0.25 |
+API tokens: 276684 in / 2119 out; mean latency 2.72s
+
+wrote results/e2/default_examples/qwen3-4b-instruct-2507-q4_K_M/factory_planning_2.partial
+done   results/e2/default_examples/qwen3-4b-instruct-2507-q4_K_M/factory_planning_2.jsonl in 69s
+ollama: qwen3:4b-instruct-2507-q4_K_M ready (num_ctx=16384, think=off, json_mode=True, native context=262144)
+episodes: 30
+mean reward: 0.493
+accuracy: 0.433
+valid DSL: 0.733
+route correct: 0.333
+| group | n | accuracy |
+|---|---|---|
+| difficulty=medium | 30 | 0.43 |
+| template=ask_g_param | 6 | 0.00 |
+| template=ask_g_scale_all_rows | 6 | 0.33 |
+| template=ask_g_scale_column | 8 | 0.75 |
+| template=ask_g_set_column | 10 | 0.50 |
+API tokens: 187904 in / 2532 out; mean latency 2.50s
+
+wrote results/e2/default_examples/qwen3-4b-instruct-2507-q4_K_M/fantasy_basketball.partial
+done   results/e2/default_examples/qwen3-4b-instruct-2507-q4_K_M/fantasy_basketball.jsonl in 76s
+ollama: qwen3:4b-instruct-2507-q4_K_M ready (num_ctx=16384, think=off, json_mode=True, native context=262144)
+episodes: 27
+mean reward: 0.326
+accuracy: 0.259
+valid DSL: 0.778
+route correct: 0.370
+| group | n | accuracy |
+|---|---|---|
+| difficulty=medium | 27 | 0.26 |
+| template=ask_g_add_row | 1 | 1.00 |
+| template=ask_g_cap_measure_scope | 1 | 0.00 |
+| template=ask_g_cap_measure_total | 5 | 0.00 |
+| template=ask_g_floor_measure_scope | 5 | 0.20 |
+| template=ask_g_remove_row | 2 | 1.00 |
+| template=ask_g_scale_all_rows | 1 | 0.00 |
+| template=ask_g_scale_column | 6 | 0.17 |
+| template=ask_g_set_column | 6 | 0.33 |
+API tokens: 375025 in / 1955 out; mean latency 2.81s
+
+wrote results/e2/default_examples/qwen3-4b-instruct-2507-q4_K_M/farm_planning.partial
+done   results/e2/default_examples/qwen3-4b-instruct-2507-q4_K_M/farm_planning.jsonl in 76s
+ollama: qwen3:4b-instruct-2507-q4_K_M ready (num_ctx=16384, think=off, json_mode=True, native context=262144)
+episodes: 26
+mean reward: 0.287
+accuracy: 0.231
+valid DSL: 0.692
+route correct: 0.462
+| group | n | accuracy |
+|---|---|---|
+| difficulty=medium | 26 | 0.23 |
+| template=ask_g_cap_measure_scope | 3 | 0.33 |
+| template=ask_g_cap_measure_total | 3 | 0.33 |
+| template=ask_g_floor_measure_scope | 3 | 0.33 |
+| template=ask_g_param | 3 | 0.00 |
+| template=ask_g_scale_all_rows | 4 | 0.25 |
+| template=ask_g_scale_column | 5 | 0.20 |
+| template=ask_g_set_column | 5 | 0.20 |
+API tokens: 234183 in / 1765 out; mean latency 2.29s
+
+wrote results/e2/default_examples/qwen3-4b-instruct-2507-q4_K_M/food_manufacture.partial
+done   results/e2/default_examples/qwen3-4b-instruct-2507-q4_K_M/food_manufacture.jsonl in 60s
+ollama: qwen3:4b-instruct-2507-q4_K_M ready (num_ctx=16384, think=off, json_mode=True, native context=262144)
+episodes: 25
+mean reward: 0.338
+accuracy: 0.280
+valid DSL: 0.680
+route correct: 0.480
+| group | n | accuracy |
+|---|---|---|
+| difficulty=medium | 25 | 0.28 |
+| template=ask_g_cap_measure_scope | 1 | 0.00 |
+| template=ask_g_floor_measure_scope | 4 | 0.00 |
+| template=ask_g_param | 2 | 0.50 |
+| template=ask_g_remove_row | 2 | 1.00 |
+| template=ask_g_scale_all_rows | 4 | 0.50 |
+| template=ask_g_scale_column | 6 | 0.00 |
+| template=ask_g_set_column | 6 | 0.33 |
+API tokens: 509750 in / 2313 out; mean latency 3.67s
+
+wrote results/e2/default_examples/qwen3-4b-instruct-2507-q4_K_M/food_supply.partial
+done   results/e2/default_examples/qwen3-4b-instruct-2507-q4_K_M/food_supply.jsonl in 93s
+ollama: qwen3:4b-instruct-2507-q4_K_M ready (num_ctx=16384, think=off, json_mode=True, native context=262144)
+episodes: 24
+mean reward: 0.175
+accuracy: 0.083
+valid DSL: 0.958
+route correct: 0.125
+| group | n | accuracy |
+|---|---|---|
+| difficulty=medium | 24 | 0.08 |
+| template=ask_g_cap_measure_scope | 1 | 0.00 |
+| template=ask_g_cap_measure_total | 2 | 0.00 |
+| template=ask_g_floor_measure_scope | 4 | 0.50 |
+| template=ask_g_scale_all_rows | 6 | 0.00 |
+| template=ask_g_scale_column | 6 | 0.00 |
+| template=ask_g_set_column | 5 | 0.00 |
+API tokens: 118630 in / 1608 out; mean latency 1.75s
+
+wrote results/e2/default_examples/qwen3-4b-instruct-2507-q4_K_M/jobshop_ft06.partial
+done   results/e2/default_examples/qwen3-4b-instruct-2507-q4_K_M/jobshop_ft06.jsonl in 52s
+ollama: qwen3:4b-instruct-2507-q4_K_M ready (num_ctx=16384, think=off, json_mode=True, native context=262144)
+episodes: 36
+mean reward: 0.354
+accuracy: 0.306
+valid DSL: 0.528
+route correct: 0.222
+| group | n | accuracy |
+|---|---|---|
+| difficulty=medium | 36 | 0.31 |
+| template=ask_g_cap_measure_scope | 4 | 0.00 |
+| template=ask_g_cap_measure_total | 2 | 0.00 |
+| template=ask_g_floor_measure_scope | 3 | 0.33 |
+| template=ask_g_param | 5 | 0.00 |
+| template=ask_g_scale_all_rows | 6 | 0.33 |
+| template=ask_g_scale_column | 8 | 0.50 |
+| template=ask_g_set_column | 8 | 0.50 |
+API tokens: 281935 in / 2517 out; mean latency 2.06s
+
+wrote results/e2/default_examples/qwen3-4b-instruct-2507-q4_K_M/manpower_planning.partial
+done   results/e2/default_examples/qwen3-4b-instruct-2507-q4_K_M/manpower_planning.jsonl in 75s
+ollama: qwen3:4b-instruct-2507-q4_K_M ready (num_ctx=16384, think=off, json_mode=True, native context=262144)
+episodes: 20
+mean reward: 0.073
+accuracy: 0.000
+valid DSL: 0.750
+route correct: 0.200
+| group | n | accuracy |
+|---|---|---|
+| difficulty=medium | 20 | 0.00 |
+| template=ask_g_add_row | 2 | 0.00 |
+| template=ask_g_cap_measure_scope | 3 | 0.00 |
+| template=ask_g_cap_measure_total | 3 | 0.00 |
+| template=ask_g_floor_measure_scope | 1 | 0.00 |
+| template=ask_g_param | 2 | 0.00 |
+| template=ask_g_remove_row | 2 | 0.00 |
+| template=ask_g_scale_all_rows | 2 | 0.00 |
+| template=ask_g_scale_column | 3 | 0.00 |
+| template=ask_g_set_column | 2 | 0.00 |
+API tokens: 107872 in / 1268 out; mean latency 1.91s
+
+wrote results/e2/default_examples/qwen3-4b-instruct-2507-q4_K_M/mining.partial
+done   results/e2/default_examples/qwen3-4b-instruct-2507-q4_K_M/mining.jsonl in 40s
+ollama: qwen3:4b-instruct-2507-q4_K_M ready (num_ctx=16384, think=off, json_mode=True, native context=262144)
+episodes: 23
+mean reward: 0.493
+accuracy: 0.435
+valid DSL: 0.739
+route correct: 0.348
+| group | n | accuracy |
+|---|---|---|
+| difficulty=medium | 23 | 0.43 |
+| template=ask_g_add_row | 4 | 0.50 |
+| template=ask_g_cap_measure_total | 4 | 0.25 |
+| template=ask_g_remove_row | 6 | 0.83 |
+| template=ask_g_scale_all_rows | 4 | 0.25 |
+| template=ask_g_scale_column | 2 | 0.00 |
+| template=ask_g_set_column | 3 | 0.33 |
+API tokens: 106901 in / 1885 out; mean latency 2.03s
+
+wrote results/e2/default_examples/qwen3-4b-instruct-2507-q4_K_M/multiple_knapsack.partial
+done   results/e2/default_examples/qwen3-4b-instruct-2507-q4_K_M/multiple_knapsack.jsonl in 48s
+ollama: qwen3:4b-instruct-2507-q4_K_M ready (num_ctx=16384, think=off, json_mode=True, native context=262144)
+episodes: 40
+mean reward: 0.438
+accuracy: 0.375
+valid DSL: 0.750
+route correct: 0.375
+| group | n | accuracy |
+|---|---|---|
+| difficulty=medium | 40 | 0.38 |
+| template=ask_g_cap_measure_scope | 3 | 0.00 |
+| template=ask_g_cap_measure_total | 5 | 0.60 |
+| template=ask_g_floor_measure_scope | 1 | 1.00 |
+| template=ask_g_scale_all_rows | 6 | 0.67 |
+| template=ask_g_scale_column | 16 | 0.31 |
+| template=ask_g_set_column | 9 | 0.22 |
+API tokens: 339140 in / 3020 out; mean latency 2.13s
+
+wrote results/e2/default_examples/qwen3-4b-instruct-2507-q4_K_M/optimize_power_schedule.partial
+done   results/e2/default_examples/qwen3-4b-instruct-2507-q4_K_M/optimize_power_schedule.jsonl in 97s
+ollama: qwen3:4b-instruct-2507-q4_K_M ready (num_ctx=16384, think=off, json_mode=True, native context=262144)
+episodes: 31
+mean reward: 0.561
+accuracy: 0.484
+valid DSL: 0.968
+route correct: 0.419
+| group | n | accuracy |
+|---|---|---|
+| difficulty=medium | 31 | 0.48 |
+| template=ask_g_add_row | 6 | 0.83 |
+| template=ask_g_cap_measure_scope | 4 | 0.50 |
+| template=ask_g_cap_measure_total | 1 | 0.00 |
+| template=ask_g_floor_measure_scope | 4 | 0.75 |
+| template=ask_g_param | 3 | 0.67 |
+| template=ask_g_remove_row | 1 | 1.00 |
+| template=ask_g_scale_all_rows | 5 | 0.00 |
+| template=ask_g_scale_column | 4 | 0.00 |
+| template=ask_g_set_column | 3 | 0.67 |
+API tokens: 272894 in / 2948 out; mean latency 2.57s
+
+wrote results/e2/default_examples/qwen3-4b-instruct-2507-q4_K_M/power_generation_hydro.partial
+done   results/e2/default_examples/qwen3-4b-instruct-2507-q4_K_M/power_generation_hydro.jsonl in 84s
+ollama: qwen3:4b-instruct-2507-q4_K_M ready (num_ctx=16384, think=off, json_mode=True, native context=262144)
+episodes: 35
+mean reward: 0.284
+accuracy: 0.229
+valid DSL: 0.571
+route correct: 0.057
+| group | n | accuracy |
+|---|---|---|
+| difficulty=medium | 35 | 0.23 |
+| template=ask_g_cap_measure_scope | 3 | 0.00 |
+| template=ask_g_cap_measure_total | 3 | 0.00 |
+| template=ask_g_floor_measure_scope | 1 | 0.00 |
+| template=ask_g_remove_row | 3 | 0.33 |
+| template=ask_g_scale_all_rows | 7 | 0.00 |
+| template=ask_g_scale_column | 11 | 0.36 |
+| template=ask_g_set_column | 7 | 0.43 |
+API tokens: 151074 in / 1885 out; mean latency 1.40s
+
+wrote results/e2/default_examples/qwen3-4b-instruct-2507-q4_K_M/railway_dispatching.partial
+done   results/e2/default_examples/qwen3-4b-instruct-2507-q4_K_M/railway_dispatching.jsonl in 57s
+ollama: qwen3:4b-instruct-2507-q4_K_M ready (num_ctx=16384, think=off, json_mode=True, native context=262144)
+episodes: 13
+mean reward: 0.442
+accuracy: 0.385
+valid DSL: 0.692
+route correct: 0.538
+| group | n | accuracy |
+|---|---|---|
+| difficulty=medium | 13 | 0.38 |
+| template=ask_g_cap_measure_scope | 3 | 0.33 |
+| template=ask_g_floor_measure_scope | 2 | 0.50 |
+| template=ask_g_scale_all_rows | 2 | 0.00 |
+| template=ask_g_scale_column | 2 | 0.50 |
+| template=ask_g_set_column | 4 | 0.50 |
+API tokens: 154495 in / 1155 out; mean latency 2.48s
+
+wrote results/e2/default_examples/qwen3-4b-instruct-2507-q4_K_M/single_machine_scheduling.partial
+done   results/e2/default_examples/qwen3-4b-instruct-2507-q4_K_M/single_machine_scheduling.jsonl in 106s
+ollama: qwen3:4b-instruct-2507-q4_K_M ready (num_ctx=16384, think=off, json_mode=True, native context=262144)
+episodes: 31
+mean reward: 0.369
+accuracy: 0.290
+valid DSL: 0.806
+route correct: 0.032
+| group | n | accuracy |
+|---|---|---|
+| difficulty=medium | 31 | 0.29 |
+| template=ask_g_cap_measure_scope | 4 | 0.25 |
+| template=ask_g_cap_measure_total | 1 | 0.00 |
+| template=ask_g_floor_measure_scope | 4 | 0.00 |
+| template=ask_g_param | 5 | 0.20 |
+| template=ask_g_scale_all_rows | 6 | 0.17 |
+| template=ask_g_scale_column | 7 | 0.57 |
+| template=ask_g_set_column | 4 | 0.50 |
+API tokens: 175945 in / 3248 out; mean latency 2.47s
+
+wrote results/e2/default_examples/qwen3-4b-instruct-2507-q4_K_M/technician_routing_scheduling.partial
+done   results/e2/default_examples/qwen3-4b-instruct-2507-q4_K_M/technician_routing_scheduling.jsonl in 80s
+ollama: qwen3:4b-instruct-2507-q4_K_M ready (num_ctx=16384, think=off, json_mode=True, native context=262144)
+episodes: 21
+mean reward: 0.176
+accuracy: 0.143
+valid DSL: 0.333
+route correct: 0.000
+| group | n | accuracy |
+|---|---|---|
+| difficulty=medium | 21 | 0.14 |
+| template=ask_g_add_row | 1 | 0.00 |
+| template=ask_g_param | 5 | 0.00 |
+| template=ask_g_remove_row | 15 | 0.20 |
+API tokens: 68415 in / 751 out; mean latency 0.86s
+
+wrote results/e2/default_examples/qwen3-4b-instruct-2507-q4_K_M/wedding_seating.partial
+done   results/e2/default_examples/qwen3-4b-instruct-2507-q4_K_M/wedding_seating.jsonl in 63s
+all done in 33.5 min
+ollama: qwen3:4b-instruct-2507-q4_K_M ready (num_ctx=16384, think=off, json_mode=True, native context=262144)
+episodes: 27
+mean reward: 0.319
+accuracy: 0.296
+valid DSL: 0.370
+route correct: 0.889
+| group | n | accuracy |
+|---|---|---|
+| difficulty=medium | 27 | 0.30 |
+| template=ask_g_cap_measure_scope | 3 | 0.00 |
+| template=ask_g_cap_measure_total | 3 | 0.00 |
+| template=ask_g_scale_all_rows | 3 | 0.00 |
+| template=ask_g_scale_column | 7 | 0.43 |
+| template=ask_g_set_column | 11 | 0.45 |
+API tokens: 454671 in / 4752 out; mean latency 5.40s
+
+wrote results/e2/all_examples/qwen3-4b-instruct-2507-q4_K_M/airline_planning.partial
+done   results/e2/all_examples/qwen3-4b-instruct-2507-q4_K_M/airline_planning.jsonl in 148s
+ollama: qwen3:4b-instruct-2507-q4_K_M ready (num_ctx=16384, think=off, json_mode=True, native context=262144)
+episodes: 35
+mean reward: 0.466
+accuracy: 0.429
+valid DSL: 0.571
+route correct: 0.743
+| group | n | accuracy |
+|---|---|---|
+| difficulty=medium | 35 | 0.43 |
+| template=ask_g_floor_measure_scope | 3 | 0.00 |
+| template=ask_g_scale_all_rows | 6 | 0.17 |
+| template=ask_g_scale_column | 15 | 0.53 |
+| template=ask_g_set_column | 11 | 0.55 |
+API tokens: 470751 in / 2859 out; mean latency 2.78s
+
+wrote results/e2/all_examples/qwen3-4b-instruct-2507-q4_K_M/assignment_with_constraints.partial
+done   results/e2/all_examples/qwen3-4b-instruct-2507-q4_K_M/assignment_with_constraints.jsonl in 98s
+ollama: qwen3:4b-instruct-2507-q4_K_M ready (num_ctx=16384, think=off, json_mode=True, native context=262144)
+episodes: 23
+mean reward: 0.309
+accuracy: 0.261
+valid DSL: 0.652
+route correct: 0.565
+| group | n | accuracy |
+|---|---|---|
+| difficulty=medium | 23 | 0.26 |
+| template=ask_g_cap_measure_scope | 4 | 0.25 |
+| template=ask_g_cap_measure_total | 6 | 0.00 |
+| template=ask_g_floor_measure_scope | 1 | 0.00 |
+| template=ask_g_param | 3 | 0.33 |
+| template=ask_g_scale_all_rows | 3 | 0.33 |
+| template=ask_g_scale_column | 3 | 0.33 |
+| template=ask_g_set_column | 3 | 0.67 |
+API tokens: 271107 in / 2473 out; mean latency 3.58s
+
+wrote results/e2/all_examples/qwen3-4b-instruct-2507-q4_K_M/battery_scheduling.partial
+done   results/e2/all_examples/qwen3-4b-instruct-2507-q4_K_M/battery_scheduling.jsonl in 83s
+ollama: qwen3:4b-instruct-2507-q4_K_M ready (num_ctx=16384, think=off, json_mode=True, native context=262144)
+episodes: 34
+mean reward: 0.591
+accuracy: 0.500
+valid DSL: 1.000
+route correct: 0.176
+| group | n | accuracy |
+|---|---|---|
+| difficulty=medium | 34 | 0.50 |
+| template=ask_g_add_row | 5 | 0.40 |
+| template=ask_g_cap_measure_scope | 2 | 1.00 |
+| template=ask_g_remove_row | 6 | 0.67 |
+| template=ask_g_scale_all_rows | 2 | 0.50 |
+| template=ask_g_scale_column | 8 | 0.62 |
+| template=ask_g_set_column | 11 | 0.27 |
+API tokens: 190716 in / 1737 out; mean latency 1.60s
+
+wrote results/e2/all_examples/qwen3-4b-instruct-2507-q4_K_M/bin_packing.partial
+done   results/e2/all_examples/qwen3-4b-instruct-2507-q4_K_M/bin_packing.jsonl in 56s
+ollama: qwen3:4b-instruct-2507-q4_K_M ready (num_ctx=16384, think=off, json_mode=True, native context=262144)
+episodes: 22
+mean reward: 0.223
+accuracy: 0.182
+valid DSL: 0.636
+route correct: 0.682
+| group | n | accuracy |
+|---|---|---|
+| difficulty=medium | 22 | 0.18 |
+| template=ask_g_cap_measure_scope | 3 | 0.00 |
+| template=ask_g_cap_measure_total | 4 | 0.00 |
+| template=ask_g_floor_measure_scope | 4 | 0.25 |
+| template=ask_g_param | 2 | 0.00 |
+| template=ask_g_scale_all_rows | 3 | 0.33 |
+| template=ask_g_scale_column | 3 | 0.00 |
+| template=ask_g_set_column | 3 | 0.67 |
+API tokens: 308253 in / 1932 out; mean latency 3.41s
+
+wrote results/e2/all_examples/qwen3-4b-instruct-2507-q4_K_M/car_rental.partial
+done   results/e2/all_examples/qwen3-4b-instruct-2507-q4_K_M/car_rental.jsonl in 76s
+ollama: qwen3:4b-instruct-2507-q4_K_M ready (num_ctx=16384, think=off, json_mode=True, native context=262144)
+episodes: 22
+mean reward: 0.220
+accuracy: 0.182
+valid DSL: 0.545
+route correct: 0.727
+| group | n | accuracy |
+|---|---|---|
+| difficulty=medium | 22 | 0.18 |
+| template=ask_g_cap_measure_scope | 4 | 0.00 |
+| template=ask_g_cap_measure_total | 5 | 0.40 |
+| template=ask_g_floor_measure_scope | 3 | 0.00 |
+| template=ask_g_param | 3 | 0.33 |
+| template=ask_g_scale_all_rows | 5 | 0.20 |
+| template=ask_g_scale_column | 1 | 0.00 |
+| template=ask_g_set_column | 1 | 0.00 |
+API tokens: 375541 in / 2037 out; mean latency 3.00s
+
+wrote results/e2/all_examples/qwen3-4b-instruct-2507-q4_K_M/car_rental_2.partial
+done   results/e2/all_examples/qwen3-4b-instruct-2507-q4_K_M/car_rental_2.jsonl in 67s
+ollama: qwen3:4b-instruct-2507-q4_K_M ready (num_ctx=16384, think=off, json_mode=True, native context=262144)
+episodes: 25
+mean reward: 0.652
+accuracy: 0.600
+valid DSL: 0.880
+route correct: 0.840
+| group | n | accuracy |
+|---|---|---|
+| difficulty=medium | 25 | 0.60 |
+| template=ask_g_add_row | 3 | 0.00 |
+| template=ask_g_cap_measure_scope | 1 | 0.00 |
+| template=ask_g_cap_measure_total | 1 | 0.00 |
+| template=ask_g_param | 4 | 0.50 |
+| template=ask_g_remove_row | 3 | 1.00 |
+| template=ask_g_scale_all_rows | 2 | 1.00 |
+| template=ask_g_scale_column | 5 | 1.00 |
+| template=ask_g_set_column | 6 | 0.50 |
+API tokens: 260843 in / 2162 out; mean latency 2.02s
+
+wrote results/e2/all_examples/qwen3-4b-instruct-2507-q4_K_M/covid19_facility_location.partial
+done   results/e2/all_examples/qwen3-4b-instruct-2507-q4_K_M/covid19_facility_location.jsonl in 53s
+ollama: qwen3:4b-instruct-2507-q4_K_M ready (num_ctx=32768, think=off, json_mode=True, native context=262144)
+episodes: 20
+mean reward: 0.595
+accuracy: 0.550
+valid DSL: 0.750
+route correct: 0.700
+| group | n | accuracy |
+|---|---|---|
+| difficulty=medium | 20 | 0.55 |
+| template=ask_g_cap_measure_scope | 2 | 0.00 |
+| template=ask_g_cap_measure_total | 1 | 0.00 |
+| template=ask_g_floor_measure_scope | 4 | 0.25 |
+| template=ask_g_param | 2 | 0.50 |
+| template=ask_g_scale_all_rows | 4 | 0.75 |
+| template=ask_g_scale_column | 2 | 1.00 |
+| template=ask_g_set_column | 5 | 0.80 |
+API tokens: 644108 in / 3706 out; mean latency 6.24s
+
+wrote results/e2/all_examples/qwen3-4b-instruct-2507-q4_K_M/drone_network.partial
+done   results/e2/all_examples/qwen3-4b-instruct-2507-q4_K_M/drone_network.jsonl in 187s
+ollama: qwen3:4b-instruct-2507-q4_K_M ready (num_ctx=16384, think=off, json_mode=True, native context=262144)
+episodes: 22
+mean reward: 0.507
+accuracy: 0.455
+valid DSL: 0.773
+route correct: 0.727
+| group | n | accuracy |
+|---|---|---|
+| difficulty=medium | 22 | 0.45 |
+| template=ask_g_cap_measure_scope | 3 | 0.33 |
+| template=ask_g_cap_measure_total | 2 | 0.00 |
+| template=ask_g_floor_measure_scope | 5 | 0.00 |
+| template=ask_g_scale_all_rows | 3 | 1.00 |
+| template=ask_g_scale_column | 4 | 0.75 |
+| template=ask_g_set_column | 5 | 0.60 |
+API tokens: 241037 in / 1888 out; mean latency 1.80s
+
+wrote results/e2/all_examples/qwen3-4b-instruct-2507-q4_K_M/economic_planning.partial
+done   results/e2/all_examples/qwen3-4b-instruct-2507-q4_K_M/economic_planning.jsonl in 41s
+ollama: qwen3:4b-instruct-2507-q4_K_M ready (num_ctx=16384, think=off, json_mode=True, native context=262144)
+episodes: 21
+mean reward: 0.360
+accuracy: 0.333
+valid DSL: 0.524
+route correct: 1.000
+| group | n | accuracy |
+|---|---|---|
+| difficulty=medium | 21 | 0.33 |
+| template=ask_cap_each_month | 1 | 0.00 |
+| template=ask_cap_make_months | 1 | 1.00 |
+| template=ask_cap_store_month | 1 | 0.00 |
+| template=ask_cap_total_make | 2 | 0.50 |
+| template=ask_cap_total_store | 2 | 0.00 |
+| template=ask_cap_two_products_month | 2 | 0.00 |
+| template=ask_demand_scale | 3 | 0.33 |
+| template=ask_demand_set | 1 | 0.00 |
+| template=ask_demand_zero | 1 | 1.00 |
+| template=ask_install | 1 | 1.00 |
+| template=ask_margin_scale | 1 | 0.00 |
+| template=ask_margin_set | 1 | 1.00 |
+| template=ask_outage | 1 | 0.00 |
+| template=ask_outage_cancel | 1 | 1.00 |
+| template=ask_retire | 2 | 0.00 |
+API tokens: 297194 in / 1912 out; mean latency 2.04s
+
+wrote results/e2/all_examples/qwen3-4b-instruct-2507-q4_K_M/factory_planning.partial
+done   results/e2/all_examples/qwen3-4b-instruct-2507-q4_K_M/factory_planning.jsonl in 44s
+ollama: qwen3:4b-instruct-2507-q4_K_M ready (num_ctx=16384, think=off, json_mode=True, native context=262144)
+episodes: 25
+mean reward: 0.214
+accuracy: 0.200
+valid DSL: 0.280
+route correct: 1.000
+| group | n | accuracy |
+|---|---|---|
+| difficulty=medium | 25 | 0.20 |
+| template=ask_g_cap_measure_scope | 4 | 0.25 |
+| template=ask_g_cap_measure_total | 1 | 0.00 |
+| template=ask_g_floor_measure_scope | 1 | 0.00 |
+| template=ask_g_param | 6 | 0.00 |
+| template=ask_g_scale_all_rows | 4 | 0.25 |
+| template=ask_g_scale_column | 5 | 0.40 |
+| template=ask_g_set_column | 4 | 0.25 |
+API tokens: 415720 in / 2011 out; mean latency 1.89s
+
+wrote results/e2/all_examples/qwen3-4b-instruct-2507-q4_K_M/factory_planning_2.partial
+done   results/e2/all_examples/qwen3-4b-instruct-2507-q4_K_M/factory_planning_2.jsonl in 49s
+ollama: qwen3:4b-instruct-2507-q4_K_M ready (num_ctx=16384, think=off, json_mode=True, native context=262144)
+episodes: 30
+mean reward: 0.685
+accuracy: 0.633
+valid DSL: 0.900
+route correct: 0.867
+| group | n | accuracy |
+|---|---|---|
+| difficulty=medium | 30 | 0.63 |
+| template=ask_g_param | 6 | 0.33 |
+| template=ask_g_scale_all_rows | 6 | 1.00 |
+| template=ask_g_scale_column | 8 | 0.62 |
+| template=ask_g_set_column | 10 | 0.60 |
+API tokens: 327130 in / 3414 out; mean latency 2.31s
+
+wrote results/e2/all_examples/qwen3-4b-instruct-2507-q4_K_M/fantasy_basketball.partial
+done   results/e2/all_examples/qwen3-4b-instruct-2507-q4_K_M/fantasy_basketball.jsonl in 71s
+ollama: qwen3:4b-instruct-2507-q4_K_M ready (num_ctx=16384, think=off, json_mode=True, native context=262144)
+episodes: 27
+mean reward: 0.341
+accuracy: 0.296
+valid DSL: 0.630
+route correct: 0.704
+| group | n | accuracy |
+|---|---|---|
+| difficulty=medium | 27 | 0.30 |
+| template=ask_g_add_row | 1 | 1.00 |
+| template=ask_g_cap_measure_scope | 1 | 0.00 |
+| template=ask_g_cap_measure_total | 5 | 0.00 |
+| template=ask_g_floor_measure_scope | 5 | 0.00 |
+| template=ask_g_remove_row | 2 | 0.50 |
+| template=ask_g_scale_all_rows | 1 | 0.00 |
+| template=ask_g_scale_column | 6 | 0.50 |
+| template=ask_g_set_column | 6 | 0.50 |
+API tokens: 589297 in / 2163 out; mean latency 2.30s
+
+wrote results/e2/all_examples/qwen3-4b-instruct-2507-q4_K_M/farm_planning.partial
+done   results/e2/all_examples/qwen3-4b-instruct-2507-q4_K_M/farm_planning.jsonl in 63s
+ollama: qwen3:4b-instruct-2507-q4_K_M ready (num_ctx=16384, think=off, json_mode=True, native context=262144)
+episodes: 26
+mean reward: 0.346
+accuracy: 0.308
+valid DSL: 0.577
+route correct: 0.808
+| group | n | accuracy |
+|---|---|---|
+| difficulty=medium | 26 | 0.31 |
+| template=ask_g_cap_measure_scope | 3 | 0.00 |
+| template=ask_g_cap_measure_total | 3 | 0.00 |
+| template=ask_g_floor_measure_scope | 3 | 0.33 |
+| template=ask_g_param | 3 | 0.33 |
+| template=ask_g_scale_all_rows | 4 | 0.75 |
+| template=ask_g_scale_column | 5 | 0.40 |
+| template=ask_g_set_column | 5 | 0.20 |
+API tokens: 383887 in / 1977 out; mean latency 1.94s
+
+wrote results/e2/all_examples/qwen3-4b-instruct-2507-q4_K_M/food_manufacture.partial
+done   results/e2/all_examples/qwen3-4b-instruct-2507-q4_K_M/food_manufacture.jsonl in 51s
+ollama: qwen3:4b-instruct-2507-q4_K_M ready (num_ctx=16384, think=off, json_mode=True, native context=262144)
+episodes: 25
+mean reward: 0.634
+accuracy: 0.600
+valid DSL: 0.640
+route correct: 0.960
+| group | n | accuracy |
+|---|---|---|
+| difficulty=medium | 25 | 0.60 |
+| template=ask_g_cap_measure_scope | 1 | 0.00 |
+| template=ask_g_floor_measure_scope | 4 | 0.00 |
+| template=ask_g_param | 2 | 0.50 |
+| template=ask_g_remove_row | 2 | 1.00 |
+| template=ask_g_scale_all_rows | 4 | 0.75 |
+| template=ask_g_scale_column | 6 | 0.83 |
+| template=ask_g_set_column | 6 | 0.67 |
+API tokens: 710824 in / 2323 out; mean latency 3.43s
+
+wrote results/e2/all_examples/qwen3-4b-instruct-2507-q4_K_M/food_supply.partial
+done   results/e2/all_examples/qwen3-4b-instruct-2507-q4_K_M/food_supply.jsonl in 87s
+ollama: qwen3:4b-instruct-2507-q4_K_M ready (num_ctx=16384, think=off, json_mode=True, native context=262144)
+episodes: 24
+mean reward: 0.308
+accuracy: 0.250
+valid DSL: 0.750
+route correct: 0.500
+| group | n | accuracy |
+|---|---|---|
+| difficulty=medium | 24 | 0.25 |
+| template=ask_g_cap_measure_scope | 1 | 0.00 |
+| template=ask_g_cap_measure_total | 2 | 0.00 |
+| template=ask_g_floor_measure_scope | 4 | 0.25 |
+| template=ask_g_scale_all_rows | 6 | 0.67 |
+| template=ask_g_scale_column | 6 | 0.17 |
+| template=ask_g_set_column | 5 | 0.00 |
+API tokens: 200270 in / 1796 out; mean latency 1.50s
+
+wrote results/e2/all_examples/qwen3-4b-instruct-2507-q4_K_M/jobshop_ft06.partial
+done   results/e2/all_examples/qwen3-4b-instruct-2507-q4_K_M/jobshop_ft06.jsonl in 43s
+ollama: qwen3:4b-instruct-2507-q4_K_M ready (num_ctx=16384, think=off, json_mode=True, native context=262144)
+episodes: 36
+mean reward: 0.365
+accuracy: 0.333
+valid DSL: 0.528
+route correct: 0.806
+| group | n | accuracy |
+|---|---|---|
+| difficulty=medium | 36 | 0.33 |
+| template=ask_g_cap_measure_scope | 4 | 0.25 |
+| template=ask_g_cap_measure_total | 2 | 0.00 |
+| template=ask_g_floor_measure_scope | 3 | 0.00 |
+| template=ask_g_param | 5 | 0.80 |
+| template=ask_g_scale_all_rows | 6 | 0.00 |
+| template=ask_g_scale_column | 8 | 0.50 |
+| template=ask_g_set_column | 8 | 0.38 |
+API tokens: 547024 in / 3295 out; mean latency 2.18s
+
+wrote results/e2/all_examples/qwen3-4b-instruct-2507-q4_K_M/manpower_planning.partial
+done   results/e2/all_examples/qwen3-4b-instruct-2507-q4_K_M/manpower_planning.jsonl in 79s
+ollama: qwen3:4b-instruct-2507-q4_K_M ready (num_ctx=16384, think=off, json_mode=True, native context=262144)
+episodes: 20
+mean reward: 0.285
+accuracy: 0.250
+valid DSL: 0.650
+route correct: 0.850
+| group | n | accuracy |
+|---|---|---|
+| difficulty=medium | 20 | 0.25 |
+| template=ask_g_add_row | 2 | 0.00 |
+| template=ask_g_cap_measure_scope | 3 | 0.00 |
+| template=ask_g_cap_measure_total | 3 | 0.00 |
+| template=ask_g_floor_measure_scope | 1 | 0.00 |
+| template=ask_g_param | 2 | 0.00 |
+| template=ask_g_remove_row | 2 | 1.00 |
+| template=ask_g_scale_all_rows | 2 | 0.50 |
+| template=ask_g_scale_column | 3 | 0.00 |
+| template=ask_g_set_column | 2 | 1.00 |
+API tokens: 224137 in / 2002 out; mean latency 2.23s
+
+wrote results/e2/all_examples/qwen3-4b-instruct-2507-q4_K_M/mining.partial
+done   results/e2/all_examples/qwen3-4b-instruct-2507-q4_K_M/mining.jsonl in 46s
+ollama: qwen3:4b-instruct-2507-q4_K_M ready (num_ctx=16384, think=off, json_mode=True, native context=262144)
+episodes: 23
+mean reward: 0.667
+accuracy: 0.609
+valid DSL: 0.783
+route correct: 0.609
+| group | n | accuracy |
+|---|---|---|
+| difficulty=medium | 23 | 0.61 |
+| template=ask_g_add_row | 4 | 0.75 |
+| template=ask_g_cap_measure_total | 4 | 0.25 |
+| template=ask_g_remove_row | 6 | 0.83 |
+| template=ask_g_scale_all_rows | 4 | 0.50 |
+| template=ask_g_scale_column | 2 | 1.00 |
+| template=ask_g_set_column | 3 | 0.33 |
+API tokens: 185675 in / 1651 out; mean latency 1.63s
+
+wrote results/e2/all_examples/qwen3-4b-instruct-2507-q4_K_M/multiple_knapsack.partial
+done   results/e2/all_examples/qwen3-4b-instruct-2507-q4_K_M/multiple_knapsack.jsonl in 39s
+ollama: qwen3:4b-instruct-2507-q4_K_M ready (num_ctx=16384, think=off, json_mode=True, native context=262144)
+episodes: 40
+mean reward: 0.510
+accuracy: 0.475
+valid DSL: 0.575
+route correct: 0.800
+| group | n | accuracy |
+|---|---|---|
+| difficulty=medium | 40 | 0.47 |
+| template=ask_g_cap_measure_scope | 3 | 0.00 |
+| template=ask_g_cap_measure_total | 5 | 0.60 |
+| template=ask_g_floor_measure_scope | 1 | 0.00 |
+| template=ask_g_scale_all_rows | 6 | 0.50 |
+| template=ask_g_scale_column | 16 | 0.31 |
+| template=ask_g_set_column | 9 | 0.89 |
+API tokens: 544816 in / 3574 out; mean latency 2.00s
+
+wrote results/e2/all_examples/qwen3-4b-instruct-2507-q4_K_M/optimize_power_schedule.partial
+done   results/e2/all_examples/qwen3-4b-instruct-2507-q4_K_M/optimize_power_schedule.jsonl in 87s
+ollama: qwen3:4b-instruct-2507-q4_K_M ready (num_ctx=16384, think=off, json_mode=True, native context=262144)
+episodes: 31
+mean reward: 0.385
+accuracy: 0.355
+valid DSL: 0.516
+route correct: 0.742
+| group | n | accuracy |
+|---|---|---|
+| difficulty=medium | 31 | 0.35 |
+| template=ask_g_add_row | 6 | 0.33 |
+| template=ask_g_cap_measure_scope | 4 | 0.00 |
+| template=ask_g_cap_measure_total | 1 | 0.00 |
+| template=ask_g_floor_measure_scope | 4 | 0.50 |
+| template=ask_g_param | 3 | 0.33 |
+| template=ask_g_remove_row | 1 | 1.00 |
+| template=ask_g_scale_all_rows | 5 | 0.60 |
+| template=ask_g_scale_column | 4 | 0.25 |
+| template=ask_g_set_column | 3 | 0.33 |
+API tokens: 464129 in / 2721 out; mean latency 2.14s
+
+wrote results/e2/all_examples/qwen3-4b-instruct-2507-q4_K_M/power_generation_hydro.partial
+done   results/e2/all_examples/qwen3-4b-instruct-2507-q4_K_M/power_generation_hydro.jsonl in 69s
+ollama: qwen3:4b-instruct-2507-q4_K_M ready (num_ctx=16384, think=off, json_mode=True, native context=262144)
+episodes: 35
+mean reward: 0.110
+accuracy: 0.086
+valid DSL: 0.286
+route correct: 0.486
+| group | n | accuracy |
+|---|---|---|
+| difficulty=medium | 35 | 0.09 |
+| template=ask_g_cap_measure_scope | 3 | 0.00 |
+| template=ask_g_cap_measure_total | 3 | 0.00 |
+| template=ask_g_floor_measure_scope | 1 | 0.00 |
+| template=ask_g_remove_row | 3 | 0.67 |
+| template=ask_g_scale_all_rows | 7 | 0.00 |
+| template=ask_g_scale_column | 11 | 0.09 |
+| template=ask_g_set_column | 7 | 0.00 |
+API tokens: 331654 in / 2688 out; mean latency 1.65s
+
+wrote results/e2/all_examples/qwen3-4b-instruct-2507-q4_K_M/railway_dispatching.partial
+done   results/e2/all_examples/qwen3-4b-instruct-2507-q4_K_M/railway_dispatching.jsonl in 62s
+ollama: qwen3:4b-instruct-2507-q4_K_M ready (num_ctx=16384, think=off, json_mode=True, native context=262144)
+episodes: 13
+mean reward: 0.665
+accuracy: 0.615
+valid DSL: 0.769
+route correct: 0.769
+| group | n | accuracy |
+|---|---|---|
+| difficulty=medium | 13 | 0.62 |
+| template=ask_g_cap_measure_scope | 3 | 0.67 |
+| template=ask_g_floor_measure_scope | 2 | 1.00 |
+| template=ask_g_scale_all_rows | 2 | 0.50 |
+| template=ask_g_scale_column | 2 | 0.50 |
+| template=ask_g_set_column | 4 | 0.50 |
+API tokens: 191002 in / 2117 out; mean latency 3.81s
+
+wrote results/e2/all_examples/qwen3-4b-instruct-2507-q4_K_M/single_machine_scheduling.partial
+done   results/e2/all_examples/qwen3-4b-instruct-2507-q4_K_M/single_machine_scheduling.jsonl in 63s
+ollama: qwen3:4b-instruct-2507-q4_K_M ready (num_ctx=16384, think=off, json_mode=True, native context=262144)
+episodes: 31
+mean reward: 0.410
+accuracy: 0.355
+valid DSL: 0.710
+route correct: 0.484
+| group | n | accuracy |
+|---|---|---|
+| difficulty=medium | 31 | 0.35 |
+| template=ask_g_cap_measure_scope | 4 | 0.00 |
+| template=ask_g_cap_measure_total | 1 | 0.00 |
+| template=ask_g_floor_measure_scope | 4 | 0.00 |
+| template=ask_g_param | 5 | 1.00 |
+| template=ask_g_scale_all_rows | 6 | 0.33 |
+| template=ask_g_scale_column | 7 | 0.29 |
+| template=ask_g_set_column | 4 | 0.50 |
+API tokens: 348533 in / 2187 out; mean latency 1.69s
+
+wrote results/e2/all_examples/qwen3-4b-instruct-2507-q4_K_M/technician_routing_scheduling.partial
+done   results/e2/all_examples/qwen3-4b-instruct-2507-q4_K_M/technician_routing_scheduling.jsonl in 55s
+ollama: qwen3:4b-instruct-2507-q4_K_M ready (num_ctx=16384, think=off, json_mode=True, native context=262144)
+episodes: 21
+mean reward: 0.052
+accuracy: 0.048
+valid DSL: 0.095
+route correct: 0.238
+| group | n | accuracy |
+|---|---|---|
+| difficulty=medium | 21 | 0.05 |
+| template=ask_g_add_row | 1 | 0.00 |
+| template=ask_g_param | 5 | 0.20 |
+| template=ask_g_remove_row | 15 | 0.00 |
+API tokens: 138380 in / 1036 out; mean latency 1.12s
+
+wrote results/e2/all_examples/qwen3-4b-instruct-2507-q4_K_M/wedding_seating.partial
+done   results/e2/all_examples/qwen3-4b-instruct-2507-q4_K_M/wedding_seating.jsonl in 34s
+all done in 29.2 min
+ollama: qwen3:14b ready (num_ctx=16384, think=off, json_mode=True, native context=40960)
+episodes: 27
+mean reward: 0.298
+accuracy: 0.259
+valid DSL: 0.519
+route correct: 0.556
+| group | n | accuracy |
+|---|---|---|
+| difficulty=medium | 27 | 0.26 |
+| template=ask_g_cap_measure_scope | 3 | 1.00 |
+| template=ask_g_cap_measure_total | 3 | 0.33 |
+| template=ask_g_scale_all_rows | 3 | 0.33 |
+| template=ask_g_scale_column | 7 | 0.29 |
+| template=ask_g_set_column | 11 | 0.00 |
+API tokens: 326917 in / 5399 out; mean latency 10.08s
+
+wrote results/e2/default_examples/qwen3-14b/airline_planning.partial
+done   results/e2/default_examples/qwen3-14b/airline_planning.jsonl in 275s
+ollama: qwen3:14b ready (num_ctx=16384, think=off, json_mode=True, native context=40960)
+episodes: 35
+mean reward: 0.537
+accuracy: 0.486
+valid DSL: 0.714
+route correct: 0.600
+| group | n | accuracy |
+|---|---|---|
+| difficulty=medium | 35 | 0.49 |
+| template=ask_g_floor_measure_scope | 3 | 0.00 |
+| template=ask_g_scale_all_rows | 6 | 0.50 |
+| template=ask_g_scale_column | 15 | 0.60 |
+| template=ask_g_set_column | 11 | 0.45 |
+API tokens: 326947 in / 3851 out; mean latency 6.59s
+
+wrote results/e2/default_examples/qwen3-14b/assignment_with_constraints.partial
+done   results/e2/default_examples/qwen3-14b/assignment_with_constraints.jsonl in 232s
+ollama: qwen3:14b ready (num_ctx=16384, think=off, json_mode=True, native context=40960)
+episodes: 23
+mean reward: 0.230
+accuracy: 0.174
+valid DSL: 0.652
+route correct: 0.478
+| group | n | accuracy |
+|---|---|---|
+| difficulty=medium | 23 | 0.17 |
+| template=ask_g_cap_measure_scope | 4 | 0.00 |
+| template=ask_g_cap_measure_total | 6 | 0.00 |
+| template=ask_g_floor_measure_scope | 1 | 0.00 |
+| template=ask_g_param | 3 | 0.67 |
+| template=ask_g_scale_all_rows | 3 | 0.00 |
+| template=ask_g_scale_column | 3 | 0.00 |
+| template=ask_g_set_column | 3 | 0.67 |
+API tokens: 199457 in / 1845 out; mean latency 4.89s
+
+wrote results/e2/default_examples/qwen3-14b/battery_scheduling.partial
+done   results/e2/default_examples/qwen3-14b/battery_scheduling.jsonl in 113s
+ollama: qwen3:14b ready (num_ctx=16384, think=off, json_mode=True, native context=40960)
+episodes: 34
+mean reward: 0.400
+accuracy: 0.324
+valid DSL: 0.765
+route correct: 0.206
+| group | n | accuracy |
+|---|---|---|
+| difficulty=medium | 34 | 0.32 |
+| template=ask_g_add_row | 5 | 0.20 |
+| template=ask_g_cap_measure_scope | 2 | 0.00 |
+| template=ask_g_remove_row | 6 | 0.67 |
+| template=ask_g_scale_all_rows | 2 | 0.00 |
+| template=ask_g_scale_column | 8 | 0.50 |
+| template=ask_g_set_column | 11 | 0.18 |
+API tokens: 173781 in / 2650 out; mean latency 3.92s
+
+wrote results/e2/default_examples/qwen3-14b/bin_packing.partial
+done   results/e2/default_examples/qwen3-14b/bin_packing.jsonl in 134s
+ollama: qwen3:14b ready (num_ctx=16384, think=off, json_mode=True, native context=40960)
+episodes: 22
+mean reward: 0.391
+accuracy: 0.318
+valid DSL: 0.909
+route correct: 0.409
+| group | n | accuracy |
+|---|---|---|
+| difficulty=medium | 22 | 0.32 |
+| template=ask_g_cap_measure_scope | 3 | 0.67 |
+| template=ask_g_cap_measure_total | 4 | 0.00 |
+| template=ask_g_floor_measure_scope | 4 | 0.25 |
+| template=ask_g_param | 2 | 0.00 |
+| template=ask_g_scale_all_rows | 3 | 0.00 |
+| template=ask_g_scale_column | 3 | 0.33 |
+| template=ask_g_set_column | 3 | 1.00 |
+API tokens: 216031 in / 2876 out; mean latency 8.02s
+
+wrote results/e2/default_examples/qwen3-14b/car_rental.partial
+done   results/e2/default_examples/qwen3-14b/car_rental.jsonl in 177s
+ollama: qwen3:14b ready (num_ctx=16384, think=off, json_mode=True, native context=40960)
+episodes: 22
+mean reward: 0.170
+accuracy: 0.091
+valid DSL: 0.955
+route correct: 0.364
+| group | n | accuracy |
+|---|---|---|
+| difficulty=medium | 22 | 0.09 |
+| template=ask_g_cap_measure_scope | 4 | 0.00 |
+| template=ask_g_cap_measure_total | 5 | 0.00 |
+| template=ask_g_floor_measure_scope | 3 | 0.00 |
+| template=ask_g_param | 3 | 0.33 |
+| template=ask_g_scale_all_rows | 5 | 0.20 |
+| template=ask_g_scale_column | 1 | 0.00 |
+| template=ask_g_set_column | 1 | 0.00 |
+API tokens: 249379 in / 3147 out; mean latency 8.61s
+
+wrote results/e2/default_examples/qwen3-14b/car_rental_2.partial
+done   results/e2/default_examples/qwen3-14b/car_rental_2.jsonl in 190s
+ollama: qwen3:14b ready (num_ctx=16384, think=off, json_mode=True, native context=40960)
+episodes: 25
+mean reward: 0.330
+accuracy: 0.280
+valid DSL: 0.640
+route correct: 0.520
+| group | n | accuracy |
+|---|---|---|
+| difficulty=medium | 25 | 0.28 |
+| template=ask_g_add_row | 3 | 0.00 |
+| template=ask_g_cap_measure_scope | 1 | 1.00 |
+| template=ask_g_cap_measure_total | 1 | 0.00 |
+| template=ask_g_param | 4 | 0.00 |
+| template=ask_g_remove_row | 3 | 0.33 |
+| template=ask_g_scale_all_rows | 2 | 0.00 |
+| template=ask_g_scale_column | 5 | 0.60 |
+| template=ask_g_set_column | 6 | 0.33 |
+API tokens: 173555 in / 2235 out; mean latency 4.87s
+
+wrote results/e2/default_examples/qwen3-14b/covid19_facility_location.partial
+done   results/e2/default_examples/qwen3-14b/covid19_facility_location.jsonl in 124s
+ollama: qwen3:14b ready (num_ctx=32768, think=off, json_mode=True, native context=40960)
+episodes: 20
+mean reward: 0.280
+accuracy: 0.250
+valid DSL: 0.400
+route correct: 0.350
+| group | n | accuracy |
+|---|---|---|
+| difficulty=medium | 20 | 0.25 |
+| template=ask_g_cap_measure_scope | 2 | 0.00 |
+| template=ask_g_cap_measure_total | 1 | 0.00 |
+| template=ask_g_floor_measure_scope | 4 | 0.00 |
+| template=ask_g_param | 2 | 0.50 |
+| template=ask_g_scale_all_rows | 4 | 0.25 |
+| template=ask_g_scale_column | 2 | 0.50 |
+| template=ask_g_set_column | 5 | 0.40 |
+API tokens: 475672 in / 1842 out; mean latency 9.25s
+
+wrote results/e2/default_examples/qwen3-14b/drone_network.partial
+done   results/e2/default_examples/qwen3-14b/drone_network.jsonl in 186s
+ollama: qwen3:14b ready (num_ctx=16384, think=off, json_mode=True, native context=40960)
+episodes: 22
+mean reward: 0.300
+accuracy: 0.227
+valid DSL: 0.909
+route correct: 0.409
+| group | n | accuracy |
+|---|---|---|
+| difficulty=medium | 22 | 0.23 |
+| template=ask_g_cap_measure_scope | 3 | 0.00 |
+| template=ask_g_cap_measure_total | 2 | 0.00 |
+| template=ask_g_floor_measure_scope | 5 | 0.00 |
+| template=ask_g_scale_all_rows | 3 | 0.33 |
+| template=ask_g_scale_column | 4 | 0.75 |
+| template=ask_g_set_column | 5 | 0.20 |
+API tokens: 141792 in / 2306 out; mean latency 5.58s
+
+wrote results/e2/default_examples/qwen3-14b/economic_planning.partial
+done   results/e2/default_examples/qwen3-14b/economic_planning.jsonl in 123s
+ollama: qwen3:14b ready (num_ctx=16384, think=off, json_mode=True, native context=40960)
+episodes: 21
+mean reward: 0.233
+accuracy: 0.190
+valid DSL: 0.714
+route correct: 0.810
+| group | n | accuracy |
+|---|---|---|
+| difficulty=medium | 21 | 0.19 |
+| template=ask_cap_each_month | 1 | 0.00 |
+| template=ask_cap_make_months | 1 | 0.00 |
+| template=ask_cap_store_month | 1 | 0.00 |
+| template=ask_cap_total_make | 2 | 0.00 |
+| template=ask_cap_total_store | 2 | 0.00 |
+| template=ask_cap_two_products_month | 2 | 1.00 |
+| template=ask_demand_scale | 3 | 0.00 |
+| template=ask_demand_set | 1 | 0.00 |
+| template=ask_demand_zero | 1 | 1.00 |
+| template=ask_install | 1 | 0.00 |
+| template=ask_margin_scale | 1 | 0.00 |
+| template=ask_margin_set | 1 | 0.00 |
+| template=ask_outage | 1 | 0.00 |
+| template=ask_outage_cancel | 1 | 1.00 |
+| template=ask_retire | 2 | 0.00 |
+API tokens: 217585 in / 2288 out; mean latency 5.57s
+
+wrote results/e2/default_examples/qwen3-14b/factory_planning.partial
+done   results/e2/default_examples/qwen3-14b/factory_planning.jsonl in 117s
+ollama: qwen3:14b ready (num_ctx=16384, think=off, json_mode=True, native context=40960)
+episodes: 25
+mean reward: 0.394
+accuracy: 0.360
+valid DSL: 0.560
+route correct: 0.800
+| group | n | accuracy |
+|---|---|---|
+| difficulty=medium | 25 | 0.36 |
+| template=ask_g_cap_measure_scope | 4 | 0.00 |
+| template=ask_g_cap_measure_total | 1 | 0.00 |
+| template=ask_g_floor_measure_scope | 1 | 0.00 |
+| template=ask_g_param | 6 | 0.50 |
+| template=ask_g_scale_all_rows | 4 | 0.50 |
+| template=ask_g_scale_column | 5 | 0.20 |
+| template=ask_g_set_column | 4 | 0.75 |
+API tokens: 291785 in / 2749 out; mean latency 5.36s
+
+wrote results/e2/default_examples/qwen3-14b/factory_planning_2.partial
+done   results/e2/default_examples/qwen3-14b/factory_planning_2.jsonl in 135s
+ollama: qwen3:14b ready (num_ctx=16384, think=off, json_mode=True, native context=40960)
+episodes: 30
+mean reward: 0.612
+accuracy: 0.567
+valid DSL: 0.767
+route correct: 0.833
+| group | n | accuracy |
+|---|---|---|
+| difficulty=medium | 30 | 0.57 |
+| template=ask_g_param | 6 | 0.50 |
+| template=ask_g_scale_all_rows | 6 | 0.33 |
+| template=ask_g_scale_column | 8 | 0.62 |
+| template=ask_g_set_column | 10 | 0.70 |
+API tokens: 248636 in / 2911 out; mean latency 4.50s
+
+wrote results/e2/default_examples/qwen3-14b/fantasy_basketball.partial
+done   results/e2/default_examples/qwen3-14b/fantasy_basketball.jsonl in 136s
+ollama: qwen3:14b ready (num_ctx=16384, think=off, json_mode=True, native context=40960)
+episodes: 27
+mean reward: 0.293
+accuracy: 0.222
+valid DSL: 0.852
+route correct: 0.407
+| group | n | accuracy |
+|---|---|---|
+| difficulty=medium | 27 | 0.22 |
+| template=ask_g_add_row | 1 | 0.00 |
+| template=ask_g_cap_measure_scope | 1 | 0.00 |
+| template=ask_g_cap_measure_total | 5 | 0.00 |
+| template=ask_g_floor_measure_scope | 5 | 0.00 |
+| template=ask_g_remove_row | 2 | 0.00 |
+| template=ask_g_scale_all_rows | 1 | 0.00 |
+| template=ask_g_scale_column | 6 | 0.50 |
+| template=ask_g_set_column | 6 | 0.50 |
+API tokens: 356791 in / 2768 out; mean latency 5.79s
+
+wrote results/e2/default_examples/qwen3-14b/farm_planning.partial
+done   results/e2/default_examples/qwen3-14b/farm_planning.jsonl in 157s
+ollama: qwen3:14b ready (num_ctx=16384, think=off, json_mode=True, native context=40960)
+episodes: 26
+mean reward: 0.396
+accuracy: 0.346
+valid DSL: 0.692
+route correct: 0.577
+| group | n | accuracy |
+|---|---|---|
+| difficulty=medium | 26 | 0.35 |
+| template=ask_g_cap_measure_scope | 3 | 0.00 |
+| template=ask_g_cap_measure_total | 3 | 0.00 |
+| template=ask_g_floor_measure_scope | 3 | 0.00 |
+| template=ask_g_param | 3 | 0.67 |
+| template=ask_g_scale_all_rows | 4 | 0.50 |
+| template=ask_g_scale_column | 5 | 0.60 |
+| template=ask_g_set_column | 5 | 0.40 |
+API tokens: 272228 in / 2602 out; mean latency 4.94s
+
+wrote results/e2/default_examples/qwen3-14b/food_manufacture.partial
+done   results/e2/default_examples/qwen3-14b/food_manufacture.jsonl in 129s
+ollama: qwen3:14b ready (num_ctx=16384, think=off, json_mode=True, native context=40960)
+episodes: 25
+mean reward: 0.258
+accuracy: 0.200
+valid DSL: 0.680
+route correct: 0.280
+| group | n | accuracy |
+|---|---|---|
+| difficulty=medium | 25 | 0.20 |
+| template=ask_g_cap_measure_scope | 1 | 0.00 |
+| template=ask_g_floor_measure_scope | 4 | 0.25 |
+| template=ask_g_param | 2 | 0.50 |
+| template=ask_g_remove_row | 2 | 0.00 |
+| template=ask_g_scale_all_rows | 4 | 0.00 |
+| template=ask_g_scale_column | 6 | 0.17 |
+| template=ask_g_set_column | 6 | 0.33 |
+API tokens: 376119 in / 3025 out; mean latency 6.95s
+
+wrote results/e2/default_examples/qwen3-14b/food_supply.partial
+done   results/e2/default_examples/qwen3-14b/food_supply.jsonl in 176s
+ollama: qwen3:14b ready (num_ctx=16384, think=off, json_mode=True, native context=40960)
+episodes: 24
+mean reward: 0.044
+accuracy: 0.000
+valid DSL: 0.667
+route correct: 0.583
+| group | n | accuracy |
+|---|---|---|
+| difficulty=medium | 24 | 0.00 |
+| template=ask_g_cap_measure_scope | 1 | 0.00 |
+| template=ask_g_cap_measure_total | 2 | 0.00 |
+| template=ask_g_floor_measure_scope | 4 | 0.00 |
+| template=ask_g_scale_all_rows | 6 | 0.00 |
+| template=ask_g_scale_column | 6 | 0.00 |
+| template=ask_g_set_column | 5 | 0.00 |
+API tokens: 175093 in / 2922 out; mean latency 5.18s
+
+wrote results/e2/default_examples/qwen3-14b/jobshop_ft06.partial
+done   results/e2/default_examples/qwen3-14b/jobshop_ft06.jsonl in 132s
+ollama: qwen3:14b ready (num_ctx=16384, think=off, json_mode=True, native context=40960)
+episodes: 36
+mean reward: 0.410
+accuracy: 0.361
+valid DSL: 0.639
+route correct: 0.389
+| group | n | accuracy |
+|---|---|---|
+| difficulty=medium | 36 | 0.36 |
+| template=ask_g_cap_measure_scope | 4 | 0.25 |
+| template=ask_g_cap_measure_total | 2 | 0.50 |
+| template=ask_g_floor_measure_scope | 3 | 0.67 |
+| template=ask_g_param | 5 | 0.80 |
+| template=ask_g_scale_all_rows | 6 | 0.00 |
+| template=ask_g_scale_column | 8 | 0.38 |
+| template=ask_g_set_column | 8 | 0.25 |
+API tokens: 312482 in / 3735 out; mean latency 4.62s
+
+wrote results/e2/default_examples/qwen3-14b/manpower_planning.partial
+done   results/e2/default_examples/qwen3-14b/manpower_planning.jsonl in 167s
+ollama: qwen3:14b ready (num_ctx=16384, think=off, json_mode=True, native context=40960)
+episodes: 20
+mean reward: 0.315
+accuracy: 0.250
+valid DSL: 0.850
+route correct: 0.550
+| group | n | accuracy |
+|---|---|---|
+| difficulty=medium | 20 | 0.25 |
+| template=ask_g_add_row | 2 | 1.00 |
+| template=ask_g_cap_measure_scope | 3 | 0.00 |
+| template=ask_g_cap_measure_total | 3 | 0.00 |
+| template=ask_g_floor_measure_scope | 1 | 0.00 |
+| template=ask_g_param | 2 | 0.00 |
+| template=ask_g_remove_row | 2 | 0.00 |
+| template=ask_g_scale_all_rows | 2 | 0.50 |
+| template=ask_g_scale_column | 3 | 0.00 |
+| template=ask_g_set_column | 2 | 1.00 |
+API tokens: 163064 in / 1945 out; mean latency 4.54s
+
+wrote results/e2/default_examples/qwen3-14b/mining.partial
+done   results/e2/default_examples/qwen3-14b/mining.jsonl in 93s
+ollama: qwen3:14b ready (num_ctx=16384, think=off, json_mode=True, native context=40960)
+episodes: 23
+mean reward: 0.383
+accuracy: 0.304
+valid DSL: 0.870
+route correct: 0.174
+| group | n | accuracy |
+|---|---|---|
+| difficulty=medium | 23 | 0.30 |
+| template=ask_g_add_row | 4 | 0.25 |
+| template=ask_g_cap_measure_total | 4 | 0.00 |
+| template=ask_g_remove_row | 6 | 0.67 |
+| template=ask_g_scale_all_rows | 4 | 0.50 |
+| template=ask_g_scale_column | 2 | 0.00 |
+| template=ask_g_set_column | 3 | 0.00 |
+API tokens: 87227 in / 1496 out; mean latency 2.88s
+
+wrote results/e2/default_examples/qwen3-14b/multiple_knapsack.partial
+done   results/e2/default_examples/qwen3-14b/multiple_knapsack.jsonl in 67s
+ollama: qwen3:14b ready (num_ctx=16384, think=off, json_mode=True, native context=40960)
+episodes: 40
+mean reward: 0.384
+accuracy: 0.325
+valid DSL: 0.675
+route correct: 0.300
+| group | n | accuracy |
+|---|---|---|
+| difficulty=medium | 40 | 0.33 |
+| template=ask_g_cap_measure_scope | 3 | 0.00 |
+| template=ask_g_cap_measure_total | 5 | 0.60 |
+| template=ask_g_floor_measure_scope | 1 | 1.00 |
+| template=ask_g_scale_all_rows | 6 | 0.00 |
+| template=ask_g_scale_column | 16 | 0.38 |
+| template=ask_g_set_column | 9 | 0.33 |
+API tokens: 301239 in / 4359 out; mean latency 4.52s
+
+wrote results/e2/default_examples/qwen3-14b/optimize_power_schedule.partial
+done   results/e2/default_examples/qwen3-14b/optimize_power_schedule.jsonl in 192s
+ollama: qwen3:14b ready (num_ctx=16384, think=off, json_mode=True, native context=40960)
+episodes: 31
+mean reward: 0.469
+accuracy: 0.419
+valid DSL: 0.645
+route correct: 0.613
+| group | n | accuracy |
+|---|---|---|
+| difficulty=medium | 31 | 0.42 |
+| template=ask_g_add_row | 6 | 0.00 |
+| template=ask_g_cap_measure_scope | 4 | 0.50 |
+| template=ask_g_cap_measure_total | 1 | 0.00 |
+| template=ask_g_floor_measure_scope | 4 | 0.75 |
+| template=ask_g_param | 3 | 0.67 |
+| template=ask_g_remove_row | 1 | 0.00 |
+| template=ask_g_scale_all_rows | 5 | 0.60 |
+| template=ask_g_scale_column | 4 | 0.25 |
+| template=ask_g_set_column | 3 | 0.67 |
+API tokens: 310753 in / 3418 out; mean latency 4.87s
+
+wrote results/e2/default_examples/qwen3-14b/power_generation_hydro.partial
+done   results/e2/default_examples/qwen3-14b/power_generation_hydro.jsonl in 154s
+ollama: qwen3:14b ready (num_ctx=16384, think=off, json_mode=True, native context=40960)
+episodes: 35
+mean reward: 0.201
+accuracy: 0.171
+valid DSL: 0.486
+route correct: 0.657
+| group | n | accuracy |
+|---|---|---|
+| difficulty=medium | 35 | 0.17 |
+| template=ask_g_cap_measure_scope | 3 | 0.00 |
+| template=ask_g_cap_measure_total | 3 | 0.00 |
+| template=ask_g_floor_measure_scope | 1 | 0.00 |
+| template=ask_g_remove_row | 3 | 0.00 |
+| template=ask_g_scale_all_rows | 7 | 0.14 |
+| template=ask_g_scale_column | 11 | 0.27 |
+| template=ask_g_set_column | 7 | 0.29 |
+API tokens: 277020 in / 3901 out; mean latency 4.59s
+
+wrote results/e2/default_examples/qwen3-14b/railway_dispatching.partial
+done   results/e2/default_examples/qwen3-14b/railway_dispatching.jsonl in 168s
+ollama: qwen3:14b ready (num_ctx=16384, think=off, json_mode=True, native context=40960)
+episodes: 13
+mean reward: 0.512
+accuracy: 0.462
+valid DSL: 0.615
+route correct: 0.385
+| group | n | accuracy |
+|---|---|---|
+| difficulty=medium | 13 | 0.46 |
+| template=ask_g_cap_measure_scope | 3 | 0.00 |
+| template=ask_g_floor_measure_scope | 2 | 1.00 |
+| template=ask_g_scale_all_rows | 2 | 0.00 |
+| template=ask_g_scale_column | 2 | 0.50 |
+| template=ask_g_set_column | 4 | 0.75 |
+API tokens: 129635 in / 1679 out; mean latency 6.46s
+
+wrote results/e2/default_examples/qwen3-14b/single_machine_scheduling.partial
+done   results/e2/default_examples/qwen3-14b/single_machine_scheduling.jsonl in 96s
+ollama: qwen3:14b ready (num_ctx=16384, think=off, json_mode=True, native context=40960)
+episodes: 31
+mean reward: 0.481
+accuracy: 0.419
+valid DSL: 0.710
+route correct: 0.355
+| group | n | accuracy |
+|---|---|---|
+| difficulty=medium | 31 | 0.42 |
+| template=ask_g_cap_measure_scope | 4 | 0.50 |
+| template=ask_g_cap_measure_total | 1 | 0.00 |
+| template=ask_g_floor_measure_scope | 4 | 0.00 |
+| template=ask_g_param | 5 | 0.60 |
+| template=ask_g_scale_all_rows | 6 | 0.67 |
+| template=ask_g_scale_column | 7 | 0.29 |
+| template=ask_g_set_column | 4 | 0.50 |
+API tokens: 271291 in / 2903 out; mean latency 4.21s
+
+wrote results/e2/default_examples/qwen3-14b/technician_routing_scheduling.partial
+done   results/e2/default_examples/qwen3-14b/technician_routing_scheduling.jsonl in 134s
+ollama: qwen3:14b ready (num_ctx=16384, think=off, json_mode=True, native context=40960)
+episodes: 21
+mean reward: 0.024
+accuracy: 0.000
+valid DSL: 0.238
+route correct: 0.000
+| group | n | accuracy |
+|---|---|---|
+| difficulty=medium | 21 | 0.00 |
+| template=ask_g_add_row | 1 | 0.00 |
+| template=ask_g_param | 5 | 0.00 |
+| template=ask_g_remove_row | 15 | 0.00 |
+API tokens: 68583 in / 1350 out; mean latency 2.71s
+
+wrote results/e2/default_examples/qwen3-14b/wedding_seating.partial
+done   results/e2/default_examples/qwen3-14b/wedding_seating.jsonl in 107s
+all done in 61.9 min
+ollama: qwen3:14b ready (num_ctx=16384, think=off, json_mode=True, native context=40960)
+episodes: 27
+mean reward: 0.443
+accuracy: 0.407
+valid DSL: 0.556
+route correct: 0.630
+| group | n | accuracy |
+|---|---|---|
+| difficulty=medium | 27 | 0.41 |
+| template=ask_g_cap_measure_scope | 3 | 0.00 |
+| template=ask_g_cap_measure_total | 3 | 0.00 |
+| template=ask_g_scale_all_rows | 3 | 0.00 |
+| template=ask_g_scale_column | 7 | 0.71 |
+| template=ask_g_set_column | 11 | 0.55 |
+API tokens: 357508 in / 6518 out; mean latency 9.20s
+
+wrote results/e2/all_examples/qwen3-14b/airline_planning.partial
+done   results/e2/all_examples/qwen3-14b/airline_planning.jsonl in 250s
+ollama: qwen3:14b ready (num_ctx=16384, think=off, json_mode=True, native context=40960)
+episodes: 35
+mean reward: 0.520
+accuracy: 0.486
+valid DSL: 0.571
+route correct: 0.829
+| group | n | accuracy |
+|---|---|---|
+| difficulty=medium | 35 | 0.49 |
+| template=ask_g_floor_measure_scope | 3 | 0.00 |
+| template=ask_g_scale_all_rows | 6 | 0.33 |
+| template=ask_g_scale_column | 15 | 0.53 |
+| template=ask_g_set_column | 11 | 0.64 |
+API tokens: 483510 in / 3588 out; mean latency 4.33s
+
+wrote results/e2/all_examples/qwen3-14b/assignment_with_constraints.partial
+done   results/e2/all_examples/qwen3-14b/assignment_with_constraints.jsonl in 152s
+ollama: qwen3:14b ready (num_ctx=16384, think=off, json_mode=True, native context=40960)
+episodes: 23
+mean reward: 0.213
+accuracy: 0.174
+valid DSL: 0.478
+route correct: 0.652
+| group | n | accuracy |
+|---|---|---|
+| difficulty=medium | 23 | 0.17 |
+| template=ask_g_cap_measure_scope | 4 | 0.00 |
+| template=ask_g_cap_measure_total | 6 | 0.00 |
+| template=ask_g_floor_measure_scope | 1 | 0.00 |
+| template=ask_g_param | 3 | 0.67 |
+| template=ask_g_scale_all_rows | 3 | 0.00 |
+| template=ask_g_scale_column | 3 | 0.00 |
+| template=ask_g_set_column | 3 | 0.67 |
+API tokens: 308520 in / 2332 out; mean latency 4.60s
+
+wrote results/e2/all_examples/qwen3-14b/battery_scheduling.partial
+done   results/e2/all_examples/qwen3-14b/battery_scheduling.jsonl in 106s
+ollama: qwen3:14b ready (num_ctx=16384, think=off, json_mode=True, native context=40960)
+episodes: 34
+mean reward: 0.654
+accuracy: 0.588
+valid DSL: 0.794
+route correct: 0.412
+| group | n | accuracy |
+|---|---|---|
+| difficulty=medium | 34 | 0.59 |
+| template=ask_g_add_row | 5 | 0.40 |
+| template=ask_g_cap_measure_scope | 2 | 0.00 |
+| template=ask_g_remove_row | 6 | 0.83 |
+| template=ask_g_scale_all_rows | 2 | 0.50 |
+| template=ask_g_scale_column | 8 | 0.88 |
+| template=ask_g_set_column | 11 | 0.45 |
+API tokens: 254021 in / 2536 out; mean latency 2.99s
+
+wrote results/e2/all_examples/qwen3-14b/bin_packing.partial
+done   results/e2/all_examples/qwen3-14b/bin_packing.jsonl in 103s
+ollama: qwen3:14b ready (num_ctx=16384, think=off, json_mode=True, native context=40960)
+episodes: 22
+mean reward: 0.336
+accuracy: 0.273
+valid DSL: 0.864
+route correct: 0.545
+| group | n | accuracy |
+|---|---|---|
+| difficulty=medium | 22 | 0.27 |
+| template=ask_g_cap_measure_scope | 3 | 0.00 |
+| template=ask_g_cap_measure_total | 4 | 0.00 |
+| template=ask_g_floor_measure_scope | 4 | 0.25 |
+| template=ask_g_param | 2 | 1.00 |
+| template=ask_g_scale_all_rows | 3 | 0.00 |
+| template=ask_g_scale_column | 3 | 0.67 |
+| template=ask_g_set_column | 3 | 0.33 |
+API tokens: 294147 in / 2599 out; mean latency 5.23s
+
+wrote results/e2/all_examples/qwen3-14b/car_rental.partial
+done   results/e2/all_examples/qwen3-14b/car_rental.jsonl in 116s
+ollama: qwen3:14b ready (num_ctx=16384, think=off, json_mode=True, native context=40960)
+episodes: 22
+mean reward: 0.345
+accuracy: 0.273
+valid DSL: 0.909
+route correct: 0.455
+| group | n | accuracy |
+|---|---|---|
+| difficulty=medium | 22 | 0.27 |
+| template=ask_g_cap_measure_scope | 4 | 0.00 |
+| template=ask_g_cap_measure_total | 5 | 0.00 |
+| template=ask_g_floor_measure_scope | 3 | 0.00 |
+| template=ask_g_param | 3 | 0.33 |
+| template=ask_g_scale_all_rows | 5 | 0.60 |
+| template=ask_g_scale_column | 1 | 1.00 |
+| template=ask_g_set_column | 1 | 1.00 |
+API tokens: 305466 in / 2737 out; mean latency 5.63s
+
+wrote results/e2/all_examples/qwen3-14b/car_rental_2.partial
+done   results/e2/all_examples/qwen3-14b/car_rental_2.jsonl in 125s
+ollama: qwen3:14b ready (num_ctx=16384, think=off, json_mode=True, native context=40960)
+episodes: 25
+mean reward: 0.634
+accuracy: 0.600
+valid DSL: 0.640
+route correct: 0.960
+| group | n | accuracy |
+|---|---|---|
+| difficulty=medium | 25 | 0.60 |
+| template=ask_g_add_row | 3 | 0.00 |
+| template=ask_g_cap_measure_scope | 1 | 1.00 |
+| template=ask_g_cap_measure_total | 1 | 0.00 |
+| template=ask_g_param | 4 | 1.00 |
+| template=ask_g_remove_row | 3 | 0.67 |
+| template=ask_g_scale_all_rows | 2 | 1.00 |
+| template=ask_g_scale_column | 5 | 0.60 |
+| template=ask_g_set_column | 6 | 0.50 |
+API tokens: 312921 in / 2775 out; mean latency 4.64s
+
+wrote results/e2/all_examples/qwen3-14b/covid19_facility_location.partial
+done   results/e2/all_examples/qwen3-14b/covid19_facility_location.jsonl in 118s
+ollama: qwen3:14b ready (num_ctx=32768, think=off, json_mode=True, native context=40960)
+episodes: 20
+mean reward: 0.428
+accuracy: 0.400
+valid DSL: 0.500
+route correct: 0.700
+| group | n | accuracy |
+|---|---|---|
+| difficulty=medium | 20 | 0.40 |
+| template=ask_g_cap_measure_scope | 2 | 0.00 |
+| template=ask_g_cap_measure_total | 1 | 0.00 |
+| template=ask_g_floor_measure_scope | 4 | 0.00 |
+| template=ask_g_param | 2 | 0.50 |
+| template=ask_g_scale_all_rows | 4 | 0.00 |
+| template=ask_g_scale_column | 2 | 1.00 |
+| template=ask_g_set_column | 5 | 1.00 |
+API tokens: 577933 in / 3661 out; mean latency 10.37s
+
+wrote results/e2/all_examples/qwen3-14b/drone_network.partial
+done   results/e2/all_examples/qwen3-14b/drone_network.jsonl in 209s
+ollama: qwen3:14b ready (num_ctx=16384, think=off, json_mode=True, native context=40960)
+episodes: 22
+mean reward: 0.475
+accuracy: 0.409
+valid DSL: 0.909
+route correct: 0.591
+| group | n | accuracy |
+|---|---|---|
+| difficulty=medium | 22 | 0.41 |
+| template=ask_g_cap_measure_scope | 3 | 0.00 |
+| template=ask_g_cap_measure_total | 2 | 0.00 |
+| template=ask_g_floor_measure_scope | 5 | 0.20 |
+| template=ask_g_scale_all_rows | 3 | 0.00 |
+| template=ask_g_scale_column | 4 | 1.00 |
+| template=ask_g_set_column | 5 | 0.80 |
+API tokens: 219023 in / 2537 out; mean latency 4.78s
+
+wrote results/e2/all_examples/qwen3-14b/economic_planning.partial
+done   results/e2/all_examples/qwen3-14b/economic_planning.jsonl in 106s
+ollama: qwen3:14b ready (num_ctx=16384, think=off, json_mode=True, native context=40960)
+episodes: 21
+mean reward: 0.274
+accuracy: 0.238
+valid DSL: 0.667
+route correct: 0.952
+| group | n | accuracy |
+|---|---|---|
+| difficulty=medium | 21 | 0.24 |
+| template=ask_cap_each_month | 1 | 0.00 |
+| template=ask_cap_make_months | 1 | 0.00 |
+| template=ask_cap_store_month | 1 | 0.00 |
+| template=ask_cap_total_make | 2 | 0.00 |
+| template=ask_cap_total_store | 2 | 0.00 |
+| template=ask_cap_two_products_month | 2 | 0.00 |
+| template=ask_demand_scale | 3 | 0.33 |
+| template=ask_demand_set | 1 | 0.00 |
+| template=ask_demand_zero | 1 | 0.00 |
+| template=ask_install | 1 | 1.00 |
+| template=ask_margin_scale | 1 | 0.00 |
+| template=ask_margin_set | 1 | 1.00 |
+| template=ask_outage | 1 | 0.00 |
+| template=ask_outage_cancel | 1 | 0.00 |
+| template=ask_retire | 2 | 1.00 |
+API tokens: 274631 in / 2324 out; mean latency 4.87s
+
+wrote results/e2/all_examples/qwen3-14b/factory_planning.partial
+done   results/e2/all_examples/qwen3-14b/factory_planning.jsonl in 103s
+ollama: qwen3:14b ready (num_ctx=16384, think=off, json_mode=True, native context=40960)
+episodes: 25
+mean reward: 0.386
+accuracy: 0.360
+valid DSL: 0.480
+route correct: 0.920
+| group | n | accuracy |
+|---|---|---|
+| difficulty=medium | 25 | 0.36 |
+| template=ask_g_cap_measure_scope | 4 | 0.00 |
+| template=ask_g_cap_measure_total | 1 | 0.00 |
+| template=ask_g_floor_measure_scope | 1 | 0.00 |
+| template=ask_g_param | 6 | 0.17 |
+| template=ask_g_scale_all_rows | 4 | 0.25 |
+| template=ask_g_scale_column | 5 | 0.80 |
+| template=ask_g_set_column | 4 | 0.75 |
+API tokens: 372925 in / 2674 out; mean latency 4.75s
+
+wrote results/e2/all_examples/qwen3-14b/factory_planning_2.partial
+done   results/e2/all_examples/qwen3-14b/factory_planning_2.jsonl in 120s
+ollama: qwen3:14b ready (num_ctx=16384, think=off, json_mode=True, native context=40960)
+episodes: 30
+mean reward: 0.805
+accuracy: 0.767
+valid DSL: 0.767
+route correct: 0.967
+| group | n | accuracy |
+|---|---|---|
+| difficulty=medium | 30 | 0.77 |
+| template=ask_g_param | 6 | 1.00 |
+| template=ask_g_scale_all_rows | 6 | 0.00 |
+| template=ask_g_scale_column | 8 | 1.00 |
+| template=ask_g_set_column | 10 | 0.90 |
+API tokens: 327215 in / 3637 out; mean latency 4.89s
+
+wrote results/e2/all_examples/qwen3-14b/fantasy_basketball.partial
+done   results/e2/all_examples/qwen3-14b/fantasy_basketball.jsonl in 148s
+ollama: qwen3:14b ready (num_ctx=16384, think=off, json_mode=True, native context=40960)
+episodes: 27
+mean reward: 0.396
+accuracy: 0.333
+valid DSL: 0.778
+route correct: 0.481
+| group | n | accuracy |
+|---|---|---|
+| difficulty=medium | 27 | 0.33 |
+| template=ask_g_add_row | 1 | 0.00 |
+| template=ask_g_cap_measure_scope | 1 | 0.00 |
+| template=ask_g_cap_measure_total | 5 | 0.00 |
+| template=ask_g_floor_measure_scope | 5 | 0.00 |
+| template=ask_g_remove_row | 2 | 0.50 |
+| template=ask_g_scale_all_rows | 1 | 0.00 |
+| template=ask_g_scale_column | 6 | 0.50 |
+| template=ask_g_set_column | 6 | 0.83 |
+API tokens: 454460 in / 2766 out; mean latency 5.29s
+
+wrote results/e2/all_examples/qwen3-14b/farm_planning.partial
+done   results/e2/all_examples/qwen3-14b/farm_planning.jsonl in 143s
+ollama: qwen3:14b ready (num_ctx=16384, think=off, json_mode=True, native context=40960)
+episodes: 26
+mean reward: 0.335
+accuracy: 0.308
+valid DSL: 0.462
+route correct: 0.808
+| group | n | accuracy |
+|---|---|---|
+| difficulty=medium | 26 | 0.31 |
+| template=ask_g_cap_measure_scope | 3 | 0.00 |
+| template=ask_g_cap_measure_total | 3 | 0.00 |
+| template=ask_g_floor_measure_scope | 3 | 0.00 |
+| template=ask_g_param | 3 | 0.00 |
+| template=ask_g_scale_all_rows | 4 | 0.00 |
+| template=ask_g_scale_column | 5 | 0.80 |
+| template=ask_g_set_column | 5 | 0.80 |
+API tokens: 357847 in / 2911 out; mean latency 5.01s
+
+wrote results/e2/all_examples/qwen3-14b/food_manufacture.partial
+done   results/e2/all_examples/qwen3-14b/food_manufacture.jsonl in 131s
+ollama: qwen3:14b ready (num_ctx=16384, think=off, json_mode=True, native context=40960)
+episodes: 25
+mean reward: 0.410
+accuracy: 0.360
+valid DSL: 0.640
+route correct: 0.600
+| group | n | accuracy |
+|---|---|---|
+| difficulty=medium | 25 | 0.36 |
+| template=ask_g_cap_measure_scope | 1 | 0.00 |
+| template=ask_g_floor_measure_scope | 4 | 0.25 |
+| template=ask_g_param | 2 | 1.00 |
+| template=ask_g_remove_row | 2 | 0.00 |
+| template=ask_g_scale_all_rows | 4 | 0.00 |
+| template=ask_g_scale_column | 6 | 0.50 |
+| template=ask_g_set_column | 6 | 0.50 |
+API tokens: 563560 in / 2618 out; mean latency 6.38s
+
+wrote results/e2/all_examples/qwen3-14b/food_supply.partial
+done   results/e2/all_examples/qwen3-14b/food_supply.jsonl in 161s
+ollama: qwen3:14b ready (num_ctx=16384, think=off, json_mode=True, native context=40960)
+episodes: 24
+mean reward: 0.231
+accuracy: 0.208
+valid DSL: 0.417
+route correct: 0.708
+| group | n | accuracy |
+|---|---|---|
+| difficulty=medium | 24 | 0.21 |
+| template=ask_g_cap_measure_scope | 1 | 0.00 |
+| template=ask_g_cap_measure_total | 2 | 0.00 |
+| template=ask_g_floor_measure_scope | 4 | 0.00 |
+| template=ask_g_scale_all_rows | 6 | 0.50 |
+| template=ask_g_scale_column | 6 | 0.33 |
+| template=ask_g_set_column | 5 | 0.00 |
+API tokens: 247356 in / 2589 out; mean latency 4.80s
+
+wrote results/e2/all_examples/qwen3-14b/jobshop_ft06.partial
+done   results/e2/all_examples/qwen3-14b/jobshop_ft06.jsonl in 119s
+ollama: qwen3:14b ready (num_ctx=16384, think=off, json_mode=True, native context=40960)
+episodes: 36
+mean reward: 0.483
+accuracy: 0.444
+valid DSL: 0.583
+route correct: 0.667
+| group | n | accuracy |
+|---|---|---|
+| difficulty=medium | 36 | 0.44 |
+| template=ask_g_cap_measure_scope | 4 | 0.25 |
+| template=ask_g_cap_measure_total | 2 | 0.50 |
+| template=ask_g_floor_measure_scope | 3 | 0.67 |
+| template=ask_g_param | 5 | 0.60 |
+| template=ask_g_scale_all_rows | 6 | 0.17 |
+| template=ask_g_scale_column | 8 | 0.38 |
+| template=ask_g_set_column | 8 | 0.62 |
+API tokens: 452840 in / 3838 out; mean latency 4.63s
+
+wrote results/e2/all_examples/qwen3-14b/manpower_planning.partial
+done   results/e2/all_examples/qwen3-14b/manpower_planning.jsonl in 167s
+ollama: qwen3:14b ready (num_ctx=16384, think=off, json_mode=True, native context=40960)
+episodes: 20
+mean reward: 0.080
+accuracy: 0.050
+valid DSL: 0.350
+route correct: 0.700
+| group | n | accuracy |
+|---|---|---|
+| difficulty=medium | 20 | 0.05 |
+| template=ask_g_add_row | 2 | 0.00 |
+| template=ask_g_cap_measure_scope | 3 | 0.00 |
+| template=ask_g_cap_measure_total | 3 | 0.00 |
+| template=ask_g_floor_measure_scope | 1 | 0.00 |
+| template=ask_g_param | 2 | 0.00 |
+| template=ask_g_remove_row | 2 | 0.00 |
+| template=ask_g_scale_all_rows | 2 | 0.00 |
+| template=ask_g_scale_column | 3 | 0.33 |
+| template=ask_g_set_column | 2 | 0.00 |
+API tokens: 246343 in / 1495 out; mean latency 3.88s
+
+wrote results/e2/all_examples/qwen3-14b/mining.partial
+done   results/e2/all_examples/qwen3-14b/mining.jsonl in 78s
+ollama: qwen3:14b ready (num_ctx=16384, think=off, json_mode=True, native context=40960)
+episodes: 23
+mean reward: 0.637
+accuracy: 0.565
+valid DSL: 0.870
+route correct: 0.391
+| group | n | accuracy |
+|---|---|---|
+| difficulty=medium | 23 | 0.57 |
+| template=ask_g_add_row | 4 | 0.50 |
+| template=ask_g_cap_measure_total | 4 | 0.00 |
+| template=ask_g_remove_row | 6 | 0.67 |
+| template=ask_g_scale_all_rows | 4 | 0.50 |
+| template=ask_g_scale_column | 2 | 1.00 |
+| template=ask_g_set_column | 3 | 1.00 |
+API tokens: 150051 in / 1844 out; mean latency 3.51s
+
+wrote results/e2/all_examples/qwen3-14b/multiple_knapsack.partial
+done   results/e2/all_examples/qwen3-14b/multiple_knapsack.jsonl in 82s
+ollama: qwen3:14b ready (num_ctx=16384, think=off, json_mode=True, native context=40960)
+episodes: 40
+mean reward: 0.519
+accuracy: 0.475
+valid DSL: 0.625
+route correct: 0.625
+| group | n | accuracy |
+|---|---|---|
+| difficulty=medium | 40 | 0.47 |
+| template=ask_g_cap_measure_scope | 3 | 0.00 |
+| template=ask_g_cap_measure_total | 5 | 0.20 |
+| template=ask_g_floor_measure_scope | 1 | 1.00 |
+| template=ask_g_scale_all_rows | 6 | 0.17 |
+| template=ask_g_scale_column | 16 | 0.56 |
+| template=ask_g_set_column | 9 | 0.78 |
+API tokens: 472532 in / 5072 out; mean latency 5.24s
+
+wrote results/e2/all_examples/qwen3-14b/optimize_power_schedule.partial
+done   results/e2/all_examples/qwen3-14b/optimize_power_schedule.jsonl in 213s
+ollama: qwen3:14b ready (num_ctx=16384, think=off, json_mode=True, native context=40960)
+episodes: 31
+mean reward: 0.894
+accuracy: 0.839
+valid DSL: 0.935
+route correct: 0.839
+| group | n | accuracy |
+|---|---|---|
+| difficulty=medium | 31 | 0.84 |
+| template=ask_g_add_row | 6 | 1.00 |
+| template=ask_g_cap_measure_scope | 4 | 0.50 |
+| template=ask_g_cap_measure_total | 1 | 0.00 |
+| template=ask_g_floor_measure_scope | 4 | 1.00 |
+| template=ask_g_param | 3 | 1.00 |
+| template=ask_g_remove_row | 1 | 1.00 |
+| template=ask_g_scale_all_rows | 5 | 1.00 |
+| template=ask_g_scale_column | 4 | 0.75 |
+| template=ask_g_set_column | 3 | 0.67 |
+API tokens: 451314 in / 4568 out; mean latency 6.27s
+
+wrote results/e2/all_examples/qwen3-14b/power_generation_hydro.partial
+done   results/e2/all_examples/qwen3-14b/power_generation_hydro.jsonl in 198s
+ollama: qwen3:14b ready (num_ctx=16384, think=off, json_mode=True, native context=40960)
+episodes: 35
+mean reward: 0.293
+accuracy: 0.257
+valid DSL: 0.486
+route correct: 0.686
+| group | n | accuracy |
+|---|---|---|
+| difficulty=medium | 35 | 0.26 |
+| template=ask_g_cap_measure_scope | 3 | 0.00 |
+| template=ask_g_cap_measure_total | 3 | 0.00 |
+| template=ask_g_floor_measure_scope | 1 | 0.00 |
+| template=ask_g_remove_row | 3 | 0.00 |
+| template=ask_g_scale_all_rows | 7 | 0.71 |
+| template=ask_g_scale_column | 11 | 0.27 |
+| template=ask_g_set_column | 7 | 0.14 |
+API tokens: 378665 in / 3153 out; mean latency 3.80s
+
+wrote results/e2/all_examples/qwen3-14b/railway_dispatching.partial
+done   results/e2/all_examples/qwen3-14b/railway_dispatching.jsonl in 139s
+ollama: qwen3:14b ready (num_ctx=16384, think=off, json_mode=True, native context=40960)
+episodes: 13
+mean reward: 0.504
+accuracy: 0.462
+valid DSL: 0.538
+route correct: 0.385
+| group | n | accuracy |
+|---|---|---|
+| difficulty=medium | 13 | 0.46 |
+| template=ask_g_cap_measure_scope | 3 | 0.00 |
+| template=ask_g_floor_measure_scope | 2 | 1.00 |
+| template=ask_g_scale_all_rows | 2 | 0.00 |
+| template=ask_g_scale_column | 2 | 0.50 |
+| template=ask_g_set_column | 4 | 0.75 |
+API tokens: 146734 in / 1394 out; mean latency 5.52s
+
+wrote results/e2/all_examples/qwen3-14b/single_machine_scheduling.partial
+done   results/e2/all_examples/qwen3-14b/single_machine_scheduling.jsonl in 83s
+ollama: qwen3:14b ready (num_ctx=16384, think=off, json_mode=True, native context=40960)
+episodes: 31
+mean reward: 0.358
+accuracy: 0.323
+valid DSL: 0.548
+route correct: 0.677
+| group | n | accuracy |
+|---|---|---|
+| difficulty=medium | 31 | 0.32 |
+| template=ask_g_cap_measure_scope | 4 | 0.25 |
+| template=ask_g_cap_measure_total | 1 | 0.00 |
+| template=ask_g_floor_measure_scope | 4 | 0.00 |
+| template=ask_g_param | 5 | 0.40 |
+| template=ask_g_scale_all_rows | 6 | 0.33 |
+| template=ask_g_scale_column | 7 | 0.29 |
+| template=ask_g_set_column | 4 | 0.75 |
+API tokens: 436844 in / 3277 out; mean latency 4.87s
+
+wrote results/e2/all_examples/qwen3-14b/technician_routing_scheduling.partial
+done   results/e2/all_examples/qwen3-14b/technician_routing_scheduling.jsonl in 153s
+ollama: qwen3:14b ready (num_ctx=16384, think=off, json_mode=True, native context=40960)
+episodes: 21
+mean reward: 0.005
+accuracy: 0.000
+valid DSL: 0.048
+route correct: 0.238
+| group | n | accuracy |
+|---|---|---|
+| difficulty=medium | 21 | 0.00 |
+| template=ask_g_add_row | 1 | 0.00 |
+| template=ask_g_param | 5 | 0.00 |
+| template=ask_g_remove_row | 15 | 0.00 |
+API tokens: 138487 in / 1175 out; mean latency 2.72s
+
+wrote results/e2/all_examples/qwen3-14b/wedding_seating.partial
+done   results/e2/all_examples/qwen3-14b/wedding_seating.jsonl in 58s
+all done in 56.3 min
+ollama: qwen3:8b ready (num_ctx=16384, think=off, json_mode=True, native context=40960)
+episodes: 27
+mean reward: 0.385
+accuracy: 0.333
+valid DSL: 0.704
+route correct: 0.667
+| group | n | accuracy |
+|---|---|---|
+| difficulty=medium | 27 | 0.33 |
+| template=ask_g_cap_measure_scope | 3 | 1.00 |
+| template=ask_g_cap_measure_total | 3 | 0.00 |
+| template=ask_g_scale_all_rows | 3 | 0.00 |
+| template=ask_g_scale_column | 7 | 0.43 |
+| template=ask_g_set_column | 11 | 0.27 |
+API tokens: 345920 in / 6545 out; mean latency 6.29s
+
+wrote results/e2/default_examples/qwen3-8b/airline_planning.partial
+done   results/e2/default_examples/qwen3-8b/airline_planning.jsonl in 173s
+ollama: qwen3:8b ready (num_ctx=16384, think=off, json_mode=True, native context=40960)
+episodes: 35
+mean reward: 0.571
+accuracy: 0.514
+valid DSL: 0.771
+route correct: 0.629
+| group | n | accuracy |
+|---|---|---|
+| difficulty=medium | 35 | 0.51 |
+| template=ask_g_floor_measure_scope | 3 | 0.33 |
+| template=ask_g_scale_all_rows | 6 | 0.17 |
+| template=ask_g_scale_column | 15 | 0.67 |
+| template=ask_g_set_column | 11 | 0.55 |
+API tokens: 337205 in / 4407 out; mean latency 5.32s
+
+wrote results/e2/default_examples/qwen3-8b/assignment_with_constraints.partial
+done   results/e2/default_examples/qwen3-8b/assignment_with_constraints.jsonl in 2084s
+ollama: qwen3:8b ready (num_ctx=16384, think=off, json_mode=True, native context=40960)
+episodes: 23
+mean reward: 0.363
+accuracy: 0.304
+valid DSL: 0.739
+route correct: 0.348
+| group | n | accuracy |
+|---|---|---|
+| difficulty=medium | 23 | 0.30 |
+| template=ask_g_cap_measure_scope | 4 | 0.25 |
+| template=ask_g_cap_measure_total | 6 | 0.33 |
+| template=ask_g_floor_measure_scope | 1 | 0.00 |
+| template=ask_g_param | 3 | 0.00 |
+| template=ask_g_scale_all_rows | 3 | 0.33 |
+| template=ask_g_scale_column | 3 | 0.33 |
+| template=ask_g_set_column | 3 | 0.67 |
+API tokens: 179468 in / 3996 out; mean latency 4.38s
+
+wrote results/e2/default_examples/qwen3-8b/battery_scheduling.partial
+done   results/e2/default_examples/qwen3-8b/battery_scheduling.jsonl in 101s
+ollama: qwen3:8b ready (num_ctx=16384, think=off, json_mode=True, native context=40960)
+episodes: 34
+mean reward: 0.632
+accuracy: 0.559
+valid DSL: 0.912
+route correct: 0.412
+| group | n | accuracy |
+|---|---|---|
+| difficulty=medium | 34 | 0.56 |
+| template=ask_g_add_row | 5 | 0.40 |
+| template=ask_g_cap_measure_scope | 2 | 1.00 |
+| template=ask_g_remove_row | 6 | 0.83 |
+| template=ask_g_scale_all_rows | 2 | 1.00 |
+| template=ask_g_scale_column | 8 | 0.75 |
+| template=ask_g_set_column | 11 | 0.18 |
+API tokens: 195807 in / 3843 out; mean latency 2.85s
+
+wrote results/e2/default_examples/qwen3-8b/bin_packing.partial
+done   results/e2/default_examples/qwen3-8b/bin_packing.jsonl in 98s
+ollama: qwen3:8b ready (num_ctx=16384, think=off, json_mode=True, native context=40960)
+episodes: 22
+mean reward: 0.357
+accuracy: 0.273
+valid DSL: 1.000
+route correct: 0.318
+| group | n | accuracy |
+|---|---|---|
+| difficulty=medium | 22 | 0.27 |
+| template=ask_g_cap_measure_scope | 3 | 0.33 |
+| template=ask_g_cap_measure_total | 4 | 0.00 |
+| template=ask_g_floor_measure_scope | 4 | 0.00 |
+| template=ask_g_param | 2 | 0.00 |
+| template=ask_g_scale_all_rows | 3 | 0.00 |
+| template=ask_g_scale_column | 3 | 0.67 |
+| template=ask_g_set_column | 3 | 1.00 |
+API tokens: 204015 in / 2936 out; mean latency 4.33s
+
+wrote results/e2/default_examples/qwen3-8b/car_rental.partial
+done   results/e2/default_examples/qwen3-8b/car_rental.jsonl in 96s
+ollama: qwen3:8b ready (num_ctx=16384, think=off, json_mode=True, native context=40960)
+episodes: 22
+mean reward: 0.268
+accuracy: 0.182
+valid DSL: 0.909
+route correct: 0.091
+| group | n | accuracy |
+|---|---|---|
+| difficulty=medium | 22 | 0.18 |
+| template=ask_g_cap_measure_scope | 4 | 0.00 |
+| template=ask_g_cap_measure_total | 5 | 0.40 |
+| template=ask_g_floor_measure_scope | 3 | 0.00 |
+| template=ask_g_param | 3 | 0.00 |
+| template=ask_g_scale_all_rows | 5 | 0.40 |
+| template=ask_g_scale_column | 1 | 0.00 |
+| template=ask_g_set_column | 1 | 0.00 |
+API tokens: 188461 in / 2864 out; mean latency 4.01s
+
+wrote results/e2/default_examples/qwen3-8b/car_rental_2.partial
+done   results/e2/default_examples/qwen3-8b/car_rental_2.jsonl in 89s
+ollama: qwen3:8b ready (num_ctx=16384, think=off, json_mode=True, native context=40960)
+episodes: 25
+mean reward: 0.412
+accuracy: 0.360
+valid DSL: 0.760
+route correct: 0.560
+| group | n | accuracy |
+|---|---|---|
+| difficulty=medium | 25 | 0.36 |
+| template=ask_g_add_row | 3 | 0.00 |
+| template=ask_g_cap_measure_scope | 1 | 1.00 |
+| template=ask_g_cap_measure_total | 1 | 0.00 |
+| template=ask_g_param | 4 | 0.75 |
+| template=ask_g_remove_row | 3 | 0.00 |
+| template=ask_g_scale_all_rows | 2 | 0.50 |
+| template=ask_g_scale_column | 5 | 0.60 |
+| template=ask_g_set_column | 6 | 0.17 |
+API tokens: 177689 in / 2791 out; mean latency 3.11s
+
+wrote results/e2/default_examples/qwen3-8b/covid19_facility_location.partial
+done   results/e2/default_examples/qwen3-8b/covid19_facility_location.jsonl in 80s
+ollama: qwen3:8b ready (num_ctx=32768, think=off, json_mode=True, native context=40960)
+episodes: 20
+mean reward: 0.160
+accuracy: 0.100
+valid DSL: 0.700
+route correct: 0.250
+| group | n | accuracy |
+|---|---|---|
+| difficulty=medium | 20 | 0.10 |
+| template=ask_g_cap_measure_scope | 2 | 0.00 |
+| template=ask_g_cap_measure_total | 1 | 0.00 |
+| template=ask_g_floor_measure_scope | 4 | 0.00 |
+| template=ask_g_param | 2 | 0.50 |
+| template=ask_g_scale_all_rows | 4 | 0.00 |
+| template=ask_g_scale_column | 2 | 0.00 |
+| template=ask_g_set_column | 5 | 0.20 |
+API tokens: 398541 in / 2267 out; mean latency 5.15s
+
+wrote results/e2/default_examples/qwen3-8b/drone_network.partial
+done   results/e2/default_examples/qwen3-8b/drone_network.jsonl in 105s
+ollama: qwen3:8b ready (num_ctx=16384, think=off, json_mode=True, native context=40960)
+episodes: 22
+mean reward: 0.325
+accuracy: 0.273
+valid DSL: 0.864
+route correct: 0.818
+| group | n | accuracy |
+|---|---|---|
+| difficulty=medium | 22 | 0.27 |
+| template=ask_g_cap_measure_scope | 3 | 0.00 |
+| template=ask_g_cap_measure_total | 2 | 0.00 |
+| template=ask_g_floor_measure_scope | 5 | 0.00 |
+| template=ask_g_scale_all_rows | 3 | 0.00 |
+| template=ask_g_scale_column | 4 | 0.75 |
+| template=ask_g_set_column | 5 | 0.60 |
+API tokens: 189554 in / 2947 out; mean latency 3.89s
+
+wrote results/e2/default_examples/qwen3-8b/economic_planning.partial
+done   results/e2/default_examples/qwen3-8b/economic_planning.jsonl in 86s
+ollama: qwen3:8b ready (num_ctx=16384, think=off, json_mode=True, native context=40960)
+episodes: 21
+mean reward: 0.224
+accuracy: 0.190
+valid DSL: 0.619
+route correct: 0.905
+| group | n | accuracy |
+|---|---|---|
+| difficulty=medium | 21 | 0.19 |
+| template=ask_cap_each_month | 1 | 0.00 |
+| template=ask_cap_make_months | 1 | 0.00 |
+| template=ask_cap_store_month | 1 | 0.00 |
+| template=ask_cap_total_make | 2 | 0.00 |
+| template=ask_cap_total_store | 2 | 0.00 |
+| template=ask_cap_two_products_month | 2 | 0.00 |
+| template=ask_demand_scale | 3 | 0.33 |
+| template=ask_demand_set | 1 | 0.00 |
+| template=ask_demand_zero | 1 | 1.00 |
+| template=ask_install | 1 | 0.00 |
+| template=ask_margin_scale | 1 | 0.00 |
+| template=ask_margin_set | 1 | 1.00 |
+| template=ask_outage | 1 | 0.00 |
+| template=ask_outage_cancel | 1 | 1.00 |
+| template=ask_retire | 2 | 0.00 |
+API tokens: 217551 in / 2390 out; mean latency 3.65s
+
+wrote results/e2/default_examples/qwen3-8b/factory_planning.partial
+done   results/e2/default_examples/qwen3-8b/factory_planning.jsonl in 77s
+ollama: qwen3:8b ready (num_ctx=16384, think=off, json_mode=True, native context=40960)
+episodes: 25
+mean reward: 0.412
+accuracy: 0.360
+valid DSL: 0.760
+route correct: 0.720
+| group | n | accuracy |
+|---|---|---|
+| difficulty=medium | 25 | 0.36 |
+| template=ask_g_cap_measure_scope | 4 | 0.25 |
+| template=ask_g_cap_measure_total | 1 | 0.00 |
+| template=ask_g_floor_measure_scope | 1 | 1.00 |
+| template=ask_g_param | 6 | 0.33 |
+| template=ask_g_scale_all_rows | 4 | 0.50 |
+| template=ask_g_scale_column | 5 | 0.40 |
+| template=ask_g_set_column | 4 | 0.25 |
+API tokens: 266960 in / 3190 out; mean latency 3.45s
+
+wrote results/e2/default_examples/qwen3-8b/factory_planning_2.partial
+done   results/e2/default_examples/qwen3-8b/factory_planning_2.jsonl in 87s
+ollama: qwen3:8b ready (num_ctx=16384, think=off, json_mode=True, native context=40960)
+episodes: 30
+mean reward: 0.565
+accuracy: 0.500
+valid DSL: 0.833
+route correct: 0.467
+| group | n | accuracy |
+|---|---|---|
+| difficulty=medium | 30 | 0.50 |
+| template=ask_g_param | 6 | 0.17 |
+| template=ask_g_scale_all_rows | 6 | 0.50 |
+| template=ask_g_scale_column | 8 | 0.88 |
+| template=ask_g_set_column | 10 | 0.40 |
+API tokens: 209931 in / 4118 out; mean latency 3.55s
+
+wrote results/e2/default_examples/qwen3-8b/fantasy_basketball.partial
+done   results/e2/default_examples/qwen3-8b/fantasy_basketball.jsonl in 108s
+ollama: qwen3:8b ready (num_ctx=16384, think=off, json_mode=True, native context=40960)
+episodes: 27
+mean reward: 0.294
+accuracy: 0.222
+valid DSL: 0.815
+route correct: 0.296
+| group | n | accuracy |
+|---|---|---|
+| difficulty=medium | 27 | 0.22 |
+| template=ask_g_add_row | 1 | 0.00 |
+| template=ask_g_cap_measure_scope | 1 | 0.00 |
+| template=ask_g_cap_measure_total | 5 | 0.00 |
+| template=ask_g_floor_measure_scope | 5 | 0.00 |
+| template=ask_g_remove_row | 2 | 0.50 |
+| template=ask_g_scale_all_rows | 1 | 0.00 |
+| template=ask_g_scale_column | 6 | 0.50 |
+| template=ask_g_set_column | 6 | 0.33 |
+API tokens: 338588 in / 3372 out; mean latency 3.70s
+
+wrote results/e2/default_examples/qwen3-8b/farm_planning.partial
+done   results/e2/default_examples/qwen3-8b/farm_planning.jsonl in 101s
+ollama: qwen3:8b ready (num_ctx=16384, think=off, json_mode=True, native context=40960)
+episodes: 26
+mean reward: 0.406
+accuracy: 0.346
+valid DSL: 0.808
+route correct: 0.577
+| group | n | accuracy |
+|---|---|---|
+| difficulty=medium | 26 | 0.35 |
+| template=ask_g_cap_measure_scope | 3 | 0.67 |
+| template=ask_g_cap_measure_total | 3 | 0.33 |
+| template=ask_g_floor_measure_scope | 3 | 0.33 |
+| template=ask_g_param | 3 | 0.33 |
+| template=ask_g_scale_all_rows | 4 | 0.50 |
+| template=ask_g_scale_column | 5 | 0.00 |
+| template=ask_g_set_column | 5 | 0.40 |
+API tokens: 245218 in / 3954 out; mean latency 3.86s
+
+wrote results/e2/default_examples/qwen3-8b/food_manufacture.partial
+done   results/e2/default_examples/qwen3-8b/food_manufacture.jsonl in 101s
+ollama: qwen3:8b ready (num_ctx=16384, think=off, json_mode=True, native context=40960)
+episodes: 25
+mean reward: 0.574
+accuracy: 0.520
+valid DSL: 0.760
+route correct: 0.520
+| group | n | accuracy |
+|---|---|---|
+| difficulty=medium | 25 | 0.52 |
+| template=ask_g_cap_measure_scope | 1 | 0.00 |
+| template=ask_g_floor_measure_scope | 4 | 0.75 |
+| template=ask_g_param | 2 | 1.00 |
+| template=ask_g_remove_row | 2 | 0.50 |
+| template=ask_g_scale_all_rows | 4 | 0.75 |
+| template=ask_g_scale_column | 6 | 0.33 |
+| template=ask_g_set_column | 6 | 0.33 |
+API tokens: 465296 in / 4941 out; mean latency 5.88s
+
+wrote results/e2/default_examples/qwen3-8b/food_supply.partial
+done   results/e2/default_examples/qwen3-8b/food_supply.jsonl in 149s
+ollama: qwen3:8b ready (num_ctx=16384, think=off, json_mode=True, native context=40960)
+episodes: 24
+mean reward: 0.260
+accuracy: 0.208
+valid DSL: 0.833
+route correct: 0.708
+| group | n | accuracy |
+|---|---|---|
+| difficulty=medium | 24 | 0.21 |
+| template=ask_g_cap_measure_scope | 1 | 0.00 |
+| template=ask_g_cap_measure_total | 2 | 0.50 |
+| template=ask_g_floor_measure_scope | 4 | 0.25 |
+| template=ask_g_scale_all_rows | 6 | 0.33 |
+| template=ask_g_scale_column | 6 | 0.17 |
+| template=ask_g_set_column | 5 | 0.00 |
+API tokens: 179155 in / 2979 out; mean latency 2.90s
+
+wrote results/e2/default_examples/qwen3-8b/jobshop_ft06.partial
+done   results/e2/default_examples/qwen3-8b/jobshop_ft06.jsonl in 84s
+ollama: qwen3:8b ready (num_ctx=16384, think=off, json_mode=True, native context=40960)
+episodes: 36
+mean reward: 0.356
+accuracy: 0.278
+valid DSL: 0.833
+route correct: 0.139
+| group | n | accuracy |
+|---|---|---|
+| difficulty=medium | 36 | 0.28 |
+| template=ask_g_cap_measure_scope | 4 | 0.00 |
+| template=ask_g_cap_measure_total | 2 | 0.00 |
+| template=ask_g_floor_measure_scope | 3 | 0.67 |
+| template=ask_g_param | 5 | 0.00 |
+| template=ask_g_scale_all_rows | 6 | 0.50 |
+| template=ask_g_scale_column | 8 | 0.38 |
+| template=ask_g_set_column | 8 | 0.25 |
+API tokens: 245800 in / 4440 out; mean latency 3.52s
+
+wrote results/e2/default_examples/qwen3-8b/manpower_planning.partial
+done   results/e2/default_examples/qwen3-8b/manpower_planning.jsonl in 127s
+ollama: qwen3:8b ready (num_ctx=16384, think=off, json_mode=True, native context=40960)
+episodes: 20
+mean reward: 0.270
+accuracy: 0.200
+valid DSL: 0.850
+route correct: 0.400
+| group | n | accuracy |
+|---|---|---|
+| difficulty=medium | 20 | 0.20 |
+| template=ask_g_add_row | 2 | 0.00 |
+| template=ask_g_cap_measure_scope | 3 | 0.00 |
+| template=ask_g_cap_measure_total | 3 | 0.00 |
+| template=ask_g_floor_measure_scope | 1 | 0.00 |
+| template=ask_g_param | 2 | 0.00 |
+| template=ask_g_remove_row | 2 | 0.00 |
+| template=ask_g_scale_all_rows | 2 | 0.50 |
+| template=ask_g_scale_column | 3 | 0.67 |
+| template=ask_g_set_column | 2 | 0.50 |
+API tokens: 137588 in / 2467 out; mean latency 3.42s
+
+wrote results/e2/default_examples/qwen3-8b/mining.partial
+done   results/e2/default_examples/qwen3-8b/mining.jsonl in 70s
+ollama: qwen3:8b ready (num_ctx=16384, think=off, json_mode=True, native context=40960)
+episodes: 23
+mean reward: 0.743
+accuracy: 0.696
+valid DSL: 0.739
+route correct: 0.652
+| group | n | accuracy |
+|---|---|---|
+| difficulty=medium | 23 | 0.70 |
+| template=ask_g_add_row | 4 | 0.50 |
+| template=ask_g_cap_measure_total | 4 | 0.25 |
+| template=ask_g_remove_row | 6 | 0.83 |
+| template=ask_g_scale_all_rows | 4 | 0.75 |
+| template=ask_g_scale_column | 2 | 1.00 |
+| template=ask_g_set_column | 3 | 1.00 |
+API tokens: 136705 in / 2708 out; mean latency 3.14s
+
+wrote results/e2/default_examples/qwen3-8b/multiple_knapsack.partial
+done   results/e2/default_examples/qwen3-8b/multiple_knapsack.jsonl in 73s
+ollama: qwen3:8b ready (num_ctx=16384, think=off, json_mode=True, native context=40960)
+episodes: 40
+mean reward: 0.480
+accuracy: 0.425
+valid DSL: 0.725
+route correct: 0.450
+| group | n | accuracy |
+|---|---|---|
+| difficulty=medium | 40 | 0.42 |
+| template=ask_g_cap_measure_scope | 3 | 0.00 |
+| template=ask_g_cap_measure_total | 5 | 0.60 |
+| template=ask_g_floor_measure_scope | 1 | 0.00 |
+| template=ask_g_scale_all_rows | 6 | 0.50 |
+| template=ask_g_scale_column | 16 | 0.44 |
+| template=ask_g_set_column | 9 | 0.44 |
+API tokens: 328477 in / 4960 out; mean latency 4.05s
+
+wrote results/e2/default_examples/qwen3-8b/optimize_power_schedule.partial
+done   results/e2/default_examples/qwen3-8b/optimize_power_schedule.jsonl in 178s
+ollama: qwen3:8b ready (num_ctx=16384, think=off, json_mode=True, native context=40960)
+episodes: 31
+mean reward: 0.434
+accuracy: 0.387
+valid DSL: 0.548
+route correct: 0.548
+| group | n | accuracy |
+|---|---|---|
+| difficulty=medium | 31 | 0.39 |
+| template=ask_g_add_row | 6 | 0.00 |
+| template=ask_g_cap_measure_scope | 4 | 0.75 |
+| template=ask_g_cap_measure_total | 1 | 0.00 |
+| template=ask_g_floor_measure_scope | 4 | 0.75 |
+| template=ask_g_param | 3 | 0.67 |
+| template=ask_g_remove_row | 1 | 0.00 |
+| template=ask_g_scale_all_rows | 5 | 0.40 |
+| template=ask_g_scale_column | 4 | 0.50 |
+| template=ask_g_set_column | 3 | 0.00 |
+API tokens: 327457 in / 3400 out; mean latency 3.00s
+
+wrote results/e2/default_examples/qwen3-8b/power_generation_hydro.partial
+done   results/e2/default_examples/qwen3-8b/power_generation_hydro.jsonl in 95s
+ollama: qwen3:8b ready (num_ctx=16384, think=off, json_mode=True, native context=40960)
+episodes: 35
+mean reward: 0.484
+accuracy: 0.429
+valid DSL: 0.800
+route correct: 0.600
+| group | n | accuracy |
+|---|---|---|
+| difficulty=medium | 35 | 0.43 |
+| template=ask_g_cap_measure_scope | 3 | 0.67 |
+| template=ask_g_cap_measure_total | 3 | 0.00 |
+| template=ask_g_floor_measure_scope | 1 | 0.00 |
+| template=ask_g_remove_row | 3 | 0.33 |
+| template=ask_g_scale_all_rows | 7 | 0.14 |
+| template=ask_g_scale_column | 11 | 0.73 |
+| template=ask_g_set_column | 7 | 0.43 |
+API tokens: 240447 in / 4522 out; mean latency 3.07s
+
+wrote results/e2/default_examples/qwen3-8b/railway_dispatching.partial
+done   results/e2/default_examples/qwen3-8b/railway_dispatching.jsonl in 119s
+ollama: qwen3:8b ready (num_ctx=16384, think=off, json_mode=True, native context=40960)
+episodes: 13
+mean reward: 0.342
+accuracy: 0.308
+valid DSL: 0.462
+route correct: 0.385
+| group | n | accuracy |
+|---|---|---|
+| difficulty=medium | 13 | 0.31 |
+| template=ask_g_cap_measure_scope | 3 | 0.00 |
+| template=ask_g_floor_measure_scope | 2 | 0.00 |
+| template=ask_g_scale_all_rows | 2 | 0.00 |
+| template=ask_g_scale_column | 2 | 0.50 |
+| template=ask_g_set_column | 4 | 0.75 |
+API tokens: 129708 in / 2969 out; mean latency 5.87s
+
+wrote results/e2/default_examples/qwen3-8b/single_machine_scheduling.partial
+done   results/e2/default_examples/qwen3-8b/single_machine_scheduling.jsonl in 88s
+ollama: qwen3:8b ready (num_ctx=16384, think=off, json_mode=True, native context=40960)
+episodes: 31
+mean reward: 0.431
+accuracy: 0.355
+valid DSL: 0.806
+route correct: 0.194
+| group | n | accuracy |
+|---|---|---|
+| difficulty=medium | 31 | 0.35 |
+| template=ask_g_cap_measure_scope | 4 | 0.25 |
+| template=ask_g_cap_measure_total | 1 | 1.00 |
+| template=ask_g_floor_measure_scope | 4 | 0.00 |
+| template=ask_g_param | 5 | 1.00 |
+| template=ask_g_scale_all_rows | 6 | 0.17 |
+| template=ask_g_scale_column | 7 | 0.14 |
+| template=ask_g_set_column | 4 | 0.50 |
+API tokens: 226640 in / 3891 out; mean latency 3.32s
+
+wrote results/e2/default_examples/qwen3-8b/technician_routing_scheduling.partial
+done   results/e2/default_examples/qwen3-8b/technician_routing_scheduling.jsonl in 107s
+ollama: qwen3:8b ready (num_ctx=16384, think=off, json_mode=True, native context=40960)
+episodes: 21
+mean reward: 0.014
+accuracy: 0.000
+valid DSL: 0.238
+route correct: 0.190
+| group | n | accuracy |
+|---|---|---|
+| difficulty=medium | 21 | 0.00 |
+| template=ask_g_add_row | 1 | 0.00 |
+| template=ask_g_param | 5 | 0.00 |
+| template=ask_g_remove_row | 15 | 0.00 |
+API tokens: 92156 in / 1898 out; mean latency 1.93s
+
+wrote results/e2/default_examples/qwen3-8b/wedding_seating.partial
+done   results/e2/default_examples/qwen3-8b/wedding_seating.jsonl in 85s
+all done in 76.0 min
+E2_QWEN_DONE

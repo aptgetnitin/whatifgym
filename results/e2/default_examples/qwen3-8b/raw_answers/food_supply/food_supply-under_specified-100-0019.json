@@ -1,0 +1,17 @@
+{
+ "version": "0.1",
+ "base_model": "food_supply",
+ "data_changes": [
+  {
+   "op": "set",
+   "table": "arcs",
+   "column": "transport_cost",
+   "where": {
+    "from_city": "Idleb",
+    "to_city": "Hama"
+   },
+   "value": "new_value"
+  }
+ ],
+ "note": "The transport cost per unit for the link from Idleb to Hama is updated to a new value."
+}

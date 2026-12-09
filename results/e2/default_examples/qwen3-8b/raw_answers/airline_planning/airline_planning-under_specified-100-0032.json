@@ -1,0 +1,16 @@
+{
+ "version": "0.1",
+ "base_model": "airline_planning",
+ "data_changes": [
+  {
+   "op": "shift",
+   "table": "flights",
+   "column": "arrival",
+   "where": {
+    "flight": 3103
+   },
+   "delta": 60
+  }
+ ],
+ "note": "The arrival time for flight 3103 is shifted by 60 minutes."
+}

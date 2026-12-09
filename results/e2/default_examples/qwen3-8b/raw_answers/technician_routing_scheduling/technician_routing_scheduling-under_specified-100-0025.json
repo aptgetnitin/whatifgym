@@ -1,0 +1,17 @@
+{
+ "version": "0.1",
+ "base_model": "technician_routing_scheduling",
+ "data_changes": [
+  {
+   "op": "set",
+   "table": "skills",
+   "column": "qualified",
+   "where": {
+    "technician": "Doris",
+    "job_type": "Repair - Critical"
+   },
+   "value": 0
+  }
+ ],
+ "note": "The qualified flag for technician Doris, job type Repair - Critical is set to 0."
+}

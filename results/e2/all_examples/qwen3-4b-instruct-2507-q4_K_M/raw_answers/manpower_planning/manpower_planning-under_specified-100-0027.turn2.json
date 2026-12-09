@@ -1,0 +1,1 @@
+{"version": "0.1", "base_model": "manpower_planning", "data_changes": [{"op": "set_param", "name": "costs.redundancy_cost", "value": 3000}], "note": "The overmanning cost per worker for semi_skilled is set to 3000, affecting only the total_cost KPI as per the model schema; the redundancy objective remains unchanged."}

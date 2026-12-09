@@ -1,0 +1,17 @@
+{
+ "version": "0.1",
+ "base_model": "economic_planning",
+ "data_changes": [
+  {
+   "op": "set",
+   "table": "input_output",
+   "column": "input_per_unit_output",
+   "where": {
+    "supplier": "transport",
+    "user": "transport"
+   },
+   "value": 1
+  }
+ ],
+ "note": "The input per unit of output for supplying industry transport, using industry transport is set to 1."
+}

@@ -1,0 +1,5 @@
+{
+  "version": "0.1",
+  "base_model": "food_supply",
+  "ask": "By what percentage do local prices change, and for which suppliers and foods?"
+}

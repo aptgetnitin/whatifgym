@@ -1,0 +1,16 @@
+{
+ "version": "0.1",
+ "base_model": "fantasy_basketball",
+ "data_changes": [
+  {
+   "op": "scale",
+   "table": "players",
+   "column": "predicted_points",
+   "where": {
+    "player": "John Wall"
+   },
+   "factor": 0.9
+  }
+ ],
+ "note": "The predicted fantasy points of John Wall is reduced by 10%."
+}

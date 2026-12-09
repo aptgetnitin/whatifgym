@@ -1,0 +1,12 @@
+{
+  "version": "0.1",
+  "base_model": "power_generation_hydro",
+  "data_changes": [
+    {
+      "op": "scale_param",
+      "name": "reserve_margin",
+      "factor": 0.75
+    }
+  ],
+  "note": "Testing effect of reducing reserve margin by 25 %."
+}

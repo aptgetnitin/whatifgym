@@ -1,0 +1,1 @@
+{"version":"0.1","base_model":"railway_dispatching","data_changes":[{"op":"set","table":"trains","column":"ready_time","where":{"train":["A","B","C","D","E","F"]},"value":0}],"objective":[{"sense":"min","measure":"original"}],"note":"Setting ready_time to 0 for all trains to ensure the minimum arrival time at destination is calculated."}

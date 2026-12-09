@@ -1,0 +1,17 @@
+{
+ "version": "0.1",
+ "base_model": "factory_planning_2",
+ "data_changes": [
+  {
+   "op": "set",
+   "table": "process_hours",
+   "column": "hours_per_unit",
+   "where": {
+    "machine": "grinder",
+    "product": "Prod7"
+   },
+   "value": 0.6
+  }
+ ],
+ "note": "The question refers to a change in the hours_per_unit for the grinder and Prod7, which is captured by setting the value in the process_hours table."
+}

@@ -1,0 +1,1 @@
+{"version":"0.1","base_model":"food_supply","rules":[{"measure":"ration","sense":">=","value":6.1}],"note":"Floor on ration per person (units of 100 g a day)."}

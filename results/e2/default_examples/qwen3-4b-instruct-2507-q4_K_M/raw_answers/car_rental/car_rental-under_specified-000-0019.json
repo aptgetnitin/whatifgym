@@ -1,0 +1,1 @@
+{"version":"0.1","base_model":"car_rental","rules":[{"name":"price_other_depot_2_day","measure":"rentals","scope":{"rental_days":[2]},"sense":"==","value":110}]}

@@ -1,0 +1,1 @@
+{"version":"0.1","base_model":"fantasy_basketball","data_changes":[{"op":"set","table":"players","column":"salary","where":{"player":"Cedi Osman"},"value":0}],"note":"The salary for Cedi Osman is set to 0 as a placeholder; the actual new salary should be specified by the planner."}

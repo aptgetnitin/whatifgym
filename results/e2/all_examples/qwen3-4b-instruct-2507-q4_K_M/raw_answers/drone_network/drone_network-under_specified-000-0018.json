@@ -1,0 +1,1 @@
+{"version": "0.1", "base_model": "drone_network", "ask": "Which row in the cardiac-arrest incident locations table has the different observed cardiac arrests, and by how much?"}

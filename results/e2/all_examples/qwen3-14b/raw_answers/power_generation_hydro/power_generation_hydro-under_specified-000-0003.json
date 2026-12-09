@@ -1,0 +1,5 @@
+{
+  "version": "0.1",
+  "base_model": "power_generation_hydro",
+  "ask": "What is the type, number of units, and characteristics (minimum and maximum output, cost per hour, cost per MWh above minimum, and start-up cost) of the new generator type?"
+}

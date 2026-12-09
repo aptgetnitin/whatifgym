@@ -1,0 +1,16 @@
+{
+ "version": "0.1",
+ "base_model": "assignment_with_constraints",
+ "data_changes": [
+  {
+   "op": "scale",
+   "table": "workers",
+   "column": "size_capacity",
+   "where": {
+    "worker": "worker_8"
+   },
+   "factor": 0.7
+  }
+ ],
+ "note": "The size capacity of worker_8 is reduced by 30%."
+}

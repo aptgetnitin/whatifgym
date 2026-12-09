@@ -1,0 +1,1 @@
+{"version": "0.1", "base_model": "manpower_planning", "ask": "What is the overmanning cost per worker for skill level semi_skilled in the original model, and how does changing it affect the total cost and redundancy objective?"}

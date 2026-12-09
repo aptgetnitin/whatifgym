@@ -1,0 +1,13 @@
+{
+  "version": "0.1",
+  "base_model": "jobshop_ft06",
+  "data_changes": [
+    {
+      "op": "scale",
+      "table": "jobs",
+      "column": "release_time",
+      "factor": 0.8
+    }
+  ],
+  "note": "Scale all job release times by 0.8"
+}

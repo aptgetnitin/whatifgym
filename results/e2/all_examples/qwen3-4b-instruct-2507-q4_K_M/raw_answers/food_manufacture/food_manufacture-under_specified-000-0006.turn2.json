@@ -1,0 +1,1 @@
+{"version":"0.1","base_model":"food_manufacture","rules":[{"name":"buy_cap_veg2","measure":"buy","scope":{"oil":["VEG2"],"month":["Jan","Feb","Mar","Apr","May","Jun"]},"sense":"<=","value":500}]}

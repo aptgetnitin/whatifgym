@@ -1,0 +1,16 @@
+{
+ "version": "0.1",
+ "base_model": "technician_routing_scheduling",
+ "data_changes": [
+  {
+   "op": "scale",
+   "table": "job_types",
+   "column": "priority",
+   "where": {
+    "job_type": "Repair - Important"
+   },
+   "factor": 1
+  }
+ ],
+ "note": "The question asks for a change in the priority of the job type 'Repair - Important', which is achieved by scaling the priority column for that job type."
+}

@@ -1,0 +1,12 @@
+{
+  "version": "0.1",
+  "base_model": "food_supply",
+  "data_changes": [
+    {
+      "op": "set_param",
+      "name": "max_purchase",
+      "value": 20000
+    }
+  ],
+  "note": "Setting the upper limit on food bought to 20,000 units of 100 g per day."
+}

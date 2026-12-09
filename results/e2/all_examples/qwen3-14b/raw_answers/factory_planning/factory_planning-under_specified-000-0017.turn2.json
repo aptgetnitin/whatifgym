@@ -1,0 +1,26 @@
+{
+  "version": "0.1",
+  "base_model": "factory_planning",
+  "rules": [
+    {
+      "name": "upper_limit_prod4_jun",
+      "measure": "make",
+      "scope": {
+        "product": "Prod4",
+        "month": "Jun"
+      },
+      "sense": "<=",
+      "value": 100
+    },
+    {
+      "name": "upper_limit_prod6_jun",
+      "measure": "make",
+      "scope": {
+        "product": "Prod6",
+        "month": "Jun"
+      },
+      "sense": "<=",
+      "value": 100
+    }
+  ]
+}

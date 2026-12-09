@@ -1,0 +1,1 @@
+{"version":"0.1","base_model":"assignment_with_constraints","fixed_decisions":[{"measure":"team","scope":{"team":"team_5_7"},"value":1}],"note":"Selecting team_5_7 forces workers 5 and 7 to work and workers 4 and 6 to be idle, restricting assignments to that team."}

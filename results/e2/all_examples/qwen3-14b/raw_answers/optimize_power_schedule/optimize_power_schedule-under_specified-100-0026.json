@@ -1,0 +1,20 @@
+{
+  "version": "0.1",
+  "base_model": "optimize_power_schedule",
+  "rules": [
+    {
+      "name": "start_ups_cap",
+      "measure": "start",
+      "scope": {
+        "plant": {
+          "all": true
+        },
+        "hour": {
+          "all": true
+        }
+      },
+      "sense": "<=",
+      "value": 200
+    }
+  ]
+}

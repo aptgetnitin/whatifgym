@@ -1,0 +1,1 @@
+{"version":"0.1","base_model":"technician_routing_scheduling","rules":[{"name":"service_start_floor","measure":"start_time","scope":{"location":"*"},"sense":">=","value":54}]}

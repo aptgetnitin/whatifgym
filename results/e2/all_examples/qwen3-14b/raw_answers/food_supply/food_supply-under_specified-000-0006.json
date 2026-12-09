@@ -1,0 +1,5 @@
+{
+ "version": "0.1",
+ "base_model": "food_supply",
+ "ask": "By what percentage does the international price for Dried skim milk (enriched) (DSM) change?"
+}

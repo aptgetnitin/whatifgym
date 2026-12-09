@@ -1,0 +1,12 @@
+{
+  "version": "0.1",
+  "base_model": "power_generation_hydro",
+  "data_changes": [
+    {
+      "op": "set_param",
+      "name": "cost_per_hour",
+      "value": 2.5
+    }
+  ],
+  "note": "The hourly running cost per unit for all thermal types is set to 2.5."
+}

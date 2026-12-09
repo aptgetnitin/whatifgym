@@ -1,0 +1,19 @@
+{
+  "version": "0.1",
+  "base_model": "food_manufacture",
+  "rules": [
+    {
+      "name": "refining_capacity_limit_apr",
+      "measure": "consume",
+      "scope": {
+        "month": "Apr",
+        "category": [
+          "veg",
+          "nonveg"
+        ]
+      },
+      "sense": "<=",
+      "value": 0
+    }
+  ]
+}

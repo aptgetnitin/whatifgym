@@ -1,0 +1,14 @@
+{
+  "version": "0.1",
+  "base_model": "airline_planning",
+  "data_changes": [
+    {
+      "op": "scale",
+      "table": "flights",
+      "column": "passengers",
+      "where": {},
+      "factor": 0.75
+    }
+  ],
+  "note": "Scaling the passengers column in the flights table by 0.75 across all rows."
+}

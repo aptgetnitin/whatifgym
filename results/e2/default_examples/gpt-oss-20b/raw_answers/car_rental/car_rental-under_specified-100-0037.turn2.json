@@ -1,0 +1,1 @@
+{"version":"0.1","base_model":"car_rental","data_changes":[{"op":"set","table":"transfer_costs","column":"cost","where":{"from_depot":"Manchester","to_depot":"Plymouth"},"value":26}],"note":"Set transfer cost from Manchester to Plymouth to 26."}

@@ -1,0 +1,1 @@
+{"version":"0.1","base_model":"drone_network","rules":[{"name":"min_incidents_per_base","measure":"assign","scope":{"base":"base"},"sense":">=","value":1,"relative_to":{"measure":"incidents","scope":{"location":"location"}}}]}

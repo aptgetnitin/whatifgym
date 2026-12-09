@@ -1,0 +1,12 @@
+{
+ "version": "0.1",
+ "base_model": "manpower_planning",
+ "data_changes": [
+  {
+   "op": "set_param",
+   "name": "max_overmanned",
+   "value": 250
+  }
+ ],
+ "note": "The question is about the impact of changing the overmanning cost per worker for semi_skilled workers, which is not directly addressed by the provided data changes. The overmanning cost is part of the costs table, not the params table."
+}
