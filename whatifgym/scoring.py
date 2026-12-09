@@ -109,13 +109,13 @@ class Score:
 
 def score_episode(reference: dict[str, Any], candidate: dict[str, Any] | None, *, valid_dsl: bool,
                   asked: bool, ask_needed: bool, kpi_keys: list[str] | None = None,
-                  ask_policy: str = "required") -> Score:
+                  ask_policy: str = "required", ask_cost: float = ASK_COST) -> Score:
     """Score one finished episode.
 
     ``candidate`` is the oracle's result for the agent's final scenario (None when the agent never submitted one
     or its scenario was invalid). ``asked`` = the agent used its clarifying question; ``ask_needed`` = the task
     was under-specified and required one. ``ask_policy``: ``"required"`` (the published rules) or ``"cost"``
-    (a flat ``ASK_COST`` per question, no zero for not asking).
+    (a flat ``ask_cost`` per question, default ``ASK_COST``, no zero for not asking).
     """
     if ask_policy not in ASK_POLICIES:
         raise ValueError(f"unknown ask_policy {ask_policy!r}; use one of {ASK_POLICIES}")
@@ -126,7 +126,7 @@ def score_episode(reference: dict[str, Any], candidate: dict[str, Any] | None, *
                      route_correct=False, comparison=comparison, notes="needed clarification not asked")
     reward = (1.0 if correct else 0.0) + (VALID_DSL_BONUS if valid_dsl else 0.0)
     if asked and ask_policy == "cost":
-        reward -= ASK_COST
+        reward -= ask_cost
     elif asked and not ask_needed:
         reward -= UNNEEDED_ASK_PENALTY
     reward = max(0.0, round(reward, 6))

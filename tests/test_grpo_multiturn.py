@@ -1,4 +1,5 @@
 """The GPU-free parts of training/grpo_multiturn.py: rows, turn-2 prompts, reward routing, the mix, held-out exclusion."""
+import dataclasses
 import json
 import random
 import sys
@@ -16,7 +17,7 @@ sys.modules.setdefault("vllm", types.SimpleNamespace(SamplingParams=lambda **k: 
 import grpo_multiturn as g  # noqa: E402
 from run_baseline import build_prompt  # noqa: E402
 from whatifgym.env import WhatIfEnv, planner_reply  # noqa: E402
-from whatifgym.tasks import load_tasks  # noqa: E402
+from whatifgym.tasks import load_tasks, save_tasks  # noqa: E402
 
 FAST_MODEL = "factory_planning"   # a small LP: every solve below takes milliseconds
 
@@ -188,3 +189,70 @@ def test_smoke_and_default_arguments():
     assert (a.max_steps, a.rows, a.eval_every, a.lr, a.num_generations, a.grad_accum) == (160, 1280, 20, 5e-6, 4, 8)
     s = g.parse_args(["--smoke"])
     assert (s.max_steps, s.rows, s.eval_limit, s.eval_every) == (5, 20, 20, 2)
+
+
+# ------------------------------------------------------------------ E3 options: ask cost, extra twins, SFT start
+def test_new_flags_defaults_and_values(tmp_path):
+    a = g.parse_args([])
+    assert (a.ask_cost, a.extra_twins, a.sft_ask_epochs, a.sft_lr, a.sft_limit) == (0.05, [], 0, 1e-4, None)
+    f = tmp_path / "twins.jsonl"
+    f.write_text("", encoding="utf-8")
+    b = g.parse_args(["--ask-cost", "0.2", "--sft-ask-epochs", "3", "--sft-lr", "2e-4", "--extra-twins", str(f)])
+    assert (b.ask_cost, b.extra_twins, b.sft_ask_epochs, b.sft_lr) == (0.2, [str(f)], 3, 2e-4)
+    assert g.parse_args(["--smoke", "--sft-ask-epochs", "1"]).sft_limit == 20
+    for bad in (["--ask-cost", "1.5"], ["--extra-twins", str(tmp_path / "missing.jsonl")]):
+        with pytest.raises(SystemExit):
+            g.parse_args(bad)
+
+
+def test_play_charges_the_given_ask_cost():
+    task = ask_relevant_task()
+    gold = json.dumps(task.scenario)
+    assert g.play(task, "How much?", gold, ask_cost=0.2)["reward"] == pytest.approx(0.9)
+    assert g.play(task, None, gold, ask_cost=0.2)["reward"] == pytest.approx(1.1)
+    assert g.play(task, "How much?", gold)["reward"] == pytest.approx(1.05)
+
+
+def test_extra_twins_are_labelled_twins_and_respect_the_held_out_split(tmp_path):
+    tasks, label = vague()
+    holdout = set(g.HELDOUT_MODELS)
+    labelled = {t.id for t in tasks}
+    base = next(t for t in load_tasks(g.TWINS_FILE) if t.model not in holdout and t.split == "train")
+    held = next(t for t in load_tasks(g.TWINS_FILE) if t.model in holdout)
+    extra = [dataclasses.replace(base, id=base.id + "-x1"), dataclasses.replace(base, id=base.id + "-x2", split="test"),
+             dataclasses.replace(held, id=held.id + "-x3")]
+    f = tmp_path / "twins.jsonl"
+    save_tasks(extra, f)
+
+    more, more_label = g.load_vague(extra_twins=[f])
+    assert {t.id for t in more} == labelled | {t.id for t in extra}
+    assert all(more_label[t.id] == "twin" for t in extra)
+    train = {t.id for t in g.vague_pools(more, more_label, holdout, train=True)["twin"]}
+    test = {t.id for t in g.vague_pools(more, more_label, holdout, train=False)["twin"]}
+    assert base.id + "-x1" in train and base.id + "-x2" not in train | test   # training models: train split only
+    assert held.id + "-x3" in test and held.id + "-x3" not in train            # held-out models: evaluation only
+    assert len(g.load_vague(extra_twins=[f, f])[0]) == len(more)               # a task listed twice counts once
+
+    with pytest.raises(SystemExit, match="not found"):
+        g.load_vague(extra_twins=[tmp_path / "missing.jsonl"])
+    empty = tmp_path / "empty.jsonl"
+    empty.write_text("", encoding="utf-8")
+    with pytest.raises(SystemExit, match="empty"):
+        g.load_extra_twins([empty])
+
+
+def test_sft_ask_rows_are_b1_pool_plus_asking_demonstrations(tmp_path):
+    class Tok:
+        def apply_chat_template(self, m, tokenize=True, add_generation_prompt=True):
+            return [0] * 10
+
+    rates = json.loads(g.CLEAR_PASS_RATES.read_text(encoding="utf-8"))
+    args = g.parse_args(["--seed", "1"])
+    rows = g.sft_ask_rows(args, Tok())
+    asks = [r for r in rows if r["family"] == "under_specified"]
+    pool = [r for r in rows if r["family"] != "under_specified"]
+    assert pool and asks and all(0.1 <= rates[r["task_id"]] <= 0.9 for r in pool)
+    assert all(r["model"] not in set(g.HELDOUT_MODELS) for r in rows)
+    assert any(json.loads(r["gold"]).keys() == {"ask"} for r in asks)
+    smoke = g.sft_ask_rows(g.parse_args(["--smoke", "--seed", "1"]), Tok())
+    assert len(smoke) == 20 and all(r in rows for r in smoke)

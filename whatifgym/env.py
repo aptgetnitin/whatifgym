@@ -9,7 +9,8 @@ Actions:
 A bare scenario dict (optionally with an `ask` key) is accepted as an action too.
 The episode also ends after ``max_turns`` actions without a scenario (reward 0).
 
-Options: ``ask_policy`` is passed to the scorer ("required", the published rules, or "cost"); with
+Options: ``ask_policy`` is passed to the scorer ("required", the published rules, or "cost", charging ``ask_cost``
+per question); with
 ``question_sensitive=True`` the simulated planner answers only what the question asks for (``planner_reply``)
 instead of giving the full precise statement to any question.
 """
@@ -23,7 +24,7 @@ from typing import Any
 from .dsl import SCHEMA, validate_scenario
 from .oracle import solve_scenario
 from .registry import get_model
-from .scoring import ASK_POLICIES, score_episode
+from .scoring import ASK_COST, ASK_POLICIES, score_episode
 from .tasks import Task
 
 EXAMPLES_DIR = Path(__file__).parent / "dsl" / "examples"
@@ -52,12 +53,15 @@ def worked_examples() -> list[dict[str, Any]]:
 
 class WhatIfEnv:
     def __init__(self, tasks: list[Task], solver: str = "highs", max_turns: int = 3, time_limit: float | None = 60.0,
-                 ask_policy: str = "required", question_sensitive: bool = False):
+                 ask_policy: str = "required", question_sensitive: bool = False, ask_cost: float = ASK_COST):
         if not tasks:
             raise ValueError("no tasks")
         if ask_policy not in ASK_POLICIES:
             raise ValueError(f"unknown ask_policy {ask_policy!r}; use one of {ASK_POLICIES}")
+        if isinstance(ask_cost, bool) or not isinstance(ask_cost, (int, float)) or not 0.0 <= ask_cost <= 1.0:
+            raise ValueError(f"ask_cost must be a number in [0, 1], got {ask_cost!r}")
         self.ask_policy = ask_policy
+        self.ask_cost = float(ask_cost)
         self.question_sensitive = question_sensitive
         self.tasks = tasks
         self.solver = solver
@@ -176,7 +180,7 @@ class WhatIfEnv:
         assert self.task is not None
         score = score_episode(self.task.reference, candidate, valid_dsl=valid_dsl, asked=self.asked,
                               ask_needed=self.task.ask_needed, kpi_keys=self.task.kpi_keys,
-                              ask_policy=self.ask_policy)
+                              ask_policy=self.ask_policy, ask_cost=self.ask_cost)
         info["score"] = score.to_dict()
         info["reference"] = {k: self.task.reference.get(k) for k in ("status", "objective", "kpis")}
         self.done = True

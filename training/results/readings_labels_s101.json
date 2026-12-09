@@ -1,0 +1,2489 @@
+{
+ "current": [],
+ "extra_twins": [
+  {
+   "id": "battery_scheduling-under_specified-101-0001",
+   "model": "battery_scheduling",
+   "source_template": "g_set_column",
+   "label": "twin",
+   "tried": 12,
+   "valid": 12,
+   "matching": 12,
+   "robust": null
+  },
+  {
+   "id": "battery_scheduling-under_specified-101-0040",
+   "model": "battery_scheduling",
+   "source_template": "g_scale_column",
+   "label": "twin",
+   "tried": 6,
+   "valid": 6,
+   "matching": 6,
+   "robust": null
+  },
+  {
+   "id": "battery_scheduling-under_specified-101-0052",
+   "model": "battery_scheduling",
+   "source_template": "g_scale_column",
+   "label": "twin",
+   "tried": 6,
+   "valid": 6,
+   "matching": 6,
+   "robust": null
+  },
+  {
+   "id": "battery_scheduling-under_specified-101-0058",
+   "model": "battery_scheduling",
+   "source_template": "g_scale_column",
+   "label": "twin",
+   "tried": 6,
+   "valid": 6,
+   "matching": 6,
+   "robust": null
+  },
+  {
+   "id": "battery_scheduling-under_specified-101-0061",
+   "model": "battery_scheduling",
+   "source_template": "g_cap_measure_scope",
+   "label": "twin",
+   "tried": 12,
+   "valid": 12,
+   "matching": 12,
+   "robust": null
+  },
+  {
+   "id": "battery_scheduling-under_specified-101-0063",
+   "model": "battery_scheduling",
+   "source_template": "g_scale_column",
+   "label": "twin",
+   "tried": 6,
+   "valid": 6,
+   "matching": 6,
+   "robust": null
+  },
+  {
+   "id": "battery_scheduling-under_specified-101-0072",
+   "model": "battery_scheduling",
+   "source_template": "g_scale_column",
+   "label": "twin",
+   "tried": 6,
+   "valid": 6,
+   "matching": 6,
+   "robust": null
+  },
+  {
+   "id": "battery_scheduling-under_specified-101-0074",
+   "model": "battery_scheduling",
+   "source_template": "g_set_column",
+   "label": "twin",
+   "tried": 12,
+   "valid": 12,
+   "matching": 12,
+   "robust": null
+  },
+  {
+   "id": "battery_scheduling-under_specified-101-0090",
+   "model": "battery_scheduling",
+   "source_template": "g_scale_column",
+   "label": "twin",
+   "tried": 12,
+   "valid": 12,
+   "matching": 12,
+   "robust": null
+  },
+  {
+   "id": "battery_scheduling-under_specified-101-0100",
+   "model": "battery_scheduling",
+   "source_template": "g_set_column",
+   "label": "twin",
+   "tried": 6,
+   "valid": 6,
+   "matching": 6,
+   "robust": null
+  },
+  {
+   "id": "battery_scheduling-under_specified-101-0109",
+   "model": "battery_scheduling",
+   "source_template": "g_set_column",
+   "label": "twin",
+   "tried": 6,
+   "valid": 6,
+   "matching": 6,
+   "robust": null
+  },
+  {
+   "id": "battery_scheduling-under_specified-101-0127",
+   "model": "battery_scheduling",
+   "source_template": "g_scale_column",
+   "label": "twin",
+   "tried": 6,
+   "valid": 6,
+   "matching": 6,
+   "robust": null
+  },
+  {
+   "id": "battery_scheduling-under_specified-101-0137",
+   "model": "battery_scheduling",
+   "source_template": "g_scale_column",
+   "label": "twin",
+   "tried": 12,
+   "valid": 12,
+   "matching": 12,
+   "robust": null
+  },
+  {
+   "id": "battery_scheduling-under_specified-101-0140",
+   "model": "battery_scheduling",
+   "source_template": "g_scale_column",
+   "label": "twin",
+   "tried": 12,
+   "valid": 12,
+   "matching": 12,
+   "robust": null
+  },
+  {
+   "id": "battery_scheduling-under_specified-101-0182",
+   "model": "battery_scheduling",
+   "source_template": "g_scale_column",
+   "label": "twin",
+   "tried": 6,
+   "valid": 6,
+   "matching": 6,
+   "robust": null
+  },
+  {
+   "id": "battery_scheduling-under_specified-101-0188",
+   "model": "battery_scheduling",
+   "source_template": "g_scale_column",
+   "label": "twin",
+   "tried": 6,
+   "valid": 6,
+   "matching": 6,
+   "robust": null
+  },
+  {
+   "id": "battery_scheduling-under_specified-101-0189",
+   "model": "battery_scheduling",
+   "source_template": "g_scale_column",
+   "label": "twin",
+   "tried": 6,
+   "valid": 6,
+   "matching": 6,
+   "robust": null
+  },
+  {
+   "id": "battery_scheduling-under_specified-101-0193",
+   "model": "battery_scheduling",
+   "source_template": "g_scale_column",
+   "label": "twin",
+   "tried": 6,
+   "valid": 6,
+   "matching": 6,
+   "robust": null
+  },
+  {
+   "id": "bin_packing-under_specified-101-0001",
+   "model": "bin_packing",
+   "source_template": "g_add_row",
+   "label": "twin",
+   "tried": 6,
+   "valid": 6,
+   "matching": 6,
+   "robust": null
+  },
+  {
+   "id": "bin_packing-under_specified-101-0004",
+   "model": "bin_packing",
+   "source_template": "g_cap_measure_scope",
+   "label": "twin",
+   "tried": 12,
+   "valid": 12,
+   "matching": 12,
+   "robust": null
+  },
+  {
+   "id": "bin_packing-under_specified-101-0006",
+   "model": "bin_packing",
+   "source_template": "g_add_row",
+   "label": "twin",
+   "tried": 6,
+   "valid": 6,
+   "matching": 6,
+   "robust": null
+  },
+  {
+   "id": "bin_packing-under_specified-101-0012",
+   "model": "bin_packing",
+   "source_template": "g_scale_column",
+   "label": "twin",
+   "tried": 6,
+   "valid": 6,
+   "matching": 6,
+   "robust": null
+  },
+  {
+   "id": "bin_packing-under_specified-101-0014",
+   "model": "bin_packing",
+   "source_template": "g_cap_measure_scope",
+   "label": "twin",
+   "tried": 12,
+   "valid": 12,
+   "matching": 12,
+   "robust": null
+  },
+  {
+   "id": "bin_packing-under_specified-101-0015",
+   "model": "bin_packing",
+   "source_template": "g_cap_measure_scope",
+   "label": "twin",
+   "tried": 11,
+   "valid": 11,
+   "matching": 11,
+   "robust": null
+  },
+  {
+   "id": "bin_packing-under_specified-101-0022",
+   "model": "bin_packing",
+   "source_template": "g_remove_row",
+   "label": "twin",
+   "tried": 10,
+   "valid": 10,
+   "matching": 10,
+   "robust": null
+  },
+  {
+   "id": "bin_packing-under_specified-101-0026",
+   "model": "bin_packing",
+   "source_template": "g_remove_row",
+   "label": "twin",
+   "tried": 10,
+   "valid": 10,
+   "matching": 10,
+   "robust": null
+  },
+  {
+   "id": "bin_packing-under_specified-101-0027",
+   "model": "bin_packing",
+   "source_template": "g_scale_column",
+   "label": "twin",
+   "tried": 12,
+   "valid": 12,
+   "matching": 12,
+   "robust": null
+  },
+  {
+   "id": "bin_packing-under_specified-101-0031",
+   "model": "bin_packing",
+   "source_template": "g_remove_row",
+   "label": "twin",
+   "tried": 10,
+   "valid": 10,
+   "matching": 10,
+   "robust": null
+  },
+  {
+   "id": "bin_packing-under_specified-101-0040",
+   "model": "bin_packing",
+   "source_template": "g_remove_row",
+   "label": "twin",
+   "tried": 10,
+   "valid": 10,
+   "matching": 10,
+   "robust": null
+  },
+  {
+   "id": "bin_packing-under_specified-101-0042",
+   "model": "bin_packing",
+   "source_template": "g_cap_measure_scope",
+   "label": "twin",
+   "tried": 12,
+   "valid": 12,
+   "matching": 12,
+   "robust": null
+  },
+  {
+   "id": "bin_packing-under_specified-101-0044",
+   "model": "bin_packing",
+   "source_template": "g_remove_row",
+   "label": "twin",
+   "tried": 10,
+   "valid": 10,
+   "matching": 10,
+   "robust": null
+  },
+  {
+   "id": "bin_packing-under_specified-101-0045",
+   "model": "bin_packing",
+   "source_template": "g_scale_column",
+   "label": "twin",
+   "tried": 6,
+   "valid": 6,
+   "matching": 6,
+   "robust": null
+  },
+  {
+   "id": "bin_packing-under_specified-101-0046",
+   "model": "bin_packing",
+   "source_template": "g_set_column",
+   "label": "twin",
+   "tried": 6,
+   "valid": 6,
+   "matching": 6,
+   "robust": null
+  },
+  {
+   "id": "bin_packing-under_specified-101-0047",
+   "model": "bin_packing",
+   "source_template": "g_remove_row",
+   "label": "twin",
+   "tried": 10,
+   "valid": 10,
+   "matching": 10,
+   "robust": null
+  },
+  {
+   "id": "bin_packing-under_specified-101-0054",
+   "model": "bin_packing",
+   "source_template": "g_scale_column",
+   "label": "twin",
+   "tried": 12,
+   "valid": 12,
+   "matching": 12,
+   "robust": null
+  },
+  {
+   "id": "bin_packing-under_specified-101-0055",
+   "model": "bin_packing",
+   "source_template": "g_set_column",
+   "label": "twin",
+   "tried": 12,
+   "valid": 12,
+   "matching": 12,
+   "robust": null
+  },
+  {
+   "id": "bin_packing-under_specified-101-0061",
+   "model": "bin_packing",
+   "source_template": "g_scale_column",
+   "label": "twin",
+   "tried": 12,
+   "valid": 12,
+   "matching": 12,
+   "robust": null
+  },
+  {
+   "id": "bin_packing-under_specified-101-0063",
+   "model": "bin_packing",
+   "source_template": "g_scale_column",
+   "label": "twin",
+   "tried": 6,
+   "valid": 6,
+   "matching": 6,
+   "robust": null
+  },
+  {
+   "id": "bin_packing-under_specified-101-0066",
+   "model": "bin_packing",
+   "source_template": "g_set_column",
+   "label": "twin",
+   "tried": 12,
+   "valid": 12,
+   "matching": 12,
+   "robust": null
+  },
+  {
+   "id": "bin_packing-under_specified-101-0067",
+   "model": "bin_packing",
+   "source_template": "g_remove_row",
+   "label": "twin",
+   "tried": 10,
+   "valid": 10,
+   "matching": 10,
+   "robust": null
+  },
+  {
+   "id": "bin_packing-under_specified-101-0068",
+   "model": "bin_packing",
+   "source_template": "g_add_row",
+   "label": "twin",
+   "tried": 6,
+   "valid": 6,
+   "matching": 6,
+   "robust": null
+  },
+  {
+   "id": "bin_packing-under_specified-101-0078",
+   "model": "bin_packing",
+   "source_template": "g_set_column",
+   "label": "twin",
+   "tried": 6,
+   "valid": 6,
+   "matching": 6,
+   "robust": null
+  },
+  {
+   "id": "bin_packing-under_specified-101-0079",
+   "model": "bin_packing",
+   "source_template": "g_scale_column",
+   "label": "twin",
+   "tried": 12,
+   "valid": 12,
+   "matching": 12,
+   "robust": null
+  },
+  {
+   "id": "bin_packing-under_specified-101-0081",
+   "model": "bin_packing",
+   "source_template": "g_scale_column",
+   "label": "twin",
+   "tried": 6,
+   "valid": 6,
+   "matching": 6,
+   "robust": null
+  },
+  {
+   "id": "bin_packing-under_specified-101-0083",
+   "model": "bin_packing",
+   "source_template": "g_scale_column",
+   "label": "twin",
+   "tried": 6,
+   "valid": 6,
+   "matching": 6,
+   "robust": null
+  },
+  {
+   "id": "bin_packing-under_specified-101-0085",
+   "model": "bin_packing",
+   "source_template": "g_remove_row",
+   "label": "twin",
+   "tried": 10,
+   "valid": 10,
+   "matching": 10,
+   "robust": null
+  },
+  {
+   "id": "bin_packing-under_specified-101-0087",
+   "model": "bin_packing",
+   "source_template": "g_set_column",
+   "label": "twin",
+   "tried": 12,
+   "valid": 12,
+   "matching": 12,
+   "robust": null
+  },
+  {
+   "id": "bin_packing-under_specified-101-0090",
+   "model": "bin_packing",
+   "source_template": "g_scale_column",
+   "label": "twin",
+   "tried": 6,
+   "valid": 6,
+   "matching": 6,
+   "robust": null
+  },
+  {
+   "id": "bin_packing-under_specified-101-0091",
+   "model": "bin_packing",
+   "source_template": "g_set_column",
+   "label": "twin",
+   "tried": 6,
+   "valid": 6,
+   "matching": 6,
+   "robust": null
+  },
+  {
+   "id": "bin_packing-under_specified-101-0092",
+   "model": "bin_packing",
+   "source_template": "g_scale_column",
+   "label": "twin",
+   "tried": 12,
+   "valid": 12,
+   "matching": 12,
+   "robust": null
+  },
+  {
+   "id": "bin_packing-under_specified-101-0093",
+   "model": "bin_packing",
+   "source_template": "g_scale_column",
+   "label": "twin",
+   "tried": 6,
+   "valid": 6,
+   "matching": 6,
+   "robust": null
+  },
+  {
+   "id": "bin_packing-under_specified-101-0100",
+   "model": "bin_packing",
+   "source_template": "g_set_column",
+   "label": "twin",
+   "tried": 6,
+   "valid": 6,
+   "matching": 6,
+   "robust": null
+  },
+  {
+   "id": "bin_packing-under_specified-101-0103",
+   "model": "bin_packing",
+   "source_template": "g_scale_column",
+   "label": "twin",
+   "tried": 6,
+   "valid": 6,
+   "matching": 6,
+   "robust": null
+  },
+  {
+   "id": "bin_packing-under_specified-101-0104",
+   "model": "bin_packing",
+   "source_template": "g_remove_row",
+   "label": "twin",
+   "tried": 10,
+   "valid": 10,
+   "matching": 10,
+   "robust": null
+  },
+  {
+   "id": "bin_packing-under_specified-101-0108",
+   "model": "bin_packing",
+   "source_template": "g_scale_column",
+   "label": "twin",
+   "tried": 6,
+   "valid": 6,
+   "matching": 6,
+   "robust": null
+  },
+  {
+   "id": "bin_packing-under_specified-101-0115",
+   "model": "bin_packing",
+   "source_template": "g_remove_row",
+   "label": "twin",
+   "tried": 10,
+   "valid": 10,
+   "matching": 10,
+   "robust": null
+  },
+  {
+   "id": "bin_packing-under_specified-101-0120",
+   "model": "bin_packing",
+   "source_template": "g_scale_column",
+   "label": "twin",
+   "tried": 12,
+   "valid": 12,
+   "matching": 12,
+   "robust": null
+  },
+  {
+   "id": "bin_packing-under_specified-101-0123",
+   "model": "bin_packing",
+   "source_template": "g_scale_column",
+   "label": "twin",
+   "tried": 12,
+   "valid": 12,
+   "matching": 12,
+   "robust": null
+  },
+  {
+   "id": "bin_packing-under_specified-101-0127",
+   "model": "bin_packing",
+   "source_template": "g_set_column",
+   "label": "twin",
+   "tried": 6,
+   "valid": 6,
+   "matching": 6,
+   "robust": null
+  },
+  {
+   "id": "bin_packing-under_specified-101-0128",
+   "model": "bin_packing",
+   "source_template": "g_set_column",
+   "label": "twin",
+   "tried": 12,
+   "valid": 12,
+   "matching": 12,
+   "robust": null
+  },
+  {
+   "id": "bin_packing-under_specified-101-0132",
+   "model": "bin_packing",
+   "source_template": "g_remove_row",
+   "label": "twin",
+   "tried": 10,
+   "valid": 10,
+   "matching": 10,
+   "robust": null
+  },
+  {
+   "id": "bin_packing-under_specified-101-0133",
+   "model": "bin_packing",
+   "source_template": "g_scale_column",
+   "label": "twin",
+   "tried": 6,
+   "valid": 6,
+   "matching": 6,
+   "robust": null
+  },
+  {
+   "id": "bin_packing-under_specified-101-0143",
+   "model": "bin_packing",
+   "source_template": "g_scale_column",
+   "label": "twin",
+   "tried": 6,
+   "valid": 6,
+   "matching": 6,
+   "robust": null
+  },
+  {
+   "id": "bin_packing-under_specified-101-0146",
+   "model": "bin_packing",
+   "source_template": "g_scale_column",
+   "label": "twin",
+   "tried": 12,
+   "valid": 12,
+   "matching": 12,
+   "robust": null
+  },
+  {
+   "id": "bin_packing-under_specified-101-0148",
+   "model": "bin_packing",
+   "source_template": "g_scale_column",
+   "label": "twin",
+   "tried": 6,
+   "valid": 6,
+   "matching": 6,
+   "robust": null
+  },
+  {
+   "id": "bin_packing-under_specified-101-0151",
+   "model": "bin_packing",
+   "source_template": "g_set_column",
+   "label": "twin",
+   "tried": 12,
+   "valid": 12,
+   "matching": 12,
+   "robust": null
+  },
+  {
+   "id": "bin_packing-under_specified-101-0152",
+   "model": "bin_packing",
+   "source_template": "g_scale_column",
+   "label": "twin",
+   "tried": 12,
+   "valid": 12,
+   "matching": 12,
+   "robust": null
+  },
+  {
+   "id": "bin_packing-under_specified-101-0156",
+   "model": "bin_packing",
+   "source_template": "g_scale_column",
+   "label": "twin",
+   "tried": 6,
+   "valid": 6,
+   "matching": 6,
+   "robust": null
+  },
+  {
+   "id": "bin_packing-under_specified-101-0158",
+   "model": "bin_packing",
+   "source_template": "g_scale_column",
+   "label": "twin",
+   "tried": 12,
+   "valid": 12,
+   "matching": 12,
+   "robust": null
+  },
+  {
+   "id": "bin_packing-under_specified-101-0168",
+   "model": "bin_packing",
+   "source_template": "g_scale_column",
+   "label": "twin",
+   "tried": 6,
+   "valid": 6,
+   "matching": 6,
+   "robust": null
+  },
+  {
+   "id": "bin_packing-under_specified-101-0170",
+   "model": "bin_packing",
+   "source_template": "g_scale_column",
+   "label": "twin",
+   "tried": 6,
+   "valid": 6,
+   "matching": 6,
+   "robust": null
+  },
+  {
+   "id": "bin_packing-under_specified-101-0171",
+   "model": "bin_packing",
+   "source_template": "g_scale_column",
+   "label": "twin",
+   "tried": 6,
+   "valid": 6,
+   "matching": 6,
+   "robust": null
+  },
+  {
+   "id": "bin_packing-under_specified-101-0172",
+   "model": "bin_packing",
+   "source_template": "g_set_column",
+   "label": "twin",
+   "tried": 12,
+   "valid": 12,
+   "matching": 12,
+   "robust": null
+  },
+  {
+   "id": "bin_packing-under_specified-101-0173",
+   "model": "bin_packing",
+   "source_template": "g_set_column",
+   "label": "twin",
+   "tried": 6,
+   "valid": 6,
+   "matching": 6,
+   "robust": null
+  },
+  {
+   "id": "bin_packing-under_specified-101-0175",
+   "model": "bin_packing",
+   "source_template": "g_scale_column",
+   "label": "twin",
+   "tried": 6,
+   "valid": 6,
+   "matching": 6,
+   "robust": null
+  },
+  {
+   "id": "bin_packing-under_specified-101-0179",
+   "model": "bin_packing",
+   "source_template": "g_set_column",
+   "label": "twin",
+   "tried": 6,
+   "valid": 6,
+   "matching": 6,
+   "robust": null
+  },
+  {
+   "id": "bin_packing-under_specified-101-0184",
+   "model": "bin_packing",
+   "source_template": "g_scale_column",
+   "label": "twin",
+   "tried": 6,
+   "valid": 6,
+   "matching": 6,
+   "robust": null
+  },
+  {
+   "id": "bin_packing-under_specified-101-0194",
+   "model": "bin_packing",
+   "source_template": "g_scale_column",
+   "label": "twin",
+   "tried": 6,
+   "valid": 6,
+   "matching": 6,
+   "robust": null
+  },
+  {
+   "id": "bin_packing-under_specified-101-0196",
+   "model": "bin_packing",
+   "source_template": "g_scale_column",
+   "label": "twin",
+   "tried": 6,
+   "valid": 6,
+   "matching": 6,
+   "robust": null
+  },
+  {
+   "id": "bin_packing-under_specified-101-0197",
+   "model": "bin_packing",
+   "source_template": "g_scale_column",
+   "label": "twin",
+   "tried": 6,
+   "valid": 6,
+   "matching": 6,
+   "robust": null
+  },
+  {
+   "id": "bin_packing-under_specified-101-0198",
+   "model": "bin_packing",
+   "source_template": "g_scale_column",
+   "label": "twin",
+   "tried": 12,
+   "valid": 12,
+   "matching": 12,
+   "robust": null
+  },
+  {
+   "id": "car_rental-under_specified-101-0001",
+   "model": "car_rental",
+   "source_template": "g_set_column",
+   "label": "twin",
+   "tried": 6,
+   "valid": 6,
+   "matching": 6,
+   "robust": null
+  },
+  {
+   "id": "car_rental-under_specified-101-0009",
+   "model": "car_rental",
+   "source_template": "g_scale_column",
+   "label": "twin",
+   "tried": 6,
+   "valid": 6,
+   "matching": 6,
+   "robust": null
+  },
+  {
+   "id": "car_rental-under_specified-101-0014",
+   "model": "car_rental",
+   "source_template": "g_scale_column",
+   "label": "twin",
+   "tried": 6,
+   "valid": 6,
+   "matching": 6,
+   "robust": null
+  },
+  {
+   "id": "car_rental-under_specified-101-0029",
+   "model": "car_rental",
+   "source_template": "g_scale_column",
+   "label": "twin",
+   "tried": 6,
+   "valid": 6,
+   "matching": 6,
+   "robust": null
+  },
+  {
+   "id": "car_rental-under_specified-101-0042",
+   "model": "car_rental",
+   "source_template": "g_cap_measure_scope",
+   "label": "twin",
+   "tried": 9,
+   "valid": 9,
+   "matching": 9,
+   "robust": null
+  },
+  {
+   "id": "car_rental-under_specified-101-0045",
+   "model": "car_rental",
+   "source_template": "g_scale_column",
+   "label": "twin",
+   "tried": 6,
+   "valid": 6,
+   "matching": 6,
+   "robust": null
+  },
+  {
+   "id": "car_rental-under_specified-101-0070",
+   "model": "car_rental",
+   "source_template": "g_floor_measure_scope",
+   "label": "twin",
+   "tried": 11,
+   "valid": 11,
+   "matching": 11,
+   "robust": null
+  },
+  {
+   "id": "car_rental-under_specified-101-0080",
+   "model": "car_rental",
+   "source_template": "g_scale_column",
+   "label": "twin",
+   "tried": 6,
+   "valid": 6,
+   "matching": 6,
+   "robust": null
+  },
+  {
+   "id": "car_rental-under_specified-101-0082",
+   "model": "car_rental",
+   "source_template": "g_cap_measure_scope",
+   "label": "twin",
+   "tried": 11,
+   "valid": 11,
+   "matching": 11,
+   "robust": null
+  },
+  {
+   "id": "car_rental-under_specified-101-0094",
+   "model": "car_rental",
+   "source_template": "g_cap_measure_scope",
+   "label": "twin",
+   "tried": 9,
+   "valid": 9,
+   "matching": 9,
+   "robust": null
+  },
+  {
+   "id": "car_rental-under_specified-101-0097",
+   "model": "car_rental",
+   "source_template": "g_floor_measure_scope",
+   "label": "twin",
+   "tried": 9,
+   "valid": 9,
+   "matching": 9,
+   "robust": null
+  },
+  {
+   "id": "car_rental-under_specified-101-0102",
+   "model": "car_rental",
+   "source_template": "g_set_column",
+   "label": "twin",
+   "tried": 6,
+   "valid": 6,
+   "matching": 6,
+   "robust": null
+  },
+  {
+   "id": "car_rental-under_specified-101-0107",
+   "model": "car_rental",
+   "source_template": "g_set_column",
+   "label": "twin",
+   "tried": 6,
+   "valid": 6,
+   "matching": 6,
+   "robust": null
+  },
+  {
+   "id": "car_rental-under_specified-101-0113",
+   "model": "car_rental",
+   "source_template": "g_floor_measure_scope",
+   "label": "twin",
+   "tried": 9,
+   "valid": 9,
+   "matching": 9,
+   "robust": null
+  },
+  {
+   "id": "car_rental-under_specified-101-0114",
+   "model": "car_rental",
+   "source_template": "g_cap_measure_scope",
+   "label": "twin",
+   "tried": 9,
+   "valid": 9,
+   "matching": 9,
+   "robust": null
+  },
+  {
+   "id": "car_rental-under_specified-101-0125",
+   "model": "car_rental",
+   "source_template": "g_cap_measure_scope",
+   "label": "twin",
+   "tried": 11,
+   "valid": 11,
+   "matching": 11,
+   "robust": null
+  },
+  {
+   "id": "car_rental-under_specified-101-0136",
+   "model": "car_rental",
+   "source_template": "g_set_column",
+   "label": "twin",
+   "tried": 5,
+   "valid": 5,
+   "matching": 5,
+   "robust": null
+  },
+  {
+   "id": "car_rental-under_specified-101-0149",
+   "model": "car_rental",
+   "source_template": "g_set_column",
+   "label": "twin",
+   "tried": 6,
+   "valid": 6,
+   "matching": 6,
+   "robust": null
+  },
+  {
+   "id": "car_rental-under_specified-101-0153",
+   "model": "car_rental",
+   "source_template": "g_scale_column",
+   "label": "twin",
+   "tried": 6,
+   "valid": 6,
+   "matching": 6,
+   "robust": null
+  },
+  {
+   "id": "car_rental-under_specified-101-0163",
+   "model": "car_rental",
+   "source_template": "g_set_column",
+   "label": "twin",
+   "tried": 5,
+   "valid": 5,
+   "matching": 5,
+   "robust": null
+  },
+  {
+   "id": "car_rental-under_specified-101-0168",
+   "model": "car_rental",
+   "source_template": "g_cap_measure_scope",
+   "label": "twin",
+   "tried": 11,
+   "valid": 11,
+   "matching": 11,
+   "robust": null
+  },
+  {
+   "id": "car_rental-under_specified-101-0170",
+   "model": "car_rental",
+   "source_template": "g_scale_column",
+   "label": "twin",
+   "tried": 6,
+   "valid": 6,
+   "matching": 6,
+   "robust": null
+  },
+  {
+   "id": "car_rental-under_specified-101-0172",
+   "model": "car_rental",
+   "source_template": "g_set_column",
+   "label": "twin",
+   "tried": 6,
+   "valid": 6,
+   "matching": 6,
+   "robust": null
+  },
+  {
+   "id": "car_rental-under_specified-101-0175",
+   "model": "car_rental",
+   "source_template": "g_cap_measure_scope",
+   "label": "twin",
+   "tried": 9,
+   "valid": 9,
+   "matching": 9,
+   "robust": null
+  },
+  {
+   "id": "car_rental-under_specified-101-0184",
+   "model": "car_rental",
+   "source_template": "g_cap_measure_scope",
+   "label": "twin",
+   "tried": 9,
+   "valid": 9,
+   "matching": 9,
+   "robust": null
+  },
+  {
+   "id": "car_rental-under_specified-101-0185",
+   "model": "car_rental",
+   "source_template": "g_cap_measure_scope",
+   "label": "twin",
+   "tried": 11,
+   "valid": 11,
+   "matching": 11,
+   "robust": null
+  },
+  {
+   "id": "car_rental_2-under_specified-101-0008",
+   "model": "car_rental_2",
+   "source_template": "g_cap_measure_total",
+   "label": "twin",
+   "tried": 6,
+   "valid": 6,
+   "matching": 6,
+   "robust": null
+  },
+  {
+   "id": "car_rental_2-under_specified-101-0020",
+   "model": "car_rental_2",
+   "source_template": "g_floor_measure_scope",
+   "label": "twin",
+   "tried": 11,
+   "valid": 11,
+   "matching": 11,
+   "robust": null
+  },
+  {
+   "id": "car_rental_2-under_specified-101-0030",
+   "model": "car_rental_2",
+   "source_template": "g_set_column",
+   "label": "twin",
+   "tried": 5,
+   "valid": 5,
+   "matching": 5,
+   "robust": null
+  },
+  {
+   "id": "car_rental_2-under_specified-101-0043",
+   "model": "car_rental_2",
+   "source_template": "g_floor_measure_scope",
+   "label": "twin",
+   "tried": 9,
+   "valid": 9,
+   "matching": 9,
+   "robust": null
+  },
+  {
+   "id": "car_rental_2-under_specified-101-0062",
+   "model": "car_rental_2",
+   "source_template": "g_cap_measure_total",
+   "label": "twin",
+   "tried": 6,
+   "valid": 6,
+   "matching": 6,
+   "robust": null
+  },
+  {
+   "id": "car_rental_2-under_specified-101-0069",
+   "model": "car_rental_2",
+   "source_template": "g_cap_measure_scope",
+   "label": "twin",
+   "tried": 9,
+   "valid": 9,
+   "matching": 9,
+   "robust": null
+  },
+  {
+   "id": "car_rental_2-under_specified-101-0095",
+   "model": "car_rental_2",
+   "source_template": "g_cap_measure_scope",
+   "label": "twin",
+   "tried": 11,
+   "valid": 11,
+   "matching": 11,
+   "robust": null
+  },
+  {
+   "id": "car_rental_2-under_specified-101-0113",
+   "model": "car_rental_2",
+   "source_template": "g_cap_measure_scope",
+   "label": "twin",
+   "tried": 6,
+   "valid": 6,
+   "matching": 6,
+   "robust": null
+  },
+  {
+   "id": "car_rental_2-under_specified-101-0140",
+   "model": "car_rental_2",
+   "source_template": "g_cap_measure_scope",
+   "label": "twin",
+   "tried": 9,
+   "valid": 9,
+   "matching": 9,
+   "robust": null
+  },
+  {
+   "id": "car_rental_2-under_specified-101-0147",
+   "model": "car_rental_2",
+   "source_template": "g_floor_measure_scope",
+   "label": "twin",
+   "tried": 11,
+   "valid": 11,
+   "matching": 11,
+   "robust": null
+  },
+  {
+   "id": "car_rental_2-under_specified-101-0150",
+   "model": "car_rental_2",
+   "source_template": "g_scale_column",
+   "label": "twin",
+   "tried": 6,
+   "valid": 6,
+   "matching": 6,
+   "robust": null
+  },
+  {
+   "id": "car_rental_2-under_specified-101-0168",
+   "model": "car_rental_2",
+   "source_template": "g_cap_measure_scope",
+   "label": "twin",
+   "tried": 9,
+   "valid": 9,
+   "matching": 9,
+   "robust": null
+  },
+  {
+   "id": "car_rental_2-under_specified-101-0169",
+   "model": "car_rental_2",
+   "source_template": "g_floor_measure_scope",
+   "label": "twin",
+   "tried": 9,
+   "valid": 9,
+   "matching": 9,
+   "robust": null
+  },
+  {
+   "id": "car_rental_2-under_specified-101-0177",
+   "model": "car_rental_2",
+   "source_template": "g_cap_measure_scope",
+   "label": "twin",
+   "tried": 11,
+   "valid": 11,
+   "matching": 11,
+   "robust": null
+  },
+  {
+   "id": "car_rental_2-under_specified-101-0199",
+   "model": "car_rental_2",
+   "source_template": "g_set_column",
+   "label": "twin",
+   "tried": 5,
+   "valid": 5,
+   "matching": 5,
+   "robust": null
+  },
+  {
+   "id": "factory_planning-under_specified-101-0047",
+   "model": "factory_planning",
+   "source_template": "process_hours",
+   "label": "twin",
+   "tried": 6,
+   "valid": 6,
+   "matching": 6,
+   "robust": null
+  },
+  {
+   "id": "factory_planning-under_specified-101-0095",
+   "model": "factory_planning",
+   "source_template": "demand_scale",
+   "label": "twin",
+   "tried": 6,
+   "valid": 6,
+   "matching": 6,
+   "robust": null
+  },
+  {
+   "id": "factory_planning-under_specified-101-0104",
+   "model": "factory_planning",
+   "source_template": "process_hours",
+   "label": "twin",
+   "tried": 6,
+   "valid": 6,
+   "matching": 6,
+   "robust": null
+  },
+  {
+   "id": "factory_planning-under_specified-101-0125",
+   "model": "factory_planning",
+   "source_template": "process_hours",
+   "label": "twin",
+   "tried": 6,
+   "valid": 6,
+   "matching": 6,
+   "robust": null
+  },
+  {
+   "id": "factory_planning-under_specified-101-0151",
+   "model": "factory_planning",
+   "source_template": "process_hours",
+   "label": "twin",
+   "tried": 5,
+   "valid": 5,
+   "matching": 5,
+   "robust": null
+  },
+  {
+   "id": "factory_planning_2-under_specified-101-0011",
+   "model": "factory_planning_2",
+   "source_template": "g_set_column",
+   "label": "twin",
+   "tried": 6,
+   "valid": 6,
+   "matching": 6,
+   "robust": null
+  },
+  {
+   "id": "factory_planning_2-under_specified-101-0024",
+   "model": "factory_planning_2",
+   "source_template": "g_set_column",
+   "label": "twin",
+   "tried": 6,
+   "valid": 6,
+   "matching": 6,
+   "robust": null
+  },
+  {
+   "id": "factory_planning_2-under_specified-101-0025",
+   "model": "factory_planning_2",
+   "source_template": "g_set_column",
+   "label": "twin",
+   "tried": 6,
+   "valid": 6,
+   "matching": 6,
+   "robust": null
+  },
+  {
+   "id": "factory_planning_2-under_specified-101-0032",
+   "model": "factory_planning_2",
+   "source_template": "g_set_column",
+   "label": "twin",
+   "tried": 6,
+   "valid": 6,
+   "matching": 6,
+   "robust": null
+  },
+  {
+   "id": "factory_planning_2-under_specified-101-0034",
+   "model": "factory_planning_2",
+   "source_template": "g_scale_column",
+   "label": "twin",
+   "tried": 6,
+   "valid": 6,
+   "matching": 6,
+   "robust": null
+  },
+  {
+   "id": "factory_planning_2-under_specified-101-0036",
+   "model": "factory_planning_2",
+   "source_template": "g_scale_column",
+   "label": "twin",
+   "tried": 6,
+   "valid": 6,
+   "matching": 6,
+   "robust": null
+  },
+  {
+   "id": "factory_planning_2-under_specified-101-0054",
+   "model": "factory_planning_2",
+   "source_template": "g_scale_column",
+   "label": "twin",
+   "tried": 6,
+   "valid": 6,
+   "matching": 6,
+   "robust": null
+  },
+  {
+   "id": "factory_planning_2-under_specified-101-0056",
+   "model": "factory_planning_2",
+   "source_template": "g_scale_all_rows",
+   "label": "twin",
+   "tried": 6,
+   "valid": 6,
+   "matching": 6,
+   "robust": null
+  },
+  {
+   "id": "factory_planning_2-under_specified-101-0058",
+   "model": "factory_planning_2",
+   "source_template": "g_set_column",
+   "label": "twin",
+   "tried": 1,
+   "valid": 1,
+   "matching": 1,
+   "robust": null
+  },
+  {
+   "id": "factory_planning_2-under_specified-101-0064",
+   "model": "factory_planning_2",
+   "source_template": "g_set_column",
+   "label": "twin",
+   "tried": 6,
+   "valid": 6,
+   "matching": 6,
+   "robust": null
+  },
+  {
+   "id": "factory_planning_2-under_specified-101-0065",
+   "model": "factory_planning_2",
+   "source_template": "g_scale_all_rows",
+   "label": "twin",
+   "tried": 6,
+   "valid": 6,
+   "matching": 6,
+   "robust": null
+  },
+  {
+   "id": "factory_planning_2-under_specified-101-0067",
+   "model": "factory_planning_2",
+   "source_template": "g_set_column",
+   "label": "twin",
+   "tried": 5,
+   "valid": 5,
+   "matching": 5,
+   "robust": null
+  },
+  {
+   "id": "factory_planning_2-under_specified-101-0073",
+   "model": "factory_planning_2",
+   "source_template": "g_set_column",
+   "label": "twin",
+   "tried": 6,
+   "valid": 6,
+   "matching": 6,
+   "robust": null
+  },
+  {
+   "id": "factory_planning_2-under_specified-101-0081",
+   "model": "factory_planning_2",
+   "source_template": "g_set_column",
+   "label": "twin",
+   "tried": 6,
+   "valid": 6,
+   "matching": 6,
+   "robust": null
+  },
+  {
+   "id": "factory_planning_2-under_specified-101-0090",
+   "model": "factory_planning_2",
+   "source_template": "g_scale_column",
+   "label": "twin",
+   "tried": 6,
+   "valid": 6,
+   "matching": 6,
+   "robust": null
+  },
+  {
+   "id": "factory_planning_2-under_specified-101-0092",
+   "model": "factory_planning_2",
+   "source_template": "g_scale_all_rows",
+   "label": "twin",
+   "tried": 6,
+   "valid": 6,
+   "matching": 6,
+   "robust": null
+  },
+  {
+   "id": "factory_planning_2-under_specified-101-0097",
+   "model": "factory_planning_2",
+   "source_template": "g_floor_measure_scope",
+   "label": "twin",
+   "tried": 7,
+   "valid": 7,
+   "matching": 7,
+   "robust": null
+  },
+  {
+   "id": "factory_planning_2-under_specified-101-0100",
+   "model": "factory_planning_2",
+   "source_template": "g_set_column",
+   "label": "twin",
+   "tried": 12,
+   "valid": 12,
+   "matching": 12,
+   "robust": null
+  },
+  {
+   "id": "factory_planning_2-under_specified-101-0104",
+   "model": "factory_planning_2",
+   "source_template": "g_scale_column",
+   "label": "twin",
+   "tried": 6,
+   "valid": 6,
+   "matching": 6,
+   "robust": null
+  },
+  {
+   "id": "factory_planning_2-under_specified-101-0108",
+   "model": "factory_planning_2",
+   "source_template": "g_scale_column",
+   "label": "twin",
+   "tried": 6,
+   "valid": 6,
+   "matching": 6,
+   "robust": null
+  },
+  {
+   "id": "factory_planning_2-under_specified-101-0126",
+   "model": "factory_planning_2",
+   "source_template": "g_scale_column",
+   "label": "twin",
+   "tried": 6,
+   "valid": 6,
+   "matching": 6,
+   "robust": null
+  },
+  {
+   "id": "factory_planning_2-under_specified-101-0129",
+   "model": "factory_planning_2",
+   "source_template": "g_scale_column",
+   "label": "twin",
+   "tried": 12,
+   "valid": 12,
+   "matching": 12,
+   "robust": null
+  },
+  {
+   "id": "factory_planning_2-under_specified-101-0144",
+   "model": "factory_planning_2",
+   "source_template": "g_scale_column",
+   "label": "twin",
+   "tried": 6,
+   "valid": 6,
+   "matching": 6,
+   "robust": null
+  },
+  {
+   "id": "factory_planning_2-under_specified-101-0152",
+   "model": "factory_planning_2",
+   "source_template": "g_set_column",
+   "label": "twin",
+   "tried": 6,
+   "valid": 6,
+   "matching": 6,
+   "robust": null
+  },
+  {
+   "id": "factory_planning_2-under_specified-101-0162",
+   "model": "factory_planning_2",
+   "source_template": "g_scale_column",
+   "label": "twin",
+   "tried": 12,
+   "valid": 12,
+   "matching": 12,
+   "robust": null
+  },
+  {
+   "id": "factory_planning_2-under_specified-101-0184",
+   "model": "factory_planning_2",
+   "source_template": "g_scale_column",
+   "label": "twin",
+   "tried": 6,
+   "valid": 6,
+   "matching": 6,
+   "robust": null
+  },
+  {
+   "id": "factory_planning_2-under_specified-101-0190",
+   "model": "factory_planning_2",
+   "source_template": "g_set_column",
+   "label": "twin",
+   "tried": 6,
+   "valid": 6,
+   "matching": 6,
+   "robust": null
+  },
+  {
+   "id": "factory_planning_2-under_specified-101-0196",
+   "model": "factory_planning_2",
+   "source_template": "g_set_column",
+   "label": "twin",
+   "tried": 12,
+   "valid": 12,
+   "matching": 12,
+   "robust": null
+  },
+  {
+   "id": "farm_planning-under_specified-101-0005",
+   "model": "farm_planning",
+   "source_template": "g_scale_column",
+   "label": "twin",
+   "tried": 6,
+   "valid": 6,
+   "matching": 6,
+   "robust": null
+  },
+  {
+   "id": "farm_planning-under_specified-101-0014",
+   "model": "farm_planning",
+   "source_template": "g_add_row",
+   "label": "twin",
+   "tried": 6,
+   "valid": 6,
+   "matching": 6,
+   "robust": null
+  },
+  {
+   "id": "farm_planning-under_specified-101-0017",
+   "model": "farm_planning",
+   "source_template": "g_scale_column",
+   "label": "twin",
+   "tried": 6,
+   "valid": 6,
+   "matching": 6,
+   "robust": null
+  },
+  {
+   "id": "farm_planning-under_specified-101-0021",
+   "model": "farm_planning",
+   "source_template": "g_add_row",
+   "label": "twin",
+   "tried": 6,
+   "valid": 6,
+   "matching": 6,
+   "robust": null
+  },
+  {
+   "id": "farm_planning-under_specified-101-0026",
+   "model": "farm_planning",
+   "source_template": "g_scale_column",
+   "label": "twin",
+   "tried": 6,
+   "valid": 6,
+   "matching": 6,
+   "robust": null
+  },
+  {
+   "id": "farm_planning-under_specified-101-0031",
+   "model": "farm_planning",
+   "source_template": "g_scale_column",
+   "label": "twin",
+   "tried": 6,
+   "valid": 6,
+   "matching": 6,
+   "robust": null
+  },
+  {
+   "id": "farm_planning-under_specified-101-0037",
+   "model": "farm_planning",
+   "source_template": "g_set_column",
+   "label": "twin",
+   "tried": 6,
+   "valid": 6,
+   "matching": 6,
+   "robust": null
+  },
+  {
+   "id": "farm_planning-under_specified-101-0041",
+   "model": "farm_planning",
+   "source_template": "g_param",
+   "label": "twin",
+   "tried": 6,
+   "valid": 6,
+   "matching": 6,
+   "robust": null
+  },
+  {
+   "id": "farm_planning-under_specified-101-0046",
+   "model": "farm_planning",
+   "source_template": "g_set_column",
+   "label": "twin",
+   "tried": 5,
+   "valid": 5,
+   "matching": 5,
+   "robust": null
+  },
+  {
+   "id": "farm_planning-under_specified-101-0047",
+   "model": "farm_planning",
+   "source_template": "g_set_column",
+   "label": "twin",
+   "tried": 6,
+   "valid": 6,
+   "matching": 6,
+   "robust": null
+  },
+  {
+   "id": "farm_planning-under_specified-101-0053",
+   "model": "farm_planning",
+   "source_template": "g_param",
+   "label": "twin",
+   "tried": 5,
+   "valid": 5,
+   "matching": 5,
+   "robust": null
+  },
+  {
+   "id": "farm_planning-under_specified-101-0059",
+   "model": "farm_planning",
+   "source_template": "g_add_row",
+   "label": "twin",
+   "tried": 6,
+   "valid": 6,
+   "matching": 6,
+   "robust": null
+  },
+  {
+   "id": "farm_planning-under_specified-101-0070",
+   "model": "farm_planning",
+   "source_template": "g_scale_column",
+   "label": "twin",
+   "tried": 6,
+   "valid": 6,
+   "matching": 6,
+   "robust": null
+  },
+  {
+   "id": "farm_planning-under_specified-101-0071",
+   "model": "farm_planning",
+   "source_template": "g_param",
+   "label": "twin",
+   "tried": 6,
+   "valid": 6,
+   "matching": 6,
+   "robust": null
+  },
+  {
+   "id": "farm_planning-under_specified-101-0091",
+   "model": "farm_planning",
+   "source_template": "g_set_column",
+   "label": "twin",
+   "tried": 6,
+   "valid": 6,
+   "matching": 6,
+   "robust": null
+  },
+  {
+   "id": "farm_planning-under_specified-101-0095",
+   "model": "farm_planning",
+   "source_template": "g_add_row",
+   "label": "twin",
+   "tried": 6,
+   "valid": 6,
+   "matching": 6,
+   "robust": null
+  },
+  {
+   "id": "farm_planning-under_specified-101-0100",
+   "model": "farm_planning",
+   "source_template": "g_set_column",
+   "label": "twin",
+   "tried": 8,
+   "valid": 8,
+   "matching": 8,
+   "robust": null
+  },
+  {
+   "id": "farm_planning-under_specified-101-0113",
+   "model": "farm_planning",
+   "source_template": "g_set_column",
+   "label": "twin",
+   "tried": 4,
+   "valid": 4,
+   "matching": 4,
+   "robust": null
+  },
+  {
+   "id": "farm_planning-under_specified-101-0123",
+   "model": "farm_planning",
+   "source_template": "g_add_row",
+   "label": "twin",
+   "tried": 6,
+   "valid": 6,
+   "matching": 6,
+   "robust": null
+  },
+  {
+   "id": "farm_planning-under_specified-101-0129",
+   "model": "farm_planning",
+   "source_template": "g_param",
+   "label": "twin",
+   "tried": 6,
+   "valid": 6,
+   "matching": 6,
+   "robust": null
+  },
+  {
+   "id": "farm_planning-under_specified-101-0130",
+   "model": "farm_planning",
+   "source_template": "g_scale_column",
+   "label": "twin",
+   "tried": 6,
+   "valid": 6,
+   "matching": 6,
+   "robust": null
+  },
+  {
+   "id": "farm_planning-under_specified-101-0131",
+   "model": "farm_planning",
+   "source_template": "g_add_row",
+   "label": "twin",
+   "tried": 6,
+   "valid": 6,
+   "matching": 6,
+   "robust": null
+  },
+  {
+   "id": "farm_planning-under_specified-101-0136",
+   "model": "farm_planning",
+   "source_template": "g_set_column",
+   "label": "twin",
+   "tried": 6,
+   "valid": 6,
+   "matching": 6,
+   "robust": null
+  },
+  {
+   "id": "farm_planning-under_specified-101-0149",
+   "model": "farm_planning",
+   "source_template": "g_add_row",
+   "label": "twin",
+   "tried": 6,
+   "valid": 6,
+   "matching": 6,
+   "robust": null
+  },
+  {
+   "id": "farm_planning-under_specified-101-0163",
+   "model": "farm_planning",
+   "source_template": "g_set_column",
+   "label": "twin",
+   "tried": 6,
+   "valid": 6,
+   "matching": 6,
+   "robust": null
+  },
+  {
+   "id": "farm_planning-under_specified-101-0164",
+   "model": "farm_planning",
+   "source_template": "g_param",
+   "label": "twin",
+   "tried": 6,
+   "valid": 6,
+   "matching": 6,
+   "robust": null
+  },
+  {
+   "id": "farm_planning-under_specified-101-0180",
+   "model": "farm_planning",
+   "source_template": "g_scale_column",
+   "label": "twin",
+   "tried": 6,
+   "valid": 6,
+   "matching": 6,
+   "robust": null
+  },
+  {
+   "id": "farm_planning-under_specified-101-0182",
+   "model": "farm_planning",
+   "source_template": "g_scale_column",
+   "label": "twin",
+   "tried": 6,
+   "valid": 6,
+   "matching": 6,
+   "robust": null
+  },
+  {
+   "id": "farm_planning-under_specified-101-0189",
+   "model": "farm_planning",
+   "source_template": "g_scale_column",
+   "label": "twin",
+   "tried": 6,
+   "valid": 6,
+   "matching": 6,
+   "robust": null
+  },
+  {
+   "id": "farm_planning-under_specified-101-0191",
+   "model": "farm_planning",
+   "source_template": "g_scale_column",
+   "label": "twin",
+   "tried": 6,
+   "valid": 6,
+   "matching": 6,
+   "robust": null
+  },
+  {
+   "id": "food_manufacture-under_specified-101-0014",
+   "model": "food_manufacture",
+   "source_template": "g_scale_column",
+   "label": "twin",
+   "tried": 6,
+   "valid": 6,
+   "matching": 6,
+   "robust": null
+  },
+  {
+   "id": "food_manufacture-under_specified-101-0021",
+   "model": "food_manufacture",
+   "source_template": "g_scale_column",
+   "label": "twin",
+   "tried": 6,
+   "valid": 6,
+   "matching": 6,
+   "robust": null
+  },
+  {
+   "id": "food_manufacture-under_specified-101-0027",
+   "model": "food_manufacture",
+   "source_template": "g_scale_column",
+   "label": "twin",
+   "tried": 12,
+   "valid": 12,
+   "matching": 12,
+   "robust": null
+  },
+  {
+   "id": "food_manufacture-under_specified-101-0036",
+   "model": "food_manufacture",
+   "source_template": "g_scale_column",
+   "label": "twin",
+   "tried": 6,
+   "valid": 6,
+   "matching": 6,
+   "robust": null
+  },
+  {
+   "id": "food_manufacture-under_specified-101-0037",
+   "model": "food_manufacture",
+   "source_template": "g_set_column",
+   "label": "twin",
+   "tried": 6,
+   "valid": 6,
+   "matching": 6,
+   "robust": null
+  },
+  {
+   "id": "food_manufacture-under_specified-101-0048",
+   "model": "food_manufacture",
+   "source_template": "g_scale_column",
+   "label": "twin",
+   "tried": 6,
+   "valid": 6,
+   "matching": 6,
+   "robust": null
+  },
+  {
+   "id": "food_manufacture-under_specified-101-0049",
+   "model": "food_manufacture",
+   "source_template": "g_scale_column",
+   "label": "twin",
+   "tried": 12,
+   "valid": 12,
+   "matching": 12,
+   "robust": null
+  },
+  {
+   "id": "food_manufacture-under_specified-101-0054",
+   "model": "food_manufacture",
+   "source_template": "g_scale_column",
+   "label": "twin",
+   "tried": 6,
+   "valid": 6,
+   "matching": 6,
+   "robust": null
+  },
+  {
+   "id": "food_manufacture-under_specified-101-0055",
+   "model": "food_manufacture",
+   "source_template": "g_scale_column",
+   "label": "twin",
+   "tried": 6,
+   "valid": 6,
+   "matching": 6,
+   "robust": null
+  },
+  {
+   "id": "food_manufacture-under_specified-101-0066",
+   "model": "food_manufacture",
+   "source_template": "g_param",
+   "label": "twin",
+   "tried": 6,
+   "valid": 6,
+   "matching": 6,
+   "robust": null
+  },
+  {
+   "id": "food_manufacture-under_specified-101-0075",
+   "model": "food_manufacture",
+   "source_template": "g_param",
+   "label": "twin",
+   "tried": 6,
+   "valid": 6,
+   "matching": 6,
+   "robust": null
+  },
+  {
+   "id": "food_manufacture-under_specified-101-0081",
+   "model": "food_manufacture",
+   "source_template": "g_scale_column",
+   "label": "twin",
+   "tried": 12,
+   "valid": 12,
+   "matching": 12,
+   "robust": null
+  },
+  {
+   "id": "food_manufacture-under_specified-101-0084",
+   "model": "food_manufacture",
+   "source_template": "g_param",
+   "label": "twin",
+   "tried": 5,
+   "valid": 5,
+   "matching": 5,
+   "robust": null
+  },
+  {
+   "id": "food_manufacture-under_specified-101-0095",
+   "model": "food_manufacture",
+   "source_template": "g_scale_column",
+   "label": "twin",
+   "tried": 6,
+   "valid": 6,
+   "matching": 6,
+   "robust": null
+  },
+  {
+   "id": "food_manufacture-under_specified-101-0118",
+   "model": "food_manufacture",
+   "source_template": "g_set_column",
+   "label": "twin",
+   "tried": 6,
+   "valid": 6,
+   "matching": 6,
+   "robust": null
+  },
+  {
+   "id": "food_manufacture-under_specified-101-0126",
+   "model": "food_manufacture",
+   "source_template": "g_scale_column",
+   "label": "twin",
+   "tried": 6,
+   "valid": 6,
+   "matching": 6,
+   "robust": null
+  },
+  {
+   "id": "food_manufacture-under_specified-101-0136",
+   "model": "food_manufacture",
+   "source_template": "g_set_column",
+   "label": "twin",
+   "tried": 6,
+   "valid": 6,
+   "matching": 6,
+   "robust": null
+  },
+  {
+   "id": "food_manufacture-under_specified-101-0139",
+   "model": "food_manufacture",
+   "source_template": "g_scale_column",
+   "label": "twin",
+   "tried": 6,
+   "valid": 6,
+   "matching": 6,
+   "robust": null
+  },
+  {
+   "id": "food_manufacture-under_specified-101-0144",
+   "model": "food_manufacture",
+   "source_template": "g_scale_column",
+   "label": "twin",
+   "tried": 6,
+   "valid": 6,
+   "matching": 6,
+   "robust": null
+  },
+  {
+   "id": "food_manufacture-under_specified-101-0150",
+   "model": "food_manufacture",
+   "source_template": "g_scale_column",
+   "label": "twin",
+   "tried": 6,
+   "valid": 6,
+   "matching": 6,
+   "robust": null
+  },
+  {
+   "id": "food_manufacture-under_specified-101-0165",
+   "model": "food_manufacture",
+   "source_template": "g_param",
+   "label": "twin",
+   "tried": 6,
+   "valid": 6,
+   "matching": 6,
+   "robust": null
+  },
+  {
+   "id": "food_manufacture-under_specified-101-0188",
+   "model": "food_manufacture",
+   "source_template": "g_param",
+   "label": "twin",
+   "tried": 6,
+   "valid": 6,
+   "matching": 6,
+   "robust": null
+  },
+  {
+   "id": "food_supply-under_specified-101-0000",
+   "model": "food_supply",
+   "source_template": "g_scale_column",
+   "label": "twin",
+   "tried": 6,
+   "valid": 6,
+   "matching": 6,
+   "robust": null
+  },
+  {
+   "id": "food_supply-under_specified-101-0003",
+   "model": "food_supply",
+   "source_template": "g_param",
+   "label": "twin",
+   "tried": 6,
+   "valid": 6,
+   "matching": 6,
+   "robust": null
+  },
+  {
+   "id": "food_supply-under_specified-101-0010",
+   "model": "food_supply",
+   "source_template": "g_set_column",
+   "label": "twin",
+   "tried": 6,
+   "valid": 6,
+   "matching": 6,
+   "robust": null
+  },
+  {
+   "id": "food_supply-under_specified-101-0011",
+   "model": "food_supply",
+   "source_template": "g_param",
+   "label": "twin",
+   "tried": 6,
+   "valid": 6,
+   "matching": 6,
+   "robust": null
+  },
+  {
+   "id": "food_supply-under_specified-101-0018",
+   "model": "food_supply",
+   "source_template": "g_scale_column",
+   "label": "twin",
+   "tried": 12,
+   "valid": 12,
+   "matching": 12,
+   "robust": null
+  },
+  {
+   "id": "food_supply-under_specified-101-0031",
+   "model": "food_supply",
+   "source_template": "g_set_column",
+   "label": "twin",
+   "tried": 6,
+   "valid": 6,
+   "matching": 6,
+   "robust": null
+  },
+  {
+   "id": "food_supply-under_specified-101-0036",
+   "model": "food_supply",
+   "source_template": "g_scale_column",
+   "label": "twin",
+   "tried": 6,
+   "valid": 6,
+   "matching": 6,
+   "robust": null
+  },
+  {
+   "id": "food_supply-under_specified-101-0041",
+   "model": "food_supply",
+   "source_template": "g_set_column",
+   "label": "twin",
+   "tried": 5,
+   "valid": 5,
+   "matching": 5,
+   "robust": null
+  },
+  {
+   "id": "food_supply-under_specified-101-0048",
+   "model": "food_supply",
+   "source_template": "g_param",
+   "label": "twin",
+   "tried": 6,
+   "valid": 6,
+   "matching": 6,
+   "robust": null
+  },
+  {
+   "id": "food_supply-under_specified-101-0050",
+   "model": "food_supply",
+   "source_template": "g_scale_column",
+   "label": "twin",
+   "tried": 6,
+   "valid": 6,
+   "matching": 6,
+   "robust": null
+  },
+  {
+   "id": "food_supply-under_specified-101-0054",
+   "model": "food_supply",
+   "source_template": "g_scale_column",
+   "label": "twin",
+   "tried": 6,
+   "valid": 6,
+   "matching": 6,
+   "robust": null
+  },
+  {
+   "id": "food_supply-under_specified-101-0080",
+   "model": "food_supply",
+   "source_template": "g_param",
+   "label": "twin",
+   "tried": 6,
+   "valid": 6,
+   "matching": 6,
+   "robust": null
+  },
+  {
+   "id": "food_supply-under_specified-101-0081",
+   "model": "food_supply",
+   "source_template": "g_scale_column",
+   "label": "twin",
+   "tried": 6,
+   "valid": 6,
+   "matching": 6,
+   "robust": null
+  },
+  {
+   "id": "food_supply-under_specified-101-0093",
+   "model": "food_supply",
+   "source_template": "g_param",
+   "label": "twin",
+   "tried": 6,
+   "valid": 6,
+   "matching": 6,
+   "robust": null
+  },
+  {
+   "id": "food_supply-under_specified-101-0094",
+   "model": "food_supply",
+   "source_template": "g_set_column",
+   "label": "twin",
+   "tried": 6,
+   "valid": 6,
+   "matching": 6,
+   "robust": null
+  },
+  {
+   "id": "food_supply-under_specified-101-0103",
+   "model": "food_supply",
+   "source_template": "g_scale_column",
+   "label": "twin",
+   "tried": 6,
+   "valid": 6,
+   "matching": 6,
+   "robust": null
+  },
+  {
+   "id": "food_supply-under_specified-101-0105",
+   "model": "food_supply",
+   "source_template": "g_set_column",
+   "label": "twin",
+   "tried": 6,
+   "valid": 6,
+   "matching": 6,
+   "robust": null
+  },
+  {
+   "id": "food_supply-under_specified-101-0116",
+   "model": "food_supply",
+   "source_template": "g_set_column",
+   "label": "twin",
+   "tried": 12,
+   "valid": 12,
+   "matching": 12,
+   "robust": null
+  },
+  {
+   "id": "food_supply-under_specified-101-0127",
+   "model": "food_supply",
+   "source_template": "g_floor_measure_scope",
+   "label": "twin",
+   "tried": 12,
+   "valid": 12,
+   "matching": 12,
+   "robust": null
+  },
+  {
+   "id": "food_supply-under_specified-101-0134",
+   "model": "food_supply",
+   "source_template": "g_set_column",
+   "label": "twin",
+   "tried": 5,
+   "valid": 5,
+   "matching": 5,
+   "robust": null
+  },
+  {
+   "id": "food_supply-under_specified-101-0138",
+   "model": "food_supply",
+   "source_template": "g_param",
+   "label": "twin",
+   "tried": 6,
+   "valid": 6,
+   "matching": 6,
+   "robust": null
+  },
+  {
+   "id": "food_supply-under_specified-101-0141",
+   "model": "food_supply",
+   "source_template": "g_cap_measure_scope",
+   "label": "twin",
+   "tried": 12,
+   "valid": 12,
+   "matching": 12,
+   "robust": null
+  },
+  {
+   "id": "food_supply-under_specified-101-0143",
+   "model": "food_supply",
+   "source_template": "g_scale_column",
+   "label": "twin",
+   "tried": 6,
+   "valid": 6,
+   "matching": 6,
+   "robust": null
+  },
+  {
+   "id": "food_supply-under_specified-101-0156",
+   "model": "food_supply",
+   "source_template": "g_param",
+   "label": "twin",
+   "tried": 5,
+   "valid": 5,
+   "matching": 5,
+   "robust": null
+  },
+  {
+   "id": "food_supply-under_specified-101-0157",
+   "model": "food_supply",
+   "source_template": "g_set_column",
+   "label": "twin",
+   "tried": 6,
+   "valid": 6,
+   "matching": 6,
+   "robust": null
+  },
+  {
+   "id": "food_supply-under_specified-101-0161",
+   "model": "food_supply",
+   "source_template": "g_scale_column",
+   "label": "twin",
+   "tried": 6,
+   "valid": 6,
+   "matching": 6,
+   "robust": null
+  },
+  {
+   "id": "food_supply-under_specified-101-0166",
+   "model": "food_supply",
+   "source_template": "g_scale_column",
+   "label": "twin",
+   "tried": 6,
+   "valid": 6,
+   "matching": 6,
+   "robust": null
+  },
+  {
+   "id": "food_supply-under_specified-101-0172",
+   "model": "food_supply",
+   "source_template": "g_set_column",
+   "label": "twin",
+   "tried": 6,
+   "valid": 6,
+   "matching": 6,
+   "robust": null
+  },
+  {
+   "id": "food_supply-under_specified-101-0176",
+   "model": "food_supply",
+   "source_template": "g_scale_column",
+   "label": "twin",
+   "tried": 6,
+   "valid": 6,
+   "matching": 6,
+   "robust": null
+  },
+  {
+   "id": "food_supply-under_specified-101-0178",
+   "model": "food_supply",
+   "source_template": "g_param",
+   "label": "twin",
+   "tried": 5,
+   "valid": 5,
+   "matching": 5,
+   "robust": null
+  },
+  {
+   "id": "food_supply-under_specified-101-0192",
+   "model": "food_supply",
+   "source_template": "g_scale_column",
+   "label": "twin",
+   "tried": 6,
+   "valid": 6,
+   "matching": 6,
+   "robust": null
+  },
+  {
+   "id": "food_supply-under_specified-101-0193",
+   "model": "food_supply",
+   "source_template": "g_set_column",
+   "label": "twin",
+   "tried": 12,
+   "valid": 12,
+   "matching": 12,
+   "robust": null
+  },
+  {
+   "id": "multiple_knapsack-under_specified-101-0003",
+   "model": "multiple_knapsack",
+   "source_template": "g_remove_row",
+   "label": "twin",
+   "tried": 4,
+   "valid": 4,
+   "matching": 4,
+   "robust": null
+  },
+  {
+   "id": "multiple_knapsack-under_specified-101-0049",
+   "model": "multiple_knapsack",
+   "source_template": "g_remove_row",
+   "label": "twin",
+   "tried": 4,
+   "valid": 4,
+   "matching": 4,
+   "robust": null
+  },
+  {
+   "id": "multiple_knapsack-under_specified-101-0053",
+   "model": "multiple_knapsack",
+   "source_template": "g_scale_column",
+   "label": "twin",
+   "tried": 6,
+   "valid": 6,
+   "matching": 6,
+   "robust": null
+  },
+  {
+   "id": "multiple_knapsack-under_specified-101-0058",
+   "model": "multiple_knapsack",
+   "source_template": "g_remove_row",
+   "label": "twin",
+   "tried": 4,
+   "valid": 4,
+   "matching": 4,
+   "robust": null
+  },
+  {
+   "id": "multiple_knapsack-under_specified-101-0067",
+   "model": "multiple_knapsack",
+   "source_template": "g_remove_row",
+   "label": "twin",
+   "tried": 4,
+   "valid": 4,
+   "matching": 4,
+   "robust": null
+  },
+  {
+   "id": "multiple_knapsack-under_specified-101-0070",
+   "model": "multiple_knapsack",
+   "source_template": "g_remove_row",
+   "label": "twin",
+   "tried": 4,
+   "valid": 4,
+   "matching": 4,
+   "robust": null
+  },
+  {
+   "id": "multiple_knapsack-under_specified-101-0153",
+   "model": "multiple_knapsack",
+   "source_template": "g_scale_column",
+   "label": "twin",
+   "tried": 6,
+   "valid": 6,
+   "matching": 6,
+   "robust": null
+  },
+  {
+   "id": "multiple_knapsack-under_specified-101-0181",
+   "model": "multiple_knapsack",
+   "source_template": "g_set_column",
+   "label": "twin",
+   "tried": 12,
+   "valid": 12,
+   "matching": 12,
+   "robust": null
+  },
+  {
+   "id": "multiple_knapsack-under_specified-101-0185",
+   "model": "multiple_knapsack",
+   "source_template": "g_add_row",
+   "label": "twin",
+   "tried": 6,
+   "valid": 6,
+   "matching": 6,
+   "robust": null
+  }
+ ],
+ "extra_generated": 2026,
+ "extra_seed": 101,
+ "robust_checked": false,
+ "seconds": 342.6
+}

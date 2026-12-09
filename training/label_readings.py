@@ -3,6 +3,8 @@
 
     python training/label_readings.py                     # current set + 40 extra draws per base model
     python training/label_readings.py --extra 0 --robust  # current set only, robust twins checked on perturbed data
+    python training/label_readings.py --skip-current --models factory_planning mining --extra 200 --seed 101 \
+        --labels-out training/results/readings_labels_s101.json --twins-out training/results/readings_twins_s101.jsonl
 
 Part 1 labels the under-specified tasks of the current benchmark (``whatifgym.tasks.current_task_files``).
 Part 2 draws more tasks from the same under-specified wrapping with ``EXTRA_SEED`` (ids never collide with the
@@ -43,11 +45,11 @@ def _record(args: tuple[Task, bool]) -> dict:
             **label_task(task, robust=robust).to_dict()}
 
 
-def _extra_for_model(args: tuple[str, int]) -> list[Task]:
+def _extra_for_model(args: tuple[str, int, int]) -> list[Task]:
     """Draw ``n`` more under-specified tasks for one model, keeping those that do not change the plan too."""
-    model, n = args
+    model, n, seed = args
     try:
-        return FAMILIES[FAMILY](model).generate(n, seed=EXTRA_SEED, max_seconds=EXTRA_MAX_SECONDS, require_effect=False)
+        return FAMILIES[FAMILY](model).generate(n, seed=seed, max_seconds=EXTRA_MAX_SECONDS, require_effect=False)
     except Exception as exc:  # noqa: BLE001 - one model failing must not lose the others
         print(f"{model}: generation failed: {type(exc).__name__}: {exc}", file=sys.stderr, flush=True)
         return []
@@ -72,24 +74,30 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--extra", type=int, default=EXTRA_PER_MODEL, help="extra draws per base model (0 = none)")
     ap.add_argument("--robust", action="store_true", help="also check twins on perturbed data (slower)")
     ap.add_argument("--jobs", type=int, default=8)
+    ap.add_argument("--seed", type=int, default=EXTRA_SEED, help="seed of the extra draws (ids carry it, so seeds never collide)")
+    ap.add_argument("--models", nargs="*", default=None, help="draw extras only for these base models (default: all)")
+    ap.add_argument("--skip-current", action="store_true", help="do not relabel the current set")
+    ap.add_argument("--labels-out", type=Path, default=OUT)
+    ap.add_argument("--twins-out", type=Path, default=TWINS_OUT)
     args = ap.parse_args(argv)
     t0 = time.time()
 
     files = [p for p in current_task_files(paraphrases=False) if p.stem.startswith(FAMILY)]
     tasks = [t for p in files for t in load_tasks(p)]
-    models = sorted({t.model for t in tasks})
+    models = sorted({t.model for t in tasks} if args.models is None else set(args.models))
     with ProcessPoolExecutor(args.jobs) as pool:
-        current = list(pool.map(_record, [(t, args.robust) for t in tasks]))
-        drawn = [t for ts in pool.map(_extra_for_model, [(m, args.extra) for m in models if args.extra > 0]) for t in ts]
+        current = [] if args.skip_current else list(pool.map(_record, [(t, args.robust) for t in tasks]))
+        drawn = [t for ts in pool.map(_extra_for_model, [(m, args.extra, args.seed) for m in models if args.extra > 0])
+                 for t in ts]
         extra = list(pool.map(_record, [(t, args.robust) for t in drawn]))
     twins = [t for t, r in zip(drawn, extra) if r["label"] == "twin"]
     seconds = round(time.time() - t0, 1)
 
     extra_twins = [r for r in extra if r["label"] == "twin"]
-    OUT.write_text(json.dumps({"current": current, "extra_twins": extra_twins, "extra_generated": len(extra),
-                               "extra_seed": EXTRA_SEED, "robust_checked": args.robust, "seconds": seconds},
-                              indent=1), encoding="utf-8")
-    save_tasks(twins, TWINS_OUT)
+    args.labels_out.write_text(json.dumps({"current": current, "extra_twins": extra_twins, "extra_generated": len(extra),
+                                           "extra_seed": args.seed, "robust_checked": args.robust, "seconds": seconds},
+                                          indent=1), encoding="utf-8")
+    save_tasks(twins, args.twins_out)
 
     counts = collections.Counter(r["label"] for r in current)
     print(f"current under-specified tasks: {len(current)} in {len(files)} files -> {dict(counts)}")
@@ -98,10 +106,10 @@ def main(argv: list[str] | None = None) -> int:
     if args.robust:
         print(f"robust twins (current): {sum(1 for r in current if r['robust'])}")
     print(f"\nextra draws: {len(extra)} -> {dict(collections.Counter(r['label'] for r in extra))}; "
-          f"{len(extra_twins)} twins kept in {TWINS_OUT.relative_to(ROOT)}")
+          f"{len(extra_twins)} twins kept in {args.twins_out}")
     _print_table("extra twins, per base model", _summary(extra_twins, "model"))
     _print_table("extra twins, per source template", _summary(extra_twins, "source_template"))
-    print(f"\nwrote {OUT.relative_to(ROOT)} in {seconds}s")
+    print(f"\nwrote {args.labels_out} in {seconds}s")
     return 0
 
 

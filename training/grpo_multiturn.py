@@ -7,10 +7,11 @@
 
 Same recipe as `grpo_pilot.py` (Unsloth 4-bit Qwen3-4B-Instruct-2507, LoRA r32, TRL GRPOTrainer with the DAPO loss,
 vLLM in-process), same prompt as `scripts/run_baseline.py`, but scored under ``ask_policy="cost"`` (a question costs
-0.05, answering without asking is scored on its result) with the question-sensitive planner. Four kinds of rows:
+``--ask-cost``, default 0.05; answering without asking is scored on its result) with the question-sensitive planner.
+Four kinds of rows:
 
 * ``ask_relevant`` / ``twin`` (turn 1): an under-specified task whose readings change / do not change the answer
-  (`training/results/readings_labels.json`; twins also from `readings_twins.jsonl`);
+  (`training/results/readings_labels.json`; twins also from `readings_twins.jsonl` and any ``--extra-twins`` file);
 * ``turn2``: an ask_relevant task whose prompt already holds the task's ``question_hint`` and the planner's reply;
 * ``clear`` (turn 1): the run 5 pool (pass rate in [0.1, 0.9]), so single-turn skill is kept.
 
@@ -24,6 +25,9 @@ A second question (in a turn-2 row or a continuation) ends the episode with 0.
 Training rows come from the train split of the training models only; evaluation (greedy, two turns) uses only the
 held-out models: every labelled ask_relevant task and every twin of them, and the first ``--eval-tasks`` of run 5's
 400 held-out evaluation tasks (clear). Per-task ``correct`` and ``asked`` strings are written for paired tests.
+
+``--sft-ask-epochs N`` first fine-tunes the same LoRA as B1's ``grpo_pilot.py --sft-data pool_ask`` does (the run 5
+pool plus asking demonstrations), saves it to ``out/lora_sft``; "before training" then scores that SFT start point.
 """
 from __future__ import annotations
 
@@ -33,8 +37,10 @@ import multiprocessing
 import random
 import sys
 import time
+import types
 from collections.abc import Callable, Iterable
 from concurrent.futures import ProcessPoolExecutor
+from functools import partial
 from pathlib import Path
 from typing import Any
 
@@ -46,6 +52,7 @@ for _p in (ROOT, ROOT / "scripts", ROOT / "training"):
 import grpo_pilot  # noqa: E402  (stdlib-only at import time; its worker initialiser fills grpo_pilot._TASKS)
 from run_baseline import SYSTEM_PROMPT, _extract_json, build_prompt  # noqa: E402
 from whatifgym.env import WhatIfEnv  # noqa: E402
+from whatifgym.scoring import ASK_COST  # noqa: E402
 from whatifgym.tasks import Task, current_task_files, load_tasks  # noqa: E402
 
 RESULTS = ROOT / "training" / "results"
@@ -69,8 +76,8 @@ Job = tuple[str, "str | None", str]          # (task id, question already asked 
 
 
 # ------------------------------------------------------------------ prompts and rows
-def make_env(task: Task) -> WhatIfEnv:
-    return WhatIfEnv([task], ask_policy=ASK_POLICY, question_sensitive=True)
+def make_env(task: Task, ask_cost: float = ASK_COST) -> WhatIfEnv:
+    return WhatIfEnv([task], ask_policy=ASK_POLICY, question_sensitive=True, ask_cost=ask_cost)
 
 
 def prompt_messages(obs: dict) -> list[dict]:
@@ -95,12 +102,28 @@ def make_row(task: Task, kind: str) -> dict:
 
 
 # ------------------------------------------------------------------ task pools
-def load_vague(labels_path: Path = LABELS_FILE, twins_path: Path = TWINS_FILE) -> tuple[list[Task], dict[str, str]]:
+def load_extra_twins(paths: Iterable[str | Path]) -> list[Task]:
+    """Every task of each file is a twin (e.g. `label_readings.py --twins-out`)."""
+    tasks = []
+    for p in paths:
+        if not Path(p).is_file():
+            raise SystemExit(f"--extra-twins: {p} not found (generate it with training/label_readings.py --twins-out)")
+        loaded = load_tasks(p)
+        if not loaded or any(t.family != "under_specified" for t in loaded):
+            raise SystemExit(f"--extra-twins: {p} is empty or holds tasks that are not under_specified")
+        tasks += loaded
+    return tasks
+
+
+def load_vague(labels_path: Path = LABELS_FILE, twins_path: Path = TWINS_FILE,
+               extra_twins: Iterable[str | Path] = ()) -> tuple[list[Task], dict[str, str]]:
     """Every labelled under-specified task (current files and extra twins) and its readings label."""
     labels = json.loads(Path(labels_path).read_text(encoding="utf-8"))
     label = {r["id"]: r["label"] for r in labels["current"] + labels["extra_twins"]}
     files = [f for f in current_task_files(paraphrases=False) if f.stem.startswith("under_specified")]
-    tasks = [t for f in files for t in load_tasks(f)] + load_tasks(twins_path)
+    extra = load_extra_twins(extra_twins)
+    label = {**label, **{t.id: "twin" for t in extra}}
+    tasks = list({t.id: t for t in [t for f in files for t in load_tasks(f)] + load_tasks(twins_path) + extra}.values())
     return [t for t in tasks if label.get(t.id) in ("ask_relevant", "twin")], label
 
 
@@ -153,11 +176,11 @@ def _failed(asked: bool) -> Result:
     return {"done": True, "reward": 0.0, "correct": False, "valid": False, "asked": asked}
 
 
-def play(task: Task, question: str | None, text: str) -> Result:
+def play(task: Task, question: str | None, text: str, ask_cost: float = ASK_COST) -> Result:
     """Replay one episode: the earlier question (if any), then ``text``. Never raises: unusable replies earn 0.
     A turn-1 question leaves the episode open: ``question`` and the turn-2 ``prompt`` are returned for the
     continuation. A second question ends it with 0."""
-    env = make_env(task)
+    env = make_env(task, ask_cost)
     env.reset(task)
     if question is not None:
         env.step({"type": "ask", "text": question})
@@ -180,10 +203,10 @@ def play(task: Task, question: str | None, text: str) -> Result:
             "question": env.dialogue[-2]["text"], "prompt": prompt_messages(obs)}
 
 
-def _play_job(job: Job) -> Result:
+def _play_job(job: Job, ask_cost: float = ASK_COST) -> Result:
     """Worker side: the tasks were loaded by grpo_pilot._init_worker."""
     task_id, question, text = job
-    return play(grpo_pilot._TASKS[task_id], question, text)
+    return play(grpo_pilot._TASKS[task_id], question, text, ask_cost)
 
 
 def run_episodes(jobs: list[Job], play_many: Callable[[list[Job]], list[Result]],
@@ -268,7 +291,7 @@ def _rates(path: str | None) -> dict[str, float]:
 def assemble(args, all_tasks: dict[str, Task]) -> tuple[dict[str, list[dict]], dict[str, list[dict]]]:
     """(training pools by kind, evaluation sets by name), before the prompt-length filter."""
     holdout = set(args.holdout_models)
-    vague, label = load_vague()
+    vague, label = load_vague(extra_twins=args.extra_twins)
     train_vague = vague_pools(vague, label, holdout, train=True)
     lo, hi = args.pass_range
     pools = {"ask_relevant": [make_row(t, "ask_relevant") for t in train_vague["ask_relevant"]],
@@ -288,6 +311,21 @@ def assemble(args, all_tasks: dict[str, Task]) -> tuple[dict[str, list[dict]], d
         ids = json.loads(RUN5_EVAL_IDS.read_text(encoding="utf-8"))["heldout_models"][:args.eval_tasks]
         evals["clear"] = [make_row(all_tasks[i], "clear") for i in ids]
     return pools, evals
+
+
+def sft_ask_rows(args, tokenizer) -> list[dict]:
+    """B1's ``--sft-data pool_ask`` rows: the run 5 pool (single-turn train split of the training models, run 5 pass
+    rate in ``--pass-range``) plus ``grpo_pilot.ask_demo_rows``. ``--smoke`` keeps a seeded draw of ``sft_limit``."""
+    holdout = set(args.holdout_models)
+    rates, (lo, hi) = _rates(args.clear_pass_rates), args.pass_range
+    single = grpo_pilot.task_files(families_excluded=("under_specified",))
+    rows = [r for r in grpo_pilot.build_rows(single, tokenizer, args.max_prompt_tokens, None, args.seed)
+            if r["model"] not in holdout and lo <= rates.get(r["task_id"], -1.0) <= hi]
+    print(f"SFT pool: {len(rows)} run 5 pool tasks", flush=True)
+    rows += grpo_pilot.ask_demo_rows(tokenizer, holdout, args.max_prompt_tokens, args.seed)
+    if args.sft_limit:
+        rows = random.Random(args.seed).sample(rows, min(args.sft_limit, len(rows)))
+    return rows
 
 
 def clear_eval_fallback(files: list[str], tokenizer, args) -> list[dict]:
@@ -401,11 +439,22 @@ def parse_args(argv=None):
     ap.add_argument("--pass-rates", default=None, help="pass_rates.json from --measure-pass: keep new rows ...")
     ap.add_argument("--pass-range", type=float, nargs=2, default=(0.1, 0.9), help="... with a pass rate in [LO, HI]")
     ap.add_argument("--clear-pass-rates", default=str(CLEAR_PASS_RATES), help="run 5 rates of the clear pool")
+    ap.add_argument("--ask-cost", type=float, default=ASK_COST, help="reward charged per question (cost policy)")
+    ap.add_argument("--extra-twins", nargs="+", default=[], metavar="PATH",
+                    help="more twin task files (every task a twin); same train-split / held-out rules as the others")
+    ap.add_argument("--sft-ask-epochs", type=float, default=0,
+                    help="first SFT the LoRA as B1 --sft-data pool_ask does (saved to out/lora_sft); 0 = off")
+    ap.add_argument("--sft-lr", type=float, default=1e-4, help="learning rate of the SFT phase")
     ap.add_argument("--out", default=str(ROOT / "results" / "training" / "e3"))
     args = ap.parse_args(argv)
-    args.eval_limit = None
+    if not 0.0 <= args.ask_cost <= 1.0:
+        ap.error(f"--ask-cost must be in [0, 1], got {args.ask_cost}")
+    missing = [p for p in args.extra_twins if not Path(p).is_file()]
+    if missing:
+        ap.error(f"--extra-twins: not found: {missing} (generate with training/label_readings.py --twins-out)")
+    args.eval_limit = args.sft_limit = None
     if args.smoke:
-        args.max_steps, args.rows, args.eval_limit = 5, 20, 20
+        args.max_steps, args.rows, args.eval_limit, args.sft_limit = 5, 20, 20, 20
         args.eval_every = 2 if args.eval_every else 0
     args.rows = args.rows or args.max_steps * args.grad_accum
     return args
@@ -415,7 +464,7 @@ def main(argv=None) -> int:
     args = parse_args(argv)
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
-    files = grpo_pilot.task_files(families_excluded=()) + [str(TWINS_FILE)]
+    files = grpo_pilot.task_files(families_excluded=()) + [str(TWINS_FILE)] + [str(p) for p in args.extra_twins]
     all_tasks = {t.id: t for f in files for t in load_tasks(f)}
     pools, evals = assemble(args, all_tasks)
 
@@ -444,7 +493,7 @@ def main(argv=None) -> int:
     # spawn, not fork: this process already holds CUDA and vLLM threads, and a forked child can hang on them
     pool = ProcessPoolExecutor(max_workers=args.workers, initializer=grpo_pilot._init_worker, initargs=(files,),
                                mp_context=multiprocessing.get_context("spawn"))
-    play_many = lambda jobs: list(pool.map(_play_job, jobs))  # noqa: E731
+    play_many = lambda jobs: list(pool.map(partial(_play_job, ask_cost=args.ask_cost), jobs))  # noqa: E731
     gen = lambda temperature, lora=lambda: None: make_generate(  # noqa: E731
         model, tokenizer, args.max_completion, max_len, temperature, lora)
     if args.measure_pass:
@@ -456,8 +505,15 @@ def main(argv=None) -> int:
     mix = {k: sum(r["kind"] == k for r in rows) for k in KINDS}
     print(f"MIX {json.dumps({'rows': mix, 'unique': {k: len(v) for k, v in pools.items()}})}", flush=True)
     greedy_with = lambda lora: gen(0.0, lora)  # noqa: E731
-    eval_before = evaluate_all(evals, play_many, greedy_with(lambda: None))
-    print(f"EVAL before training: {json.dumps(eval_before)}", flush=True)
+    sft_info, start_lora = None, None
+    if args.sft_ask_epochs > 0:   # B1's order: SFT trains this in-memory LoRA, which GRPO then continues
+        sft_args = types.SimpleNamespace(sft_lr=args.sft_lr, sft_epochs=args.sft_ask_epochs, grad_accum=args.grad_accum,
+                                         max_prompt_tokens=args.max_prompt_tokens, max_completion=args.max_completion,
+                                         seed=args.seed, sft_data="pool_ask")
+        sft_info = grpo_pilot.supervised_phase(model, tokenizer, sft_ask_rows(args, tokenizer), sft_args, out)
+        start_lora = model.load_lora(str(out / "lora_sft"))
+    eval_before = evaluate_all(evals, play_many, greedy_with(lambda: start_lora))
+    print(f"EVAL before training ({'sft_pool_ask' if sft_info else 'base'}): {json.dumps(eval_before)}", flush=True)
 
     # on-policy continuations: the live LoRA tensors, a fresh vLLM adapter id per batch (Unsloth's rollout call)
     policy = gen(1.0, lambda: model.load_lora(CONTINUATION_LORA, load_tensors=True))
@@ -485,7 +541,8 @@ def main(argv=None) -> int:
     (out / "log_history.json").write_text(json.dumps(history, indent=1), encoding="utf-8")
     summary = {
         "model": args.model, "seed": args.seed, "holdout_models": sorted(args.holdout_models),
-        "ask_policy": ASK_POLICY, "question_sensitive": True, "mix_weights": dict(zip(KINDS, args.mix)),
+        "ask_policy": ASK_POLICY, "ask_cost": args.ask_cost, "extra_twins": args.extra_twins, "sft": sft_info,
+        "start": "sft_pool_ask" if sft_info else "base", "question_sensitive": True, "mix_weights": dict(zip(KINDS, args.mix)),
         "mix_rows": mix, "unique_rows": {k: len(v) for k, v in pools.items()}, "pass_rates": args.pass_rates,
         "pass_range": list(args.pass_range), "steps": args.max_steps, "num_generations": args.num_generations,
         "prompts_per_step": args.grad_accum, "eval_before": eval_before, "eval_after": eval_after,

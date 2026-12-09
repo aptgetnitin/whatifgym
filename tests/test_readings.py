@@ -77,6 +77,30 @@ def test_env_threads_the_cost_policy():
     assert done and reward == 1.1 and not info["score"]["route_correct"]
 
 
+def test_ask_cost_is_configurable_and_defaults_to_the_constant():
+    ref = solve_scenario(M, {"version": "0.1", "data_changes": []}).to_dict()
+    cost = lambda **kw: score_episode(ref, ref, valid_dsl=True, ask_policy="cost", ask_needed=True, **kw)  # noqa: E731
+    assert cost(asked=True, ask_cost=0.2).reward == pytest.approx(0.9)       # 1.1 - 0.2
+    assert cost(asked=False, ask_cost=0.2).reward == pytest.approx(1.1)      # not asking is not charged
+    assert cost(asked=True).reward == cost(asked=True, ask_cost=ASK_COST).reward == pytest.approx(1.05)
+    wrong = score_episode(ref, None, valid_dsl=True, asked=True, ask_needed=True, ask_policy="cost", ask_cost=0.2)
+    assert wrong.reward == 0.0                                                # 0.1 - 0.2, floored at 0
+    required = score_episode(ref, ref, valid_dsl=True, asked=True, ask_needed=False, ask_cost=0.9)
+    assert required.reward == pytest.approx(0.9)                              # "required" ignores ask_cost
+
+    task = _task(_cap(550))
+    for ask_cost, expected in ((0.2, 0.9), (None, 1.05)):
+        env = WhatIfEnv([task], ask_policy="cost") if ask_cost is None else WhatIfEnv([task], ask_policy="cost",
+                                                                                   ask_cost=ask_cost)
+        env.reset(task)
+        env.step({"type": "ask", "text": "At what level?"})
+        _, reward, done, _ = env.step({"type": "scenario", "scenario": task.scenario})
+        assert done and reward == pytest.approx(expected)
+    for bad in (-0.1, 1.5, "0.2", True, None):
+        with pytest.raises(ValueError):
+            WhatIfEnv([task], ask_cost=bad)
+
+
 def test_planner_cue_word_routing():
     change = {"op": "scale", "table": "max_sales", "column": "max_sales",
               "where": {"product": "Prod7", "month": "Jun"}, "factor": 0.6}
