@@ -1,0 +1,149 @@
+{
+ "model": "unsloth/Qwen3-4B-Instruct-2507",
+ "seed": 2,
+ "holdout_models": [
+  "airline_planning",
+  "assignment_with_constraints",
+  "covid19_facility_location",
+  "drone_network",
+  "economic_planning",
+  "fantasy_basketball",
+  "jobshop_ft06",
+  "manpower_planning",
+  "mining",
+  "optimize_power_schedule",
+  "power_generation_hydro",
+  "railway_dispatching",
+  "single_machine_scheduling",
+  "technician_routing_scheduling"
+ ],
+ "steps": 0,
+ "tasks": 176,
+ "sft": {
+  "rows": 408,
+  "data": "pool_ask",
+  "epochs": 3.0,
+  "lr": 0.0001,
+  "seconds": 1245.9,
+  "loss_first": 2.2908267974853516,
+  "loss_last": 0.09228119254112244,
+  "dropped_config_options": [
+   "warmup_ratio"
+  ]
+ },
+ "eval_before": {
+  "test": {
+   "tasks": 131,
+   "accuracy": 0.5191,
+   "valid": 0.7023,
+   "mean_reward": 0.5893,
+   "accuracy_by_family": {
+    "chained_scenario": 0.529,
+    "data_change": 0.71,
+    "fixed_decision": 0.812,
+    "infeasible_request": 0.636,
+    "logical_rule": 0.136,
+    "new_limit": 0.462,
+    "objective_change": 0.4,
+    "relative_rule": 0.429,
+    "relax_remove": 0.0
+   },
+   "correct": "11011111001110110011001110000100110111011101011000100010101110001010100001110001001110110110111011010001110110001100100011010010100"
+  },
+  "heldout_models": {
+   "tasks": 400,
+   "accuracy": 0.52,
+   "valid": 0.7,
+   "mean_reward": 0.59,
+   "accuracy_by_family": {
+    "chained_scenario": 0.623,
+    "data_change": 0.684,
+    "fixed_decision": 0.717,
+    "infeasible_request": 0.5,
+    "logical_rule": 0.22,
+    "new_limit": 0.711,
+    "objective_change": 0.5,
+    "relative_rule": 0.175,
+    "relax_remove": 0.429
+   },
+   "correct": "0110011000000001010000111100001111010000010100001111001011010100011010111111110011001110010110110100001111011101111111100111110011000110010111100111010011100110010000001101001001100001100110011100011110010001100101100110111010001010101111101000110110101100111000111100100011110100101111010100010111001101110011100101110011100011100000011101110101011110101111110010111011100100011110100001000000000010"
+  }
+ },
+ "eval_after_sft": {
+  "test": {
+   "tasks": 131,
+   "accuracy": 0.8168,
+   "valid": 0.9542,
+   "mean_reward": 0.9122,
+   "accuracy_by_family": {
+    "chained_scenario": 0.824,
+    "data_change": 1.0,
+    "fixed_decision": 0.938,
+    "infeasible_request": 1.0,
+    "logical_rule": 0.182,
+    "new_limit": 0.923,
+    "objective_change": 1.0,
+    "relative_rule": 1.0,
+    "relax_remove": 0.5
+   },
+   "correct": "11011111111111110111101111011110111111111111110111110101101111111110110011111101011111111111111111111001110110101111101011110010111"
+  },
+  "heldout_models": {
+   "tasks": 400,
+   "accuracy": 0.8475,
+   "valid": 0.915,
+   "mean_reward": 0.939,
+   "accuracy_by_family": {
+    "chained_scenario": 0.852,
+    "data_change": 0.86,
+    "fixed_decision": 1.0,
+    "infeasible_request": 0.975,
+    "logical_rule": 0.244,
+    "new_limit": 1.0,
+    "objective_change": 0.781,
+    "relative_rule": 0.912,
+    "relax_remove": 1.0
+   },
+   "correct": "1111111010111111111011110101101111111110111110001111111101111111111010111011110111111111111011111011111111110101110111111111110111111110110111111111111111110110010111101111110111111111111110011011111111111011111111110110111111111111111111111101101111001111011101111101111111110101011111010111011111111111111111111111111011111111111100111110101100111111101111101111111111111111111111111101111011011110"
+  }
+ },
+ "eval_after": {
+  "test": {
+   "tasks": 131,
+   "accuracy": 0.8168,
+   "valid": 0.9542,
+   "mean_reward": 0.9122,
+   "accuracy_by_family": {
+    "chained_scenario": 0.824,
+    "data_change": 1.0,
+    "fixed_decision": 0.938,
+    "infeasible_request": 1.0,
+    "logical_rule": 0.182,
+    "new_limit": 0.923,
+    "objective_change": 1.0,
+    "relative_rule": 1.0,
+    "relax_remove": 0.5
+   },
+   "correct": "11011111111111110111101111011110111111111111110111110101101111111110110011111101011111111111111111111001110110101111101011110010111"
+  },
+  "heldout_models": {
+   "tasks": 400,
+   "accuracy": 0.8475,
+   "valid": 0.915,
+   "mean_reward": 0.939,
+   "accuracy_by_family": {
+    "chained_scenario": 0.852,
+    "data_change": 0.86,
+    "fixed_decision": 1.0,
+    "infeasible_request": 0.975,
+    "logical_rule": 0.244,
+    "new_limit": 1.0,
+    "objective_change": 0.781,
+    "relative_rule": 0.912,
+    "relax_remove": 1.0
+   },
+   "correct": "1111111010111111111011110101101111111110111110001111111101111111111010111011110111111111111011111011111111110101110111111111110111111110110111111111111111110110010111101111110111111111111110011011111111111011111111110110111111111111111111111101101111001111011101111101111111110101011111010111011111111111111111111111111011111111111100111110101100111111101111101111111111111111111111111101111011011110"
+  }
+ },
+ "gpu": "NVIDIA GeForce RTX 4090"
+}

@@ -783,7 +783,8 @@ flowchart TB
 | done | Untrained LLMs on the current set (3,722 tasks, 25 base models, Nov 12): Qwen3 4B 25.3 %, 8B 59.1 %, 14B 72.2 %, gpt-oss 20B 89.4 % |
 | next | Frontier models on all 10 families, with pinned ids: DeepSeek V4 (open weights) and Claude Fable 5.2 on a subset |
 | done | Readings and twins: 5 of 486 current under-specified tasks are twins; 172 extra twins generated; `ask_policy="cost"` and a question-sensitive planner (Dec 8) |
-| next | Supervised fine-tuning on the pool's gold scenarios, alone and followed by GRPO (the baseline that isolates what RL adds) |
+| done | Supervised baselines (Dec 8–9, 3 seeds each): on the 2,078 held-out tasks SFT on the 176 pool tasks reaches 73.1 % (GRPO 60.9 %, base 48.3 %), SFT then GRPO 75.6 %, SFT on 669 candidates 79.0 % (1 seed), SFT with asking demonstrations 86.4 %; SFT without asking demonstrations never asks. Details in `training/RUNPOD.md` (B1) |
+| done | Reproducible mutation test (`scripts/mutation_test.py`: 218 of 1,458 non-equivalent mutants accepted, 15.0 %) and a stricter perturbed-data scorer (`training/strict_score.py --perturb strong`: rejects 27 % of those, rankings unchanged) |
 | next | Two-turn GRPO on under-specified tasks and twins, with `ask_policy="cost"` and the question-sensitive planner |
 | done | All 10 families: `infeasible_request` and `chained_scenario` built Oct 7 |
 | done | Shared outcomes removed: 16 files regenerated as `_v1`, 4 paraphrase files dropped; probe 1.7 % (Nov 1) |

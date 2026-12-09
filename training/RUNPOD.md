@@ -485,6 +485,29 @@ Timeline (UTC, Dec 9): seed 2 training exit 0 01:36:03, scoring exit 0 01:58:07,
 
 SFT: 176 rows × 3 epochs in 585 s and 598 s, loss 2.16 → 0.07 and 1.85 → 0.08. GRPO after SFT: 160 steps.
 
+Seed 1 (Dec 9): scoring exit 0 02:45:46, archive 02:46:29 (424,354,948 bytes, sha256 `9e438899…7d1b316`). The proxy dropped the 424 MB download at 87 MB three times (curl exit 56); the pod split the archive into 40 MB parts (`split -b 40000000`), which downloaded and reassembled to the same sha256 at 03:23. Terminated 03:24.
+
+**SFT with asking demonstrations** (`SFT_DATA=pool_ask GRPO_STEPS=0 CAND=no`, code `0234db90`): pods `y8giyzo4rlqjr1` (seed 1), `bqv4rj1q0yjzv5` (seed 2, EUR-IS-1), `dm63vd6r46eake` (seed 3, US-IL-1), secure RTX 4090, $0.89/hr, created 02:27 UTC, on-pod deadline 5,400 s. One create was refused ("This machine does not have the resources"); a second placed. SFT on 408 rows (176 pool + 232 asking rows from 116 under-specified tasks; 45 too long) × 3 epochs: 1,246 to 1,356 s. Archives checked (sha256 `9222a2c9…`, `2d0de95c…`, `7d21d20a…`); all three terminated by 03:25. `list-pods` empty afterwards.
+
+**Cost:** balance $25.75 before the smoke test, **$15.94** after the last termination (`get-balance`), so B1, the asking variant, the smoke test and the community-host attempts together cost **$9.81**.
+
+**Results** (full-set scoring, `training/compare_runs.py`; means over seeds; `training/results/b1_table.json`, `b1_compare.json`):
+
+| | All 3,722 | 2,078 held-out | 11 later held-out | Clear held-out | New clear templates (112) | Under-specified held-out | Asks first | Valid but wrong |
+|---|---|---|---|---|---|---|---|---|
+| Training base | 49.4 | 48.3 | 46.6 | 52.7 | 29.5 | 18.4 | 38 % | 23.8 |
+| GRPO (run 5) | 62.7 | 60.9 | 60.1 | 67.2 | 36.6 | 18.0 | 24 % | 24.7 |
+| SFT, 176 pool tasks | 73.9 | 73.1 | 71.0 | 83.8 | 38.7 | 0.0 | 0 % | 19.1 |
+| SFT → GRPO 160 steps | 76.0 | 75.6 | 73.6 | 86.6 | 39.6 | 0.1 | 0 % | 18.3 |
+| SFT, 669 candidates (seed 1) | 80.5 | 79.0 | 77.9 | 90.6 | – | 0.0 | 0 % | 16.3 |
+| SFT + asking demonstrations | 87.2 | 86.4 | 85.3 | 85.5 | 48.8 | 92.6 | 97 % | 8.1 |
+
+- GRPO on top of SFT, held-out tasks gained/lost: 56/21, 109/26, 66/28 (exact McNemar p = 8.2e-5, 2.8e-13, 1.1e-4).
+- Every SFT model without asking demonstrations asks on 0 of 486 under-specified tasks. With them it asks on 97 % and on 0 of 3,236 clear tasks, but also on 4 of the 5 current twins.
+- On the 400 held-out tasks scored during training: SFT 84.8 / 85.8 / –, SFT → GRPO 88.0 / 88.3 / – (seeds 2 / 3).
+
+Kept: score records in `results/baselines/pod/sft-*`, summaries `training/results/b1_*_summary.json`; adapters (about 130 MB each) in `private/adapters/b1/` on the Mac, outside the repository.
+
 ## Problems hit, in order
 
 1. `check_gpu.py` said `not sm_89` on the RTX 4090: a false alarm, fixed in `da6e3a8` (an `sm_86` build runs on `sm_89`).
