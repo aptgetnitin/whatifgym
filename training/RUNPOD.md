@@ -533,6 +533,47 @@ Reading: **no seed learns to ask selectively.** Seed 1 learns "ask less" everywh
 
 Kept: summaries and log histories in `training/results/e3_seed{1,2,3}_*.json`; adapters (`lora`, `lora_sft`) in `private/adapters/e3/seed{N}/`; raw archives and train logs in `private/e3/`, outside the repository.
 
+## B2 on the training stack: inference-only fixes for the trained models (Dec 9, Pacific)
+
+Goal: score the training base and the kept adapters with the B2 fixes (two retries with the validator's errors, all twelve documented examples in the prompt), on the 2,078 held-out template tasks, on the same 4-bit vLLM stack as training, so the inference-only and training rows of the paper's table share one stack and show whether the gains add. No training. Code `7d4a4f12`: `score_models.py --held-out --prompt-examples all --retry-invalid 2`; `training/pod_score_fixes.sh SECRET WORKERS GROUP` (group a: base with retries only, then base, GRPO run 5 ×3 and SFT + asking ×3 with both; group b: SFT ×3 and SFT → GRPO ×3 with both). "Examples only" is read off the "both" run: the first answer is the same greedy answer, so an episode that was retried counts as invalid. Adapters uploaded from `private/adapters/` as `.tgz` with PUT to `training/pod_file_server.py` behind a one-time secret path, `SHA256SUMS` last and checked on the pod.
+
+Budget: balance $7.80 (`get-balance`); secure RTX 4090 $0.89/hr (catalog read; stock "low", EUR-IS-1 only); on-pod deadline 7,200 s per pod (cap $1.78 each).
+
+Pods: `ao0li78kens1ut` (US-IL-1, created 19:00:59 UTC = 11:00 AM Pacific) had `GPU_CHECK False` ("CUDA unknown error", as on the Dec 8 community hosts) and was terminated at 11:01 (about $0.02). Second group-b create refused twice for capacity. Group a: `o17qj5ucwejl6n` (secure, 16 vCPU, created 19:02:16 UTC, GPU check True, 14 workers); group b: `ixsgqb242s71nf` (EU-RO-1, 16 vCPU, created 19:04:01 UTC, GPU check True, 12 workers). Uploads (6 adapters, about 674 MB per pod) took under 2 minutes each, every PUT first try.
+
+Group b finished (`SCORE_EXIT 0` at 19:55:57 UTC), was downloaded with its sha256 checked (766,875 bytes) and terminated; the six `*+ex+r2` folders and the derived `+ex` folders are in `results/baselines/pod/`. Held-out means over 3 seeds (`training/b2_vllm_table.py`):
+
+| Model | Fix | All | Valid | Clear | New (112) |
+|---|---|---|---|---|---|
+| SFT | none | 73.1 | 92.4 | 83.8 | 38.7 |
+| SFT | examples | 72.2 | 92.0 | 82.4 | 44.6 |
+| SFT | both | 73.3 | 99.1 | 83.7 | 45.8 |
+| SFT → GRPO | none | 75.6 | 93.8 | 86.6 | 39.6 |
+| SFT → GRPO | examples | 73.5 | 92.6 | 83.7 | 44.6 |
+| SFT → GRPO | both | 74.5 | 99.3 | 84.9 | 45.5 |
+
+Group a was lost. Setup ran slowly (done 19:11:54 UTC); base with retries ended at 19:30:08 (58.04 % held-out, 90.62 % valid) and base with both fixes later reached 59.0 % (89.8 % valid) in the status file, then it moved on to the six adapters. Billing for `o17qj5ucwejl6n` stops at about 20:35 UTC (12:35 PM Pacific), 27 minutes before the on-pod deadline, with no `TAR_DONE` and no failure line; at 1:34 PM `list-pods` was empty and the status URL returned nothing. The cause is not known: the pod script never removes the pod, so it was the host or the platform. Nothing from group a reached the Mac (only status lines were seen), so the base, GRPO and SFT + asking rows with the fixes are missing. The watcher kept polling a vanished pod for an hour; it should treat an unreachable status URL as a failure, and the pod should publish each model's results as soon as it finishes rather than one archive at the end.
+
+Cost: pod A $1.37 (`list-pod-billing`); balance $7.80 → $5.20, so $2.60 in all for the three pods.
+
+Rerun of group a (user's go at 2:03 PM): `training/pod_score_fixes.sh` now serves each scored model as `LABEL.tgz` with a `PART LABEL SHA256 BYTES` status line as soon as it is scored (`8995ff3c`), and the Mac's watcher fetches each part and gives up after 5 failed status polls in a row. Pod `49n3z984yz47zl` (secure, US-IL-1, 21 vCPU, created 22:04:44 UTC = 2:04 PM Pacific, GPU check True, 14 workers): setup 25 s, uploads 20 s, base with retries done 22:20, every model 12 to 15 minutes, `ALL_PUBLISHED` 23:51:17 UTC (3:51 PM), all 8 parts sha256-checked, terminated at 3:52 PM (204, `list-pods` empty). Base with retries scored 58.52 % here against 58.04 % on the lost pod (same code and flags): vLLM batching is not bit-exact, so half a point is run-to-run noise. Balance $5.20 → $3.65 ($1.55); the B2 training-stack scoring cost $4.15 in all.
+
+Full table (`training/b2_vllm_table.py`, which writes `training/results/b2_vllm_table.json`): held-out means over seeds, and exact McNemar against the same models without the fix, pooling each seed's paired tasks (all 2,078 / clear 1,812 / new 112 per seed):
+
+| Model | Fix | All | Valid | Clear | New | Under | vs none: all; clear; new |
+|---|---|---|---|---|---|---|---|
+| Untrained | none | 48.3 | 72.9 | 52.7 | 29.5 | 18.4 | |
+| Untrained | retries | 58.5 | 91.2 | 64.2 | 34.8 | 19.6 | +228/−16, p = 4e-49; +221/−12; +7/−1, p = 0.07 |
+| Untrained | both | 59.0 | 89.8 | 64.2 | 43.8 | 23.7 | +359/−137, p = 6e-24; +320/−112; +20/−4, p = 0.002 |
+| GRPO | none | 60.9 | 85.6 | 67.2 | 36.6 | 18.0 | |
+| GRPO | both | 65.9 | 92.5 | 71.9 | 51.5 | 25.2 | +730/−420, p = 5e-20; +594/−341, p = 1e-16; +52/−2, p = 2e-13 |
+| SFT | both | 73.3 | 99.1 | 83.7 | 45.8 | 2.6 | +343/−328, p = 0.59; +322/−328, p = 0.84; +34/−10, p = 4e-4 |
+| SFT → GRPO | both | 74.5 | 99.3 | 84.9 | 45.5 | 3.9 | +269/−335, p = 0.008; +239/−335, p = 7e-5; +31/−11, p = 0.003 |
+| SFT + asking | none | 86.4 | 94.1 | 85.6 | 48.8 | 92.6 | |
+| SFT + asking | both | 86.9 | 97.3 | 85.6 | 52.9 | 95.9 | +264/−234, p = 0.19; +226/−222, p = 0.89; +22/−8, p = 0.016 |
+
+Reading: the twelve examples raise accuracy on new kinds of question for every model (4 to 15 points, all p < 0.02 pooled); retries turn invalid answers valid. Together they add 5 points overall to GRPO and 10.7 to the untrained model, nothing overall to SFT or SFT + asking, and cost SFT → GRPO about 1 point (1.7 on clear tasks). Examples without retries cost every model 1 to 3 points on clear tasks. Pooling seeds treats three seeds' answers to one task as separate pairs, so the p-values are optimistic where seeds agree.
+
 ## Problems hit, in order
 
 1. `check_gpu.py` said `not sm_89` on the RTX 4090: a false alarm, fixed in `da6e3a8` (an `sm_86` build runs on `sm_89`).

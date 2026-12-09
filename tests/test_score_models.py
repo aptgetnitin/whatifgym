@@ -48,3 +48,16 @@ def test_all_examples_prompt_is_longer():
     full = score_models._play((task.id, [], "t"))["prompt"]
     assert len(full) > len(short)
     score_models._init_worker([], "default", 0)
+
+
+def test_first_answers_scores_retried_episodes_invalid(tmp_path):
+    import b2_vllm_table
+    src, dst = tmp_path / "x+ex+r2", tmp_path / "x+ex"
+    src.mkdir()
+    recs = [{"task_id": "a", "correct": True, "valid_dsl": True, "reward": 1.0, "agent_state": {"invalid_retries": [{}]}},
+            {"task_id": "b", "correct": True, "valid_dsl": True, "reward": 1.0, "agent_state": {}}]
+    (src / "m.f_v0.jsonl").write_text("".join(json.dumps(r) + "\n" for r in recs))
+    b2_vllm_table.first_answers(src, dst)
+    out = [json.loads(line) for line in (dst / "m.f_v0.jsonl").read_text().splitlines()]
+    assert (out[0]["correct"], out[0]["valid_dsl"]) == (False, False)
+    assert out[1] == recs[1]

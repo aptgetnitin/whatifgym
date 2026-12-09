@@ -1,0 +1,382 @@
+[
+ {
+  "row": "Untrained",
+  "fix": "none",
+  "seeds": 1,
+  "all": 48.3,
+  "valid": 72.9,
+  "clear": 52.7,
+  "new": 29.5,
+  "under_specified": 18.4
+ },
+ {
+  "row": "Untrained",
+  "fix": "+r2",
+  "seeds": 1,
+  "all": 58.5,
+  "valid": 91.2,
+  "clear": 64.2,
+  "new": 34.8,
+  "under_specified": 19.6,
+  "vs_none": {
+   "all": {
+    "gained": 228,
+    "lost": 16,
+    "n": 2078,
+    "p": 3.470275235450965e-49
+   },
+   "clear": {
+    "gained": 221,
+    "lost": 12,
+    "n": 1812,
+    "p": 6.136091114885037e-51
+   },
+   "new": {
+    "gained": 7,
+    "lost": 1,
+    "n": 112,
+    "p": 0.0703125
+   }
+  }
+ },
+ {
+  "row": "Untrained",
+  "fix": "+ex",
+  "seeds": 1,
+  "all": 46.8,
+  "valid": 66.7,
+  "clear": 50.9,
+  "new": 35.7,
+  "under_specified": 18.8,
+  "vs_none": {
+   "all": {
+    "gained": 196,
+    "lost": 227,
+    "n": 2078,
+    "p": 0.1445723311118443
+   },
+   "clear": {
+    "gained": 168,
+    "lost": 200,
+    "n": 1812,
+    "p": 0.10596966483813788
+   },
+   "new": {
+    "gained": 14,
+    "lost": 7,
+    "n": 112,
+    "p": 0.18924713134765625
+   }
+  }
+ },
+ {
+  "row": "Untrained",
+  "fix": "+ex+r2",
+  "seeds": 1,
+  "all": 59.0,
+  "valid": 89.8,
+  "clear": 64.2,
+  "new": 43.8,
+  "under_specified": 23.7,
+  "vs_none": {
+   "all": {
+    "gained": 359,
+    "lost": 137,
+    "n": 2078,
+    "p": 5.601192419025842e-24
+   },
+   "clear": {
+    "gained": 320,
+    "lost": 112,
+    "n": 1812,
+    "p": 2.8226123681002267e-24
+   },
+   "new": {
+    "gained": 20,
+    "lost": 4,
+    "n": 112,
+    "p": 0.001543879508972168
+   }
+  }
+ },
+ {
+  "row": "GRPO",
+  "fix": "none",
+  "seeds": 3,
+  "all": 60.9,
+  "valid": 85.6,
+  "clear": 67.2,
+  "new": 36.6,
+  "under_specified": 18.0
+ },
+ {
+  "row": "GRPO",
+  "fix": "+ex",
+  "seeds": 3,
+  "all": 59.7,
+  "valid": 80.4,
+  "clear": 65.5,
+  "new": 46.7,
+  "under_specified": 20.8,
+  "vs_none": {
+   "all": {
+    "gained": 553,
+    "lost": 629,
+    "n": 6234,
+    "p": 0.029104712476285325
+   },
+   "clear": {
+    "gained": 448,
+    "lost": 546,
+    "n": 5436,
+    "p": 0.0020780530578247457
+   },
+   "new": {
+    "gained": 45,
+    "lost": 11,
+    "n": 336,
+    "p": 5.37831811014966e-06
+   }
+  }
+ },
+ {
+  "row": "GRPO",
+  "fix": "+ex+r2",
+  "seeds": 3,
+  "all": 65.9,
+  "valid": 92.5,
+  "clear": 71.9,
+  "new": 51.5,
+  "under_specified": 25.2,
+  "vs_none": {
+   "all": {
+    "gained": 730,
+    "lost": 420,
+    "n": 6234,
+    "p": 4.839588682767882e-20
+   },
+   "clear": {
+    "gained": 594,
+    "lost": 341,
+    "n": 5436,
+    "p": 1.1157605138650018e-16
+   },
+   "new": {
+    "gained": 52,
+    "lost": 2,
+    "n": 336,
+    "p": 1.6497914145929826e-13
+   }
+  }
+ },
+ {
+  "row": "SFT",
+  "fix": "none",
+  "seeds": 3,
+  "all": 73.1,
+  "valid": 92.4,
+  "clear": 83.8,
+  "new": 38.7,
+  "under_specified": 0.0
+ },
+ {
+  "row": "SFT",
+  "fix": "+ex",
+  "seeds": 3,
+  "all": 72.2,
+  "valid": 92.0,
+  "clear": 82.4,
+  "new": 44.6,
+  "under_specified": 2.6,
+  "vs_none": {
+   "all": {
+    "gained": 302,
+    "lost": 353,
+    "n": 6234,
+    "p": 0.050658314723190254
+   },
+   "clear": {
+    "gained": 281,
+    "lost": 353,
+    "n": 5436,
+    "p": 0.004767194029834712
+   },
+   "new": {
+    "gained": 30,
+    "lost": 10,
+    "n": 336,
+    "p": 0.0022214337732293643
+   }
+  }
+ },
+ {
+  "row": "SFT",
+  "fix": "+ex+r2",
+  "seeds": 3,
+  "all": 73.3,
+  "valid": 99.1,
+  "clear": 83.7,
+  "new": 45.8,
+  "under_specified": 2.6,
+  "vs_none": {
+   "all": {
+    "gained": 343,
+    "lost": 328,
+    "n": 6234,
+    "p": 0.5889099389735688
+   },
+   "clear": {
+    "gained": 322,
+    "lost": 328,
+    "n": 5436,
+    "p": 0.8445382331741883
+   },
+   "new": {
+    "gained": 34,
+    "lost": 10,
+    "n": 336,
+    "p": 0.00038813090293388086
+   }
+  }
+ },
+ {
+  "row": "SFT -> GRPO",
+  "fix": "none",
+  "seeds": 3,
+  "all": 75.6,
+  "valid": 93.8,
+  "clear": 86.6,
+  "new": 39.6,
+  "under_specified": 0.1
+ },
+ {
+  "row": "SFT -> GRPO",
+  "fix": "+ex",
+  "seeds": 3,
+  "all": 73.5,
+  "valid": 92.6,
+  "clear": 83.7,
+  "new": 44.6,
+  "under_specified": 3.9,
+  "vs_none": {
+   "all": {
+    "gained": 233,
+    "lost": 362,
+    "n": 6234,
+    "p": 1.3842617223039803e-07
+   },
+   "clear": {
+    "gained": 203,
+    "lost": 362,
+    "n": 5436,
+    "p": 2.221184382101409e-11
+   },
+   "new": {
+    "gained": 28,
+    "lost": 11,
+    "n": 336,
+    "p": 0.009475304279476404
+   }
+  }
+ },
+ {
+  "row": "SFT -> GRPO",
+  "fix": "+ex+r2",
+  "seeds": 3,
+  "all": 74.5,
+  "valid": 99.3,
+  "clear": 84.9,
+  "new": 45.5,
+  "under_specified": 3.9,
+  "vs_none": {
+   "all": {
+    "gained": 269,
+    "lost": 335,
+    "n": 6234,
+    "p": 0.008120721906392644
+   },
+   "clear": {
+    "gained": 239,
+    "lost": 335,
+    "n": 5436,
+    "p": 7.073974668868305e-05
+   },
+   "new": {
+    "gained": 31,
+    "lost": 11,
+    "n": 336,
+    "p": 0.002887247974285856
+   }
+  }
+ },
+ {
+  "row": "SFT + asking",
+  "fix": "none",
+  "seeds": 3,
+  "all": 86.4,
+  "valid": 94.1,
+  "clear": 85.6,
+  "new": 48.8,
+  "under_specified": 92.6
+ },
+ {
+  "row": "SFT + asking",
+  "fix": "+ex",
+  "seeds": 3,
+  "all": 85.5,
+  "valid": 93.2,
+  "clear": 84.1,
+  "new": 52.4,
+  "under_specified": 95.6,
+  "vs_none": {
+   "all": {
+    "gained": 217,
+    "lost": 274,
+    "n": 6234,
+    "p": 0.011420384690891273
+   },
+   "clear": {
+    "gained": 180,
+    "lost": 261,
+    "n": 5436,
+    "p": 0.0001337938948408812
+   },
+   "new": {
+    "gained": 20,
+    "lost": 8,
+    "n": 336,
+    "p": 0.03569813817739487
+   }
+  }
+ },
+ {
+  "row": "SFT + asking",
+  "fix": "+ex+r2",
+  "seeds": 3,
+  "all": 86.9,
+  "valid": 97.3,
+  "clear": 85.6,
+  "new": 52.9,
+  "under_specified": 95.9,
+  "vs_none": {
+   "all": {
+    "gained": 264,
+    "lost": 234,
+    "n": 6234,
+    "p": 0.19371392581916363
+   },
+   "clear": {
+    "gained": 226,
+    "lost": 222,
+    "n": 5436,
+    "p": 0.8873084768316526
+   },
+   "new": {
+    "gained": 22,
+    "lost": 8,
+    "n": 336,
+    "p": 0.016124801710247993
+   }
+  }
+ }
+]
