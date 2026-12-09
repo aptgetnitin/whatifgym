@@ -1,0 +1,1000 @@
+{
+ "k": 3,
+ "time_limit_s": 60.0,
+ "perturb": "strong",
+ "units": 3718,
+ "units_solved": 3718,
+ "run_seconds": 7210.3,
+ "solve_seconds_sum": 32056.4,
+ "correct_records_without_scenario": {},
+ "units_where_perturbation_changes_nothing": 22,
+ "agents": {
+  "gpt-oss-20b": {
+   "n": 4636,
+   "original_correct": 4174,
+   "strict_correct": 4155,
+   "original": 90.03,
+   "strict": 89.62,
+   "drop_pp": 0.41,
+   "rejected_share_of_correct": 0.46,
+   "unverifiable": 4,
+   "with_timeout": 9,
+   "all_copies_skipped": 0,
+   "rejected_by_error": 0,
+   "by_family": {
+    "chained_scenario": {
+     "n": 601,
+     "original": 97.0,
+     "strict": 96.17,
+     "drop_pp": 0.83,
+     "rejected": 5
+    },
+    "data_change": {
+     "n": 662,
+     "original": 95.32,
+     "strict": 94.71,
+     "drop_pp": 0.6,
+     "rejected": 4
+    },
+    "fixed_decision": {
+     "n": 539,
+     "original": 93.69,
+     "strict": 93.51,
+     "drop_pp": 0.19,
+     "rejected": 1
+    },
+    "infeasible_request": {
+     "n": 406,
+     "original": 93.1,
+     "strict": 92.61,
+     "drop_pp": 0.49,
+     "rejected": 2
+    },
+    "logical_rule": {
+     "n": 507,
+     "original": 78.5,
+     "strict": 77.32,
+     "drop_pp": 1.18,
+     "rejected": 6
+    },
+    "new_limit": {
+     "n": 493,
+     "original": 97.57,
+     "strict": 97.57,
+     "drop_pp": 0.0,
+     "rejected": 0
+    },
+    "objective_change": {
+     "n": 267,
+     "original": 91.76,
+     "strict": 91.76,
+     "drop_pp": 0.0,
+     "rejected": 0
+    },
+    "relative_rule": {
+     "n": 537,
+     "original": 90.88,
+     "strict": 90.88,
+     "drop_pp": 0.0,
+     "rejected": 0
+    },
+    "relax_remove": {
+     "n": 138,
+     "original": 97.83,
+     "strict": 97.83,
+     "drop_pp": 0.0,
+     "rejected": 0
+    },
+    "under_specified": {
+     "n": 486,
+     "original": 67.9,
+     "strict": 67.7,
+     "drop_pp": 0.21,
+     "rejected": 1
+    }
+   }
+  },
+  "qwen3-14b": {
+   "n": 4636,
+   "original_correct": 3367,
+   "strict_correct": 3338,
+   "original": 72.63,
+   "strict": 72.0,
+   "drop_pp": 0.63,
+   "rejected_share_of_correct": 0.86,
+   "unverifiable": 4,
+   "with_timeout": 4,
+   "all_copies_skipped": 0,
+   "rejected_by_error": 0,
+   "by_family": {
+    "chained_scenario": {
+     "n": 601,
+     "original": 79.2,
+     "strict": 78.7,
+     "drop_pp": 0.5,
+     "rejected": 3
+    },
+    "data_change": {
+     "n": 662,
+     "original": 75.68,
+     "strict": 75.53,
+     "drop_pp": 0.15,
+     "rejected": 1
+    },
+    "fixed_decision": {
+     "n": 539,
+     "original": 89.42,
+     "strict": 88.87,
+     "drop_pp": 0.56,
+     "rejected": 3
+    },
+    "infeasible_request": {
+     "n": 406,
+     "original": 87.68,
+     "strict": 87.68,
+     "drop_pp": 0.0,
+     "rejected": 0
+    },
+    "logical_rule": {
+     "n": 507,
+     "original": 30.37,
+     "strict": 26.23,
+     "drop_pp": 4.14,
+     "rejected": 21
+    },
+    "new_limit": {
+     "n": 493,
+     "original": 91.48,
+     "strict": 91.48,
+     "drop_pp": 0.0,
+     "rejected": 0
+    },
+    "objective_change": {
+     "n": 267,
+     "original": 74.91,
+     "strict": 74.91,
+     "drop_pp": 0.0,
+     "rejected": 0
+    },
+    "relative_rule": {
+     "n": 537,
+     "original": 79.7,
+     "strict": 79.52,
+     "drop_pp": 0.19,
+     "rejected": 1
+    },
+    "relax_remove": {
+     "n": 138,
+     "original": 84.78,
+     "strict": 84.78,
+     "drop_pp": 0.0,
+     "rejected": 0
+    },
+    "under_specified": {
+     "n": 486,
+     "original": 41.56,
+     "strict": 41.56,
+     "drop_pp": 0.0,
+     "rejected": 0
+    }
+   }
+  },
+  "qwen3-4b": {
+   "n": 4636,
+   "original_correct": 1183,
+   "strict_correct": 1149,
+   "original": 25.52,
+   "strict": 24.78,
+   "drop_pp": 0.73,
+   "rejected_share_of_correct": 2.87,
+   "unverifiable": 1,
+   "with_timeout": 6,
+   "all_copies_skipped": 0,
+   "rejected_by_error": 0,
+   "by_family": {
+    "chained_scenario": {
+     "n": 601,
+     "original": 45.92,
+     "strict": 45.59,
+     "drop_pp": 0.33,
+     "rejected": 2
+    },
+    "data_change": {
+     "n": 662,
+     "original": 49.7,
+     "strict": 48.34,
+     "drop_pp": 1.36,
+     "rejected": 9
+    },
+    "fixed_decision": {
+     "n": 539,
+     "original": 18.55,
+     "strict": 18.18,
+     "drop_pp": 0.37,
+     "rejected": 2
+    },
+    "infeasible_request": {
+     "n": 406,
+     "original": 9.61,
+     "strict": 8.87,
+     "drop_pp": 0.74,
+     "rejected": 3
+    },
+    "logical_rule": {
+     "n": 507,
+     "original": 14.99,
+     "strict": 12.03,
+     "drop_pp": 2.96,
+     "rejected": 15
+    },
+    "new_limit": {
+     "n": 493,
+     "original": 41.18,
+     "strict": 41.18,
+     "drop_pp": 0.0,
+     "rejected": 0
+    },
+    "objective_change": {
+     "n": 267,
+     "original": 20.6,
+     "strict": 19.85,
+     "drop_pp": 0.75,
+     "rejected": 2
+    },
+    "relative_rule": {
+     "n": 537,
+     "original": 17.32,
+     "strict": 17.13,
+     "drop_pp": 0.19,
+     "rejected": 1
+    },
+    "relax_remove": {
+     "n": 138,
+     "original": 6.52,
+     "strict": 6.52,
+     "drop_pp": 0.0,
+     "rejected": 0
+    },
+    "under_specified": {
+     "n": 486,
+     "original": 0.62,
+     "strict": 0.62,
+     "drop_pp": 0.0,
+     "rejected": 0
+    }
+   }
+  },
+  "qwen3-4b-instruct-2507-q4_K_M": {
+   "n": 4636,
+   "original_correct": 2044,
+   "strict_correct": 2016,
+   "original": 44.09,
+   "strict": 43.49,
+   "drop_pp": 0.6,
+   "rejected_share_of_correct": 1.37,
+   "unverifiable": 2,
+   "with_timeout": 2,
+   "all_copies_skipped": 0,
+   "rejected_by_error": 0,
+   "by_family": {
+    "chained_scenario": {
+     "n": 601,
+     "original": 61.56,
+     "strict": 61.23,
+     "drop_pp": 0.33,
+     "rejected": 2
+    },
+    "data_change": {
+     "n": 662,
+     "original": 67.22,
+     "strict": 66.47,
+     "drop_pp": 0.76,
+     "rejected": 5
+    },
+    "fixed_decision": {
+     "n": 539,
+     "original": 56.22,
+     "strict": 55.66,
+     "drop_pp": 0.56,
+     "rejected": 3
+    },
+    "infeasible_request": {
+     "n": 406,
+     "original": 43.84,
+     "strict": 43.6,
+     "drop_pp": 0.25,
+     "rejected": 1
+    },
+    "logical_rule": {
+     "n": 507,
+     "original": 14.2,
+     "strict": 11.64,
+     "drop_pp": 2.56,
+     "rejected": 13
+    },
+    "new_limit": {
+     "n": 493,
+     "original": 66.33,
+     "strict": 66.33,
+     "drop_pp": 0.0,
+     "rejected": 0
+    },
+    "objective_change": {
+     "n": 267,
+     "original": 46.07,
+     "strict": 45.69,
+     "drop_pp": 0.37,
+     "rejected": 1
+    },
+    "relative_rule": {
+     "n": 537,
+     "original": 9.12,
+     "strict": 9.12,
+     "drop_pp": 0.0,
+     "rejected": 0
+    },
+    "relax_remove": {
+     "n": 138,
+     "original": 57.25,
+     "strict": 55.07,
+     "drop_pp": 2.17,
+     "rejected": 3
+    },
+    "under_specified": {
+     "n": 486,
+     "original": 20.16,
+     "strict": 20.16,
+     "drop_pp": 0.0,
+     "rejected": 0
+    }
+   }
+  },
+  "qwen3-8b": {
+   "n": 4636,
+   "original_correct": 2770,
+   "strict_correct": 2725,
+   "original": 59.75,
+   "strict": 58.78,
+   "drop_pp": 0.97,
+   "rejected_share_of_correct": 1.62,
+   "unverifiable": 3,
+   "with_timeout": 3,
+   "all_copies_skipped": 0,
+   "rejected_by_error": 0,
+   "by_family": {
+    "chained_scenario": {
+     "n": 601,
+     "original": 69.72,
+     "strict": 69.05,
+     "drop_pp": 0.67,
+     "rejected": 4
+    },
+    "data_change": {
+     "n": 662,
+     "original": 84.14,
+     "strict": 82.78,
+     "drop_pp": 1.36,
+     "rejected": 9
+    },
+    "fixed_decision": {
+     "n": 539,
+     "original": 61.41,
+     "strict": 61.41,
+     "drop_pp": 0.0,
+     "rejected": 0
+    },
+    "infeasible_request": {
+     "n": 406,
+     "original": 70.44,
+     "strict": 68.72,
+     "drop_pp": 1.72,
+     "rejected": 7
+    },
+    "logical_rule": {
+     "n": 507,
+     "original": 22.88,
+     "strict": 19.33,
+     "drop_pp": 3.55,
+     "rejected": 18
+    },
+    "new_limit": {
+     "n": 493,
+     "original": 71.6,
+     "strict": 70.99,
+     "drop_pp": 0.61,
+     "rejected": 3
+    },
+    "objective_change": {
+     "n": 267,
+     "original": 59.93,
+     "strict": 59.18,
+     "drop_pp": 0.75,
+     "rejected": 2
+    },
+    "relative_rule": {
+     "n": 537,
+     "original": 57.73,
+     "strict": 57.36,
+     "drop_pp": 0.37,
+     "rejected": 2
+    },
+    "relax_remove": {
+     "n": 138,
+     "original": 55.8,
+     "strict": 55.8,
+     "drop_pp": 0.0,
+     "rejected": 0
+    },
+    "under_specified": {
+     "n": 486,
+     "original": 33.13,
+     "strict": 33.13,
+     "drop_pp": 0.0,
+     "rejected": 0
+    }
+   }
+  },
+  "trained-run5-seed1": {
+   "n": 4636,
+   "original_correct": 2944,
+   "strict_correct": 2913,
+   "original": 63.5,
+   "strict": 62.83,
+   "drop_pp": 0.67,
+   "rejected_share_of_correct": 1.05,
+   "unverifiable": 4,
+   "with_timeout": 3,
+   "all_copies_skipped": 0,
+   "rejected_by_error": 0,
+   "by_family": {
+    "chained_scenario": {
+     "n": 601,
+     "original": 67.72,
+     "strict": 67.05,
+     "drop_pp": 0.67,
+     "rejected": 4
+    },
+    "data_change": {
+     "n": 662,
+     "original": 80.06,
+     "strict": 79.0,
+     "drop_pp": 1.06,
+     "rejected": 7
+    },
+    "fixed_decision": {
+     "n": 539,
+     "original": 86.09,
+     "strict": 85.71,
+     "drop_pp": 0.37,
+     "rejected": 2
+    },
+    "infeasible_request": {
+     "n": 406,
+     "original": 74.88,
+     "strict": 74.38,
+     "drop_pp": 0.49,
+     "rejected": 2
+    },
+    "logical_rule": {
+     "n": 507,
+     "original": 20.91,
+     "strict": 17.95,
+     "drop_pp": 2.96,
+     "rejected": 15
+    },
+    "new_limit": {
+     "n": 493,
+     "original": 79.92,
+     "strict": 79.92,
+     "drop_pp": 0.0,
+     "rejected": 0
+    },
+    "objective_change": {
+     "n": 267,
+     "original": 67.04,
+     "strict": 67.04,
+     "drop_pp": 0.0,
+     "rejected": 0
+    },
+    "relative_rule": {
+     "n": 537,
+     "original": 71.14,
+     "strict": 70.95,
+     "drop_pp": 0.19,
+     "rejected": 1
+    },
+    "relax_remove": {
+     "n": 138,
+     "original": 71.01,
+     "strict": 71.01,
+     "drop_pp": 0.0,
+     "rejected": 0
+    },
+    "under_specified": {
+     "n": 486,
+     "original": 16.46,
+     "strict": 16.46,
+     "drop_pp": 0.0,
+     "rejected": 0
+    }
+   }
+  },
+  "trained-run5-seed2": {
+   "n": 4636,
+   "original_correct": 2932,
+   "strict_correct": 2903,
+   "original": 63.24,
+   "strict": 62.62,
+   "drop_pp": 0.63,
+   "rejected_share_of_correct": 0.99,
+   "unverifiable": 4,
+   "with_timeout": 3,
+   "all_copies_skipped": 0,
+   "rejected_by_error": 0,
+   "by_family": {
+    "chained_scenario": {
+     "n": 601,
+     "original": 67.89,
+     "strict": 67.05,
+     "drop_pp": 0.83,
+     "rejected": 5
+    },
+    "data_change": {
+     "n": 662,
+     "original": 78.85,
+     "strict": 77.79,
+     "drop_pp": 1.06,
+     "rejected": 7
+    },
+    "fixed_decision": {
+     "n": 539,
+     "original": 85.53,
+     "strict": 85.16,
+     "drop_pp": 0.37,
+     "rejected": 2
+    },
+    "infeasible_request": {
+     "n": 406,
+     "original": 74.14,
+     "strict": 74.14,
+     "drop_pp": 0.0,
+     "rejected": 0
+    },
+    "logical_rule": {
+     "n": 507,
+     "original": 20.12,
+     "strict": 17.36,
+     "drop_pp": 2.76,
+     "rejected": 14
+    },
+    "new_limit": {
+     "n": 493,
+     "original": 82.15,
+     "strict": 82.15,
+     "drop_pp": 0.0,
+     "rejected": 0
+    },
+    "objective_change": {
+     "n": 267,
+     "original": 66.67,
+     "strict": 66.67,
+     "drop_pp": 0.0,
+     "rejected": 0
+    },
+    "relative_rule": {
+     "n": 537,
+     "original": 73.74,
+     "strict": 73.56,
+     "drop_pp": 0.19,
+     "rejected": 1
+    },
+    "relax_remove": {
+     "n": 138,
+     "original": 68.84,
+     "strict": 68.84,
+     "drop_pp": 0.0,
+     "rejected": 0
+    },
+    "under_specified": {
+     "n": 486,
+     "original": 13.17,
+     "strict": 13.17,
+     "drop_pp": 0.0,
+     "rejected": 0
+    }
+   }
+  },
+  "trained-run5-seed3": {
+   "n": 4636,
+   "original_correct": 2915,
+   "strict_correct": 2885,
+   "original": 62.88,
+   "strict": 62.23,
+   "drop_pp": 0.65,
+   "rejected_share_of_correct": 1.03,
+   "unverifiable": 4,
+   "with_timeout": 3,
+   "all_copies_skipped": 0,
+   "rejected_by_error": 0,
+   "by_family": {
+    "chained_scenario": {
+     "n": 601,
+     "original": 67.39,
+     "strict": 66.56,
+     "drop_pp": 0.83,
+     "rejected": 5
+    },
+    "data_change": {
+     "n": 662,
+     "original": 79.31,
+     "strict": 78.1,
+     "drop_pp": 1.21,
+     "rejected": 8
+    },
+    "fixed_decision": {
+     "n": 539,
+     "original": 84.23,
+     "strict": 84.04,
+     "drop_pp": 0.19,
+     "rejected": 1
+    },
+    "infeasible_request": {
+     "n": 406,
+     "original": 73.89,
+     "strict": 73.4,
+     "drop_pp": 0.49,
+     "rejected": 2
+    },
+    "logical_rule": {
+     "n": 507,
+     "original": 19.53,
+     "strict": 16.96,
+     "drop_pp": 2.56,
+     "rejected": 13
+    },
+    "new_limit": {
+     "n": 493,
+     "original": 81.34,
+     "strict": 81.34,
+     "drop_pp": 0.0,
+     "rejected": 0
+    },
+    "objective_change": {
+     "n": 267,
+     "original": 65.17,
+     "strict": 65.17,
+     "drop_pp": 0.0,
+     "rejected": 0
+    },
+    "relative_rule": {
+     "n": 537,
+     "original": 72.25,
+     "strict": 72.07,
+     "drop_pp": 0.19,
+     "rejected": 1
+    },
+    "relax_remove": {
+     "n": 138,
+     "original": 71.74,
+     "strict": 71.74,
+     "drop_pp": 0.0,
+     "rejected": 0
+    },
+    "under_specified": {
+     "n": 486,
+     "original": 14.4,
+     "strict": 14.4,
+     "drop_pp": 0.0,
+     "rejected": 0
+    }
+   }
+  },
+  "training-base": {
+   "n": 4636,
+   "original_correct": 2316,
+   "strict_correct": 2289,
+   "original": 49.96,
+   "strict": 49.37,
+   "drop_pp": 0.58,
+   "rejected_share_of_correct": 1.17,
+   "unverifiable": 4,
+   "with_timeout": 2,
+   "all_copies_skipped": 0,
+   "rejected_by_error": 0,
+   "by_family": {
+    "chained_scenario": {
+     "n": 601,
+     "original": 60.23,
+     "strict": 59.4,
+     "drop_pp": 0.83,
+     "rejected": 5
+    },
+    "data_change": {
+     "n": 662,
+     "original": 68.88,
+     "strict": 67.98,
+     "drop_pp": 0.91,
+     "rejected": 6
+    },
+    "fixed_decision": {
+     "n": 539,
+     "original": 77.74,
+     "strict": 77.37,
+     "drop_pp": 0.37,
+     "rejected": 2
+    },
+    "infeasible_request": {
+     "n": 406,
+     "original": 53.2,
+     "strict": 52.96,
+     "drop_pp": 0.25,
+     "rejected": 1
+    },
+    "logical_rule": {
+     "n": 507,
+     "original": 15.38,
+     "strict": 12.82,
+     "drop_pp": 2.56,
+     "rejected": 13
+    },
+    "new_limit": {
+     "n": 493,
+     "original": 65.52,
+     "strict": 65.52,
+     "drop_pp": 0.0,
+     "rejected": 0
+    },
+    "objective_change": {
+     "n": 267,
+     "original": 43.82,
+     "strict": 43.82,
+     "drop_pp": 0.0,
+     "rejected": 0
+    },
+    "relative_rule": {
+     "n": 537,
+     "original": 34.64,
+     "strict": 34.64,
+     "drop_pp": 0.0,
+     "rejected": 0
+    },
+    "relax_remove": {
+     "n": 138,
+     "original": 59.42,
+     "strict": 59.42,
+     "drop_pp": 0.0,
+     "rejected": 0
+    },
+    "under_specified": {
+     "n": 486,
+     "original": 15.84,
+     "strict": 15.84,
+     "drop_pp": 0.0,
+     "rejected": 0
+    }
+   }
+  }
+ },
+ "ranking_original": [
+  "gpt-oss-20b",
+  "qwen3-14b",
+  "trained-run5-seed1",
+  "trained-run5-seed2",
+  "trained-run5-seed3",
+  "qwen3-8b",
+  "training-base",
+  "qwen3-4b-instruct-2507-q4_K_M",
+  "qwen3-4b"
+ ],
+ "ranking_strict": [
+  "gpt-oss-20b",
+  "qwen3-14b",
+  "trained-run5-seed1",
+  "trained-run5-seed2",
+  "trained-run5-seed3",
+  "qwen3-8b",
+  "training-base",
+  "qwen3-4b-instruct-2507-q4_K_M",
+  "qwen3-4b"
+ ],
+ "mutants": {
+  "all": {
+   "n": 3498,
+   "original_mismatch": 2619,
+   "original_match": 877,
+   "strict_rejected": 121,
+   "with_timeout": 2,
+   "original_timeout": 2
+  },
+  "chained_scenario": {
+   "n": 448,
+   "original_mismatch": 424,
+   "original_match": 24,
+   "strict_rejected": 9,
+   "with_timeout": 0
+  },
+  "data_change": {
+   "n": 468,
+   "original_mismatch": 408,
+   "original_match": 60,
+   "strict_rejected": 14,
+   "with_timeout": 0
+  },
+  "fixed_decision": {
+   "n": 423,
+   "original_mismatch": 379,
+   "original_match": 44,
+   "strict_rejected": 16,
+   "with_timeout": 0
+  },
+  "infeasible_request": {
+   "n": 324,
+   "original_match": 276,
+   "strict_rejected": 23,
+   "with_timeout": 1,
+   "original_mismatch": 48
+  },
+  "logical_rule": {
+   "n": 381,
+   "original_mismatch": 218,
+   "original_match": 163,
+   "strict_rejected": 26,
+   "with_timeout": 0
+  },
+  "new_limit": {
+   "n": 375,
+   "original_mismatch": 357,
+   "original_match": 17,
+   "strict_rejected": 6,
+   "with_timeout": 0,
+   "original_timeout": 1
+  },
+  "objective_change": {
+   "n": 217,
+   "original_mismatch": 48,
+   "original_match": 169,
+   "strict_rejected": 0,
+   "with_timeout": 1
+  },
+  "relative_rule": {
+   "n": 427,
+   "original_mismatch": 327,
+   "original_match": 99,
+   "strict_rejected": 14,
+   "with_timeout": 0,
+   "original_timeout": 1
+  },
+  "under_specified": {
+   "n": 435,
+   "original_mismatch": 410,
+   "original_match": 25,
+   "strict_rejected": 13,
+   "with_timeout": 0
+  }
+ },
+ "gold_self_check": {
+  "all": {
+   "n": 3718,
+   "original_match": 3718,
+   "strict_rejected": 1,
+   "with_timeout": 6
+  },
+  "chained_scenario": {
+   "n": 466,
+   "original_match": 466,
+   "strict_rejected": 1,
+   "with_timeout": 1
+  },
+  "data_change": {
+   "n": 511,
+   "original_match": 511,
+   "strict_rejected": 0,
+   "with_timeout": 0
+  },
+  "fixed_decision": {
+   "n": 423,
+   "original_match": 423,
+   "strict_rejected": 0,
+   "with_timeout": 0
+  },
+  "infeasible_request": {
+   "n": 324,
+   "original_match": 324,
+   "strict_rejected": 0,
+   "with_timeout": 1
+  },
+  "logical_rule": {
+   "n": 381,
+   "original_match": 381,
+   "strict_rejected": 0,
+   "with_timeout": 0
+  },
+  "new_limit": {
+   "n": 375,
+   "original_match": 375,
+   "strict_rejected": 0,
+   "with_timeout": 3
+  },
+  "objective_change": {
+   "n": 217,
+   "original_match": 217,
+   "strict_rejected": 0,
+   "with_timeout": 0
+  },
+  "relative_rule": {
+   "n": 427,
+   "original_match": 427,
+   "strict_rejected": 0,
+   "with_timeout": 1
+  },
+  "relax_remove": {
+   "n": 108,
+   "original_match": 108,
+   "strict_rejected": 0,
+   "with_timeout": 0
+  },
+  "under_specified": {
+   "n": 486,
+   "original_match": 486,
+   "strict_rejected": 0,
+   "with_timeout": 0
+  }
+ },
+ "equivalent_rewrite": {
+  "all": {
+   "n": 1128,
+   "original_match": 1128,
+   "strict_rejected": 5,
+   "with_timeout": 4
+  },
+  "chained_scenario": {
+   "n": 128,
+   "original_match": 128,
+   "strict_rejected": 1,
+   "with_timeout": 1
+  },
+  "data_change": {
+   "n": 190,
+   "original_match": 190,
+   "strict_rejected": 0,
+   "with_timeout": 0
+  },
+  "fixed_decision": {
+   "n": 82,
+   "original_match": 82,
+   "strict_rejected": 0,
+   "with_timeout": 0
+  },
+  "infeasible_request": {
+   "n": 58,
+   "original_match": 58,
+   "strict_rejected": 0,
+   "with_timeout": 0
+  },
+  "logical_rule": {
+   "n": 381,
+   "original_match": 381,
+   "strict_rejected": 4,
+   "with_timeout": 0
+  },
+  "new_limit": {
+   "n": 87,
+   "original_match": 87,
+   "strict_rejected": 0,
+   "with_timeout": 3
+  },
+  "relative_rule": {
+   "n": 93,
+   "original_match": 93,
+   "strict_rejected": 0,
+   "with_timeout": 0
+  },
+  "under_specified": {
+   "n": 109,
+   "original_match": 109,
+   "strict_rejected": 0,
+   "with_timeout": 0
+  }
+ },
+ "ranking_changes": false
+}
