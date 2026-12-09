@@ -6,6 +6,7 @@
 #   2. SFT on all 669 candidates before the pass-rate filter (2 epochs), no GRPO;
 #   3. full-set scoring of the three adapters (SFT pool, SFT pool + GRPO, SFT candidates).
 # CAND=no in the environment skips step 2 (to run the candidates variant on one seed only).
+# SFT_DATA=pool_ask uses the pool plus asking demonstrations in step 1; GRPO_STEPS=0 stops step 1 after SFT.
 # `smoke` as the 4th argument: 3 GRPO steps, 20 rows, 1 epoch each, 20 evaluation tasks, scoring on 3 tasks per file.
 # Progress and the result archive are served at https://<pod>-8000.proxy.runpod.net/SECRET/{status.txt,*.log,result.tgz}
 SEED=$1; W=$2; SECRET=$3; SMOKE=$4
@@ -29,8 +30,9 @@ if [ "$SMOKE" = "smoke" ]; then
 else
     STEPS=160; EP_POOL=3; EP_CAND=2; EXTRA="--eval-tasks 400"; EVERY=20; LIMIT=""
 fi
-OUT=results/training/b1_seed$SEED
-python training/grpo_pilot.py $COMMON $EXTRA --sft-epochs $EP_POOL --sft-data pool --max-steps $STEPS \
+SFT_DATA=${SFT_DATA:-pool}; STEPS=${GRPO_STEPS:-$STEPS}
+OUT=results/training/b1_${SFT_DATA}_seed$SEED
+python training/grpo_pilot.py $COMMON $EXTRA --sft-epochs $EP_POOL --sft-data $SFT_DATA --max-steps $STEPS \
     --eval-every $EVERY --out "$OUT" > /root/train.log 2>&1
 echo "TRAIN_EXIT $? $(date -u +%T)" >> /root/status.txt
 OUTC=results/training/b1cand_seed$SEED
@@ -40,8 +42,9 @@ if [ "$CAND" != "no" ]; then
     echo "TRAIN_CAND_EXIT $? $(date -u +%T)" >> /root/status.txt
 fi
 ADAPTERS=()
-[ -d "$OUT/lora_sft" ] && ADAPTERS+=("sft-pool-seed$SEED=$OUT/lora_sft")
-[ -d "$OUT/lora" ] && ADAPTERS+=("sft-grpo-seed$SEED=$OUT/lora")
+TAG=$(echo "$SFT_DATA" | tr '_' '-')
+[ -d "$OUT/lora_sft" ] && ADAPTERS+=("sft-$TAG-seed$SEED=$OUT/lora_sft")
+[ "$STEPS" != "0" ] && [ -d "$OUT/lora" ] && ADAPTERS+=("sft-$TAG-grpo-seed$SEED=$OUT/lora")
 [ -d "$OUTC/lora" ] && ADAPTERS+=("sft-cand-seed$SEED=$OUTC/lora")
 if [ ${#ADAPTERS[@]} -gt 0 ]; then
     python training/score_models.py --no-base --adapters "${ADAPTERS[@]}" $LIMIT --workers "$W" --out /root/out \

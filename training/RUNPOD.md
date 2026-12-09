@@ -466,6 +466,25 @@ From now on the pod job starts from the container start command (`entrypoint ["/
 
 **Smoke test, secure.** Pod `qv4zwvk2jy51ib`, `whatifgym-b1-smoke5`: RTX 4090, 16 vCPU, EU-RO-1, secure, host CUDA 13.2, $0.89/hr. Created 23:51:23 UTC; GPU check True; set-up started 23:51:33. On-pod deadline 3,600 s.
 
+Smoke result (all exit 0): set-up 29 s; SFT 20 rows × 1 epoch in 48 s (loss 1.53 → 1.02); `eval_after_sft` written; GRPO from the SFT adapter 52 s per step; candidates SFT with `--max-steps 0`; scoring of three adapters, 3 tasks per file. TRL 1.15's SFTConfig has no `warmup_ratio` (dropped, harmless with a constant schedule). Pod terminated 00:17 UTC.
+
+**Three seeds, side by side** (code `a1d0c07c`, start command as above):
+
+| | Seed 1 | Seed 2 | Seed 3 |
+|---|---|---|---|
+| Pod | `nxgdq6fi421c94`, `whatifgym-b1-seed1` | `3jp04y2vyw8ip2`, `whatifgym-b1-seed2` | `om17l3243nennn`, `whatifgym-b1-seed3` |
+| Machine | RTX 4090, 16 vCPU, US-TX-3, secure, CUDA 13.2 | RTX 4090, 16 vCPU, EU-RO-1, secure, CUDA 13.2 | RTX 4090, 16 vCPU, EU-RO-1, secure, CUDA 13.2 |
+| Price | $0.89/hr | $0.89/hr | $0.89/hr |
+| Runs | SFT pool + GRPO 160, SFT candidates | SFT pool + GRPO 160 (`CAND=no`) | SFT pool + GRPO 160 (`CAND=no`) |
+| Created (UTC, Dec 9) | 00:02:24 | 00:02:26 | 00:02:28 |
+| On-pod deadline | 21,600 s (cap $5.34) | 18,000 s (cap $4.45) | 18,000 s (cap $4.45) |
+
+The http proxy answered only about 15 minutes after creation, although the server ran from the first minute (checked with `exec-pod`).
+
+Timeline (UTC, Dec 9): seed 2 training exit 0 01:36:03, scoring exit 0 01:58:07, archive 01:58:24 (212,109,126 bytes, sha256 `4796a7d0…3dfd25`, checked on the Mac 02:11), terminated 02:12. Seed 3 training exit 0 01:38:25, scoring exit 0 02:00:40, archive 02:00:56 (212,097,560 bytes, sha256 `ac810a36…4b0d170`, checked), terminated 02:14. Seed 1: training exit 0 01:41:04, candidates SFT exit 0 02:10:43, then scoring of three adapters. The http proxy timed out on the status files for most of the run (16 solver workers on 16 vCPUs starve the small server); `exec-pod` read the status instead, and the archives downloaded normally once training ended.
+
+SFT: 176 rows × 3 epochs in 585 s and 598 s, loss 2.16 → 0.07 and 1.85 → 0.08. GRPO after SFT: 160 steps.
+
 ## Problems hit, in order
 
 1. `check_gpu.py` said `not sm_89` on the RTX 4090: a false alarm, fixed in `da6e3a8` (an `sm_86` build runs on `sm_89`).

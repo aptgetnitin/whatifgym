@@ -18,7 +18,8 @@ Single-turn pilot: `under_specified` tasks (they need a second turn) are left ou
 clear task earns 0. The multi-turn ask action is in `training/grpo_multiturn.py`.
 
 Supervised baseline (B1): `--sft-epochs N` first fine-tunes the same LoRA on the gold scenarios of the training rows
-(`--sft-data pool`: the pass-rate-filtered pool; `candidates`: every candidate before the filter), scores the
+(`--sft-data pool`: the pass-rate-filtered pool; `candidates`: every candidate before the filter; `pool_ask`: the
+pool plus asking demonstrations, see `ask_demo_rows`), scores the
 evaluation sets (`eval_after_sft`), then runs GRPO from there. `--max-steps 0` stops after the supervised phase.
 """
 from __future__ import annotations
@@ -128,6 +129,43 @@ def pass_rates(model, tokenizer, rows: list[dict], pool, k: int, max_tokens: int
     return {r["task_id"]: sum(x >= 1.0 for x in rewards[i * k:(i + 1) * k]) / k for i, r in enumerate(rows)}
 
 
+def ask_demo_rows(tokenizer, holdout: set[str], max_prompt_tokens: int, seed: int) -> list[dict]:
+    """Two supervised rows per under-specified train-split task of the training models, in the episode form that
+    `score_models.py` plays: (1) the vague prompt, answered with {"ask": <the task's question hint>}; (2) the next
+    turn's prompt (the dialogue with the planner's stored reply, default environment), answered with the gold."""
+    import random
+
+    from run_baseline import SYSTEM_PROMPT, build_prompt
+    from whatifgym.env import WhatIfEnv
+    from whatifgym.tasks import load_tasks
+
+    files = [f for f in task_files(families_excluded=()) if Path(f).stem.rsplit("_v", 1)[0] == "under_specified"]
+    out, too_long = [], 0
+    for f in files:
+        for t in load_tasks(f, split="train"):
+            if t.model in holdout or not t.clarification:
+                continue
+            env = WhatIfEnv([t])
+            obs1 = env.reset(t)
+            question = t.clarification["question_hint"]
+            obs2, _, done, _ = env.step({"type": "ask", "text": question})
+            if done:
+                continue
+            pair = []
+            for obs, answer in ((obs1, json.dumps({"ask": question})), (obs2, json.dumps(t.scenario))):
+                messages = [{"role": "system", "content": SYSTEM_PROMPT}, {"role": "user", "content": build_prompt(obs)}]
+                n = len(tokenizer.apply_chat_template(messages, tokenize=True, add_generation_prompt=True))
+                pair.append({"prompt": messages, "task_id": t.id, "family": t.family, "model": t.model,
+                             "gold": answer, "_tokens": n})
+            if any(p["_tokens"] > max_prompt_tokens for p in pair):
+                too_long += 1
+                continue
+            out += [{k: v for k, v in p.items() if k != "_tokens"} for p in pair]
+    random.Random(seed).shuffle(out)
+    print(f"asking demonstrations: {len(out) // 2} under-specified tasks, {len(out)} rows; {too_long} too long", flush=True)
+    return out
+
+
 def supervised_phase(model, tokenizer, rows: list[dict], args, out: Path) -> dict:
     """Fine-tune the LoRA on the gold scenario of each row (loss on the answer only), then save it to out/lora_sft.
 
@@ -189,8 +227,9 @@ def main(argv=None) -> int:
     ap.add_argument("--pass-range", type=float, nargs=2, default=(0.1, 0.9), help="... with a pass rate in [LO, HI]")
     ap.add_argument("--sft-epochs", type=float, default=0, help="supervised epochs on gold scenarios before GRPO; 0 = none")
     ap.add_argument("--sft-lr", type=float, default=1e-4, help="learning rate of the supervised phase")
-    ap.add_argument("--sft-data", choices=("pool", "candidates"), default="pool",
-                    help="supervised rows: the pass-rate-filtered pool, or every candidate before the filter")
+    ap.add_argument("--sft-data", choices=("pool", "candidates", "pool_ask"), default="pool",
+                    help="supervised rows: the pass-rate-filtered pool, every candidate before the filter, or the "
+                         "pool plus asking demonstrations on the training models' under-specified tasks")
     ap.add_argument("--out", default=str(ROOT / "results" / "training" / "pilot"))
     args = ap.parse_args(argv)
     if args.smoke:
@@ -258,7 +297,9 @@ def main(argv=None) -> int:
     print(f"EVAL before training: {json.dumps(eval_before)}", flush=True)
     eval_after_sft, sft_info = None, None
     if args.sft_epochs > 0:
-        sft_rows = rows if args.sft_data == "pool" else candidates
+        sft_rows = {"pool": rows, "candidates": candidates}.get(args.sft_data)
+        if args.sft_data == "pool_ask":
+            sft_rows = rows + ask_demo_rows(tokenizer, holdout, args.max_prompt_tokens, args.seed)
         sft_rows = sft_rows[:args.tasks_limit] if args.tasks_limit else sft_rows
         sft_info = supervised_phase(model, tokenizer, sft_rows, args, out)
         sft_lora = model.load_lora(str(out / "lora_sft"))
