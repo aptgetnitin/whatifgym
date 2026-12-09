@@ -1,0 +1,1 @@
+{"version": "0.1", "base_model": "power_generation_hydro", "data_changes": [{"op": "set", "table": "pump", "column": "pump", "where": {"period": ["00-06", "06-09", "09-15", "15-18", "18-24"]}, "value": 21150}], "note": "The total pumping power target is 21150 MW, expressed as a sum over all periods in the day."}

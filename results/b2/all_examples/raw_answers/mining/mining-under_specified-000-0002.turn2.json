@@ -1,0 +1,16 @@
+{
+  "version": "0.1",
+  "base_model": "mining",
+  "rules": [
+    {
+      "name": "total_mine_years_cap",
+      "measure": "operate",
+      "scope": {
+        "year": ["Year1", "Year2", "Year3", "Year4", "Year5"]
+      },
+      "sense": "<=",
+      "value": 10
+    }
+  ],
+  "note": "A cap on total mine-years worked is a rule on the sum of the operate decision over all years and mines, limiting the total number of years a mine is operated."
+}

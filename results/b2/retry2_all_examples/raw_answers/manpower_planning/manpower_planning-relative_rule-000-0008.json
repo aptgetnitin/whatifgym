@@ -1,0 +1,1 @@
+{"version":"0.1","base_model":"manpower_planning","rules":[{"name":"redundancy_ratio_year2_to_year3","measure":"redundant","scope":{"year":["2"],"skill":["unskilled","semi_skilled","skilled"]},"sense":"<=","value":0.6,"relative_to":{"measure":"redundant","scope":{"year":["3"],"skill":["unskilled","semi_skilled","skilled"]}},"factor":1.0}]}

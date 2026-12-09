@@ -1,0 +1,1 @@
+{"version":"0.1","base_model":"optimize_power_schedule","rules":[{"name":"biomass_at_most_80_of_hatch","measure":"on","scope":{"plant":["BIOMASS","Edwin I Hatch"]},"sense":"<=","value":0.8}]}

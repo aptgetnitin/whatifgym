@@ -1,0 +1,16 @@
+{
+  "version": "0.1",
+  "base_model": "mining",
+  "data_changes": [
+    {
+      "op": "set",
+      "table": "years",
+      "column": "quality_target",
+      "where": {
+        "year": "Year4"
+      },
+      "value": 5062500
+    }
+  ],
+  "note": "A cap on tons of blended ore sold is implemented as a fixed value on the blend measure for Year4. However, since 'blend' is not a table in the schema, this is invalid. The correct approach is to add a rule on the blend measure for Year4. The intended cap must be applied to the decision variable 'blend[year]', which is not a table but a measure. Thus, the data change is invalid. A proper rule should be defined on the measure 'blend' with scope 'year: Year4'."
+}

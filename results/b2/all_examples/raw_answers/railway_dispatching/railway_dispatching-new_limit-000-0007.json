@@ -1,0 +1,32 @@
+{
+  "version": "0.1",
+  "base_model": "railway_dispatching",
+  "rules": [
+    {
+      "name": "total_meet_pairs_cap",
+      "measure": "meet",
+      "scope": {
+        "resource": "all"
+      },
+      "sense": "<=",
+      "value": 4
+    }
+  ],
+  "data_changes": [
+    {
+      "op": "set",
+      "table": "resources",
+      "column": "duration",
+      "where": {
+        "resource": 0
+      },
+      "value": 114
+    }
+  ],
+  "objective": [
+    {
+      "sense": "min",
+      "measure": "original"
+    }
+  ]
+}

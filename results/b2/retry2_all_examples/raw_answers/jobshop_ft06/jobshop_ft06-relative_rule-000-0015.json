@@ -1,0 +1,1 @@
+{"version":"0.1","base_model":"jobshop_ft06","rules":[{"name":"end_j1_at_most_75_of_j4","measure":"end","scope":{"job":"J1","step":"step"},"sense":"<=","value":75,"relative_to":{"measure":"end","scope":{"job":"J4","step":"step"},"factor":100}}]}

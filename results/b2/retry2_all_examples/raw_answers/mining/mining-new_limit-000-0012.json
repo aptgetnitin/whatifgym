@@ -1,0 +1,20 @@
+{
+  "version": "0.1",
+  "base_model": "mining",
+  "logic": [
+    {
+      "at_least": 1,
+      "name": "open_mine_years_year5",
+      "of": [
+        {
+          "measure": "open",
+          "scope": {
+            "year": "Year5"
+          },
+          "sense": "<=",
+          "value": 2
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+{"version":"0.1","base_model":"technician_routing_scheduling","rules":[{"name":"max_legs_ratio","measure":"route","scope":{"technician":"*"},"sense":"<=","relative_to":{"measure":"use","scope":{"technician":"*"},"factor":0.75}}]}

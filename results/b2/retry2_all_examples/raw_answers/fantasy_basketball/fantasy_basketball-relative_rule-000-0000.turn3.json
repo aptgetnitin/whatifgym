@@ -1,0 +1,1 @@
+{"version":"0.1","base_model":"fantasy_basketball","rules":[{"name":"trevor_at_most_80_of_dario","measure":"pick","scope":{"player":["Trevor Ariza"]},"sense":"<=","value":0.8}]}

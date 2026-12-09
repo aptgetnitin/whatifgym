@@ -1,0 +1,1 @@
+{"version": "0.1", "base_model": "manpower_planning", "ask": "What is the short-time working limit per skill level in the original model, and how does changing it affect the total cost and redundancy levels in the plan?"}

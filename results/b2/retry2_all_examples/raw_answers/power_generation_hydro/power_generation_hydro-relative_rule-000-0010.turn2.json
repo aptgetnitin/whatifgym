@@ -1,0 +1,36 @@
+{
+  "version": "0.1",
+  "base_model": "power_generation_hydro",
+  "rules": [
+    {
+      "name": "hydro_period_ratio",
+      "measure": "hydro_on",
+      "scope": {
+        "period": "18-24"
+      },
+      "sense": ">=",
+      "relative_to": {
+        "measure": "hydro_on",
+        "scope": {
+          "period": "15-18"
+        }
+      },
+      "factor": 2
+    },
+    {
+      "name": "thermal_units_running_vs_started",
+      "measure": "ngen",
+      "scope": {
+        "period": ["00-06", "06-09", "09-15", "15-18", "18-24"]
+      },
+      "sense": "<=",
+      "relative_to": {
+        "measure": "nstart",
+        "scope": {
+          "period": ["00-06", "06-09", "09-15", "15-18", "18-24"]
+        }
+      },
+      "factor": 0.5
+    }
+  ]
+}

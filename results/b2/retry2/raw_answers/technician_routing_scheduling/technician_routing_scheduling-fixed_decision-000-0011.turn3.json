@@ -1,0 +1,37 @@
+{
+  "version": "0.1",
+  "base_model": "technician_routing_scheduling",
+  "data_changes": [
+    {
+      "op": "set",
+      "table": "travel_times",
+      "column": "travel_min",
+      "where": {
+        "from_location": "Karlsruhe",
+        "to_location": "Mannheim"
+      },
+      "value": 1
+    },
+    {
+      "op": "set",
+      "table": "assign",
+      "column": "assign",
+      "where": {
+        "customer": "Customer1",
+        "technician": "Albert"
+      },
+      "value": 0
+    }
+  ],
+  "fixed_decisions": [
+    {
+      "measure": "assign",
+      "scope": {
+        "customer": "Customer1",
+        "technician": "Albert"
+      },
+      "value": 0
+    }
+  ],
+  "note": "Forced leg from Karlsruhe to Mannheim by Ed is simulated by setting travel time to 1 minute (a fixed leg), as route is not a data table. Assignment of Customer1 to Albert is set to zero as requested."
+}

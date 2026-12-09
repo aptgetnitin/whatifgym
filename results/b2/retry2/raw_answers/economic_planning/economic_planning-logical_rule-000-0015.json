@@ -1,0 +1,1 @@
+{"version":"0.1","base_model":"economic_planning","logic":[{"name":"at_most_one_stock","at_least":1,"of":[{"measure":"stock","scope":{"industry":["steel","coal","transport"]},"sense":">=","value":0},{"measure":"stock","scope":{"industry":["steel","coal","transport"]},"sense":"<=","value":1}]}]}

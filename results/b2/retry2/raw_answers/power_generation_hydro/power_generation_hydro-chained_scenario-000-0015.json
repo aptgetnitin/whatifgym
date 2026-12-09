@@ -1,0 +1,14 @@
+{
+  "version": "0.1",
+  "base_model": "power_generation_hydro",
+  "data_changes": [
+    {
+      "op": "remove",
+      "table": "thermal_types",
+      "where": {
+        "type": "Thermal1"
+      }
+    }
+  ],
+  "note": "Removes Thermal1 from the model by removing its row in the thermal_types table, effectively eliminating it from all decisions and constraints."
+}

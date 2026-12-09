@@ -1,0 +1,1 @@
+{"version":"0.1","base_model":"jobshop_ft06","rules":[{"name":"min_start_j5","measure":"start","scope":{"job":"J5","step":"step"},"sense":">=","value":470}]}

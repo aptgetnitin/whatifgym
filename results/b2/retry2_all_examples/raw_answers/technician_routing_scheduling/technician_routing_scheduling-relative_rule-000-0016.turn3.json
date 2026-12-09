@@ -1,0 +1,32 @@
+{
+  "version": "0.1",
+  "base_model": "technician_routing_scheduling",
+  "rules": [
+    {
+      "name": "lahr_schwarzwald_start_time_share",
+      "measure": "start_time",
+      "scope": {
+        "location": "Lahr/Schwarzwald"
+      },
+      "sense": ">=",
+      "relative_to": {
+        "measure": "start_time",
+        "scope": {
+          "location": [
+            "Baden-Baden",
+            "Buehl",
+            "Freiburg im Breisgau",
+            "Heidelberg",
+            "Karlsruhe",
+            "Lahr/Schwarzwald",
+            "Loerrach",
+            "Mannheim",
+            "Offenburg"
+          ]
+        }
+      },
+      "factor": 0.4
+    }
+  ],
+  "note": "At least 40% of the total service start time must be allocated to Lahr/Schwarzwald, relative to the sum of all locations' start times."
+}

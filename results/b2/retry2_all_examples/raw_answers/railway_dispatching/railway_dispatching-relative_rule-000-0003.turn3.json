@@ -1,0 +1,1 @@
+{"version":"0.1","base_model":"railway_dispatching","rules":[{"name":"arrival_d_at_least_25_of_f","measure":"finish_time","scope":{"train":"D"},"sense":">=","relative_to":{"measure":"finish_time","scope":{"train":"F"},"factor":0.25}}]}

@@ -1,0 +1,25 @@
+{
+  "version": "0.1",
+  "base_model": "optimize_power_schedule",
+  "data_changes": [
+    {
+      "op": "set",
+      "table": "hours",
+      "column": "demand_mwh",
+      "where": {
+        "hour": 11
+      },
+      "value": 23800
+    },
+    {
+      "op": "set",
+      "table": "hours",
+      "column": "demand_mwh",
+      "where": {
+        "hour": 12
+      },
+      "value": 24550
+    }
+  ],
+  "note": "The minimum power generation required in hour 11 and hour 12 is enforced by setting the demand_mwh in the hours table to 23800 and 24550 respectively. These constraints are directly expressed in the model via the demand[hour] constraint, which requires generation to equal demand."
+}

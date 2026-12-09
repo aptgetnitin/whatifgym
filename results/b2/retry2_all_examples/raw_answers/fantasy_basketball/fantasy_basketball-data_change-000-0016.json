@@ -1,0 +1,23 @@
+{
+  "version": "0.1",
+  "base_model": "fantasy_basketball",
+  "data_changes": [
+    {
+      "op": "set",
+      "table": "positions",
+      "column": "required",
+      "where": {
+        "position": "PF"
+      },
+      "value": 0
+    },
+    {
+      "op": "scale",
+      "table": "players",
+      "column": "salary",
+      "where": {},
+      "factor": 1.25
+    }
+  ],
+  "note": "The required number of players at PF is set to zero, and all player salaries are increased by 25%."
+}

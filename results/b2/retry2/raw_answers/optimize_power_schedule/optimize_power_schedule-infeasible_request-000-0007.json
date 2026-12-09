@@ -1,0 +1,25 @@
+{
+  "version": "0.1",
+  "base_model": "optimize_power_schedule",
+  "data_changes": [
+    {
+      "op": "set",
+      "table": "hours",
+      "column": "demand_mwh",
+      "where": {
+        "hour": 11
+      },
+      "value": 11900
+    },
+    {
+      "op": "set",
+      "table": "hours",
+      "column": "demand_mwh",
+      "where": {
+        "hour": 21
+      },
+      "value": 18600
+    }
+  ],
+  "note": "The demand in hour 11 and hour 21 is set to 11900 and 18600 MWh respectively to meet the two requests."
+}

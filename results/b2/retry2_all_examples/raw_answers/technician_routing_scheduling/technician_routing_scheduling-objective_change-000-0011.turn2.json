@@ -1,0 +1,17 @@
+{
+  "version": "0.1",
+  "base_model": "technician_routing_scheduling",
+  "objective": [
+    {
+      "sense": "min",
+      "measure": "original"
+    },
+    {
+      "sense": "max",
+      "measure": "early_start",
+      "scope": {
+        "customer": "Customer3"
+      }
+    }
+  ]
+}

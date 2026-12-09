@@ -1,0 +1,1 @@
+{"version":"0.1","base_model":"optimize_power_schedule","logic":[{"at_least":1,"name":"vogtle_min_output","of":[{"measure":"output","scope":{"plant":"Vogtle","hour":8},"sense":">=","value":2600},{"measure":"on","scope":{"plant":"Scherer","hour":1},"sense":">","value":0}]}]}

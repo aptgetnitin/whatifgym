@@ -1,0 +1,33 @@
+{
+  "version": "0.1",
+  "base_model": "covid19_facility_location",
+  "rules": [
+    {
+      "name": "total_temporary_facilities_cap",
+      "measure": "build",
+      "scope": {
+        "facility": "T15",
+        "facility": "T16",
+        "facility": "T17",
+        "facility": "T18",
+        "facility": "T19",
+        "facility": "T20",
+        "facility": "T21",
+        "facility": "T22",
+        "facility": "T23"
+      },
+      "sense": "<=",
+      "value": 1
+    },
+    {
+      "name": "t17_patient_limit",
+      "measure": "assign",
+      "scope": {
+        "county": "*",
+        "facility": "T17"
+      },
+      "sense": "<=",
+      "value": 50
+    }
+  ]
+}

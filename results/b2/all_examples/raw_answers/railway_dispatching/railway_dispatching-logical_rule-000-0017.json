@@ -1,0 +1,1 @@
+{"version":"0.1","base_model":"railway_dispatching","rules":[{"name":"entry_time_resource_5_constraint","measure":"entry_time","scope":{"resource":"5"},"sense":"<=","value":261},{"name":"entry_time_resource_5_or_zero","measure":"entry_time","scope":{"resource":"5"},"sense":">=","value":0}]}

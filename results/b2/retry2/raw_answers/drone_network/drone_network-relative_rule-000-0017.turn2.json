@@ -1,0 +1,22 @@
+{
+  "version": "0.1",
+  "base_model": "drone_network",
+  "rules": [
+    {
+      "name": "rescue_squad_min_share",
+      "measure": "assign",
+      "scope": {
+        "base": "3769 E. STRATFORD ROAD Rescue Squad"
+      },
+      "sense": ">=",
+      "relative_to": {
+        "measure": "assign",
+        "scope": {
+          "base": "3769 E. STRATFORD ROAD Rescue Squad"
+        }
+      },
+      "factor": 0.15
+    }
+  ],
+  "note": "The rescue squad at 3769 E. STRATFORD ROAD must cover at least 15% of all incident locations assigned to any base, measured as a share of the total number of incident locations assigned to that base."
+}

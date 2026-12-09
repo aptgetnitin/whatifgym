@@ -1,0 +1,1 @@
+{"version":"0.1","base_model":"jobshop_ft06","rules":[{"name":"j4_step4_start_above_zero","measure":"end","scope":{"job":"J0","step":6},"sense":">=","value":82}]}

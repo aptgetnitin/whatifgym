@@ -1,0 +1,32 @@
+{
+  "version": "0.1",
+  "base_model": "manpower_planning",
+  "data_changes": [
+    {
+      "op": "scale_param",
+      "name": "costs.redundancy_cost",
+      "factor": 1.1
+    },
+    {
+      "op": "scale",
+      "table": "requirements",
+      "column": "required",
+      "where": {
+        "year": [1, 2, 3],
+        "skill": ["unskilled", "semi_skilled", "skilled"]
+      },
+      "factor": 0.9
+    },
+    {
+      "op": "scale",
+      "table": "requirements",
+      "column": "max_recruit",
+      "where": {
+        "year": [1, 2, 3],
+        "skill": ["unskilled", "semi_skilled", "skilled"]
+      },
+      "factor": 0.9
+    }
+  ],
+  "note": "The retraining cost for semi-skilled to skilled workers is not directly specified in the parameters. The cost is defined in the 'costs' table under 'retraining.cost', which is not a parameter but a column in the 'retraining' table. Therefore, the change in retraining cost cannot be applied via a parameter change. The planner's question may be misinterpreted. The only parameter changes allowed are those in the listed parameters. Thus, the scenario as stated cannot be implemented as a valid data change. A clarification is needed."
+}

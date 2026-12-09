@@ -1,0 +1,27 @@
+{
+  "version": "0.1",
+  "base_model": "power_generation_hydro",
+  "rules": [
+    {
+      "name": "thermal0_output_06-09_zero_or_at_least_42750",
+      "measure": "output",
+      "scope": {
+        "period": "06-09",
+        "type": "Thermal0"
+      },
+      "sense": ">=",
+      "value": 42750
+    },
+    {
+      "name": "thermal0_output_06-09_zero_or_at_least_42750",
+      "measure": "output",
+      "scope": {
+        "period": "06-09",
+        "type": "Thermal0"
+      },
+      "sense": "==",
+      "value": 0
+    }
+  ],
+  "note": "The total thermal output for period 06-09 and Thermal0 must be either zero or at least 42750 MW. This is modeled as two rules: one enforcing a minimum of 42750 MW, and one enforcing zero output, to capture the binary choice."
+}

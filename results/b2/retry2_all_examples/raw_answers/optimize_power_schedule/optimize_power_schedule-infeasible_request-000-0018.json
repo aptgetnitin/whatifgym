@@ -1,0 +1,1 @@
+{"version":"0.1","base_model":"optimize_power_schedule","data_changes":[{"op":"set","table":"output","column":"output","where":{"plant":"*","hour":18},"value":36500},{"op":"set","table":"output","column":"output","where":{"plant":"*","hour":19},"value":37500}]}

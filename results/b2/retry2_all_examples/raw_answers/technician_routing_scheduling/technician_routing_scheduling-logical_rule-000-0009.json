@@ -1,0 +1,1 @@
+{"version":"0.1","base_model":"technician_routing_scheduling","rules":[{"name":"mannheim_start_time_constraint","measure":"start_time","scope":{"location":"Mannheim"},"sense":"==","value":0},{"name":"mannheim_start_time_constraint_alternative","measure":"start_time","scope":{"location":"Mannheim"},"sense":">=","value":60}]}

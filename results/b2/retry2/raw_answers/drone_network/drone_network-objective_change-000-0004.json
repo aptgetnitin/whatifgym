@@ -1,0 +1,19 @@
+{
+  "version": "0.1",
+  "base_model": "drone_network",
+  "objective": [
+    {
+      "sense": "min",
+      "measure": "original",
+      "scope": {}
+    },
+    {
+      "sense": "max",
+      "measure": "linked_load",
+      "scope": {
+        "location": "400 TROON CHASE"
+      }
+    }
+  ],
+  "note": "First optimise the original objective to ensure response objective stays at minimum, then maximise the linked load for incident location 400 TROON CHASE."
+}

@@ -1,0 +1,1 @@
+{"version":"0.1","base_model":"covid19_facility_location","data_changes":[{"op":"add","table":"counties","rows":[{"county":"C10","x":0,"y":0,"demand":0}]}],"note":"A new county joining the counties table requires adding a row with a new county key and all required columns specified with default values."}

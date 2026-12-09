@@ -1,0 +1,1 @@
+{"version":"0.1","base_model":"economic_planning","logic":[{"at_least":1,"name":"steel_stock_condition","of":[{"measure":"stock","scope":{"industry":"steel"},"sense":"==","value":0},{"measure":"stock","scope":{"industry":"steel"},"sense":">=","value":660}]}]}

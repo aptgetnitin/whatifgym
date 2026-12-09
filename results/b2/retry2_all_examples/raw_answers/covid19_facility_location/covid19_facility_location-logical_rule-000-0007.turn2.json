@@ -1,0 +1,29 @@
+{
+  "version": "0.1",
+  "base_model": "covid19_facility_location",
+  "logic": [
+    {
+      "at_least": 1,
+      "name": "c8_demand_if_c5_t18_positive",
+      "of": [
+        {
+          "measure": "assign",
+          "scope": {
+            "county": "C5",
+            "facility": "T18"
+          },
+          "sense": ">=",
+          "value": 0
+        },
+        {
+          "measure": "assign",
+          "scope": {
+            "county": "C8"
+          },
+          "sense": ">=",
+          "value": 350
+        }
+      ]
+    }
+  ]
+}

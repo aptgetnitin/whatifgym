@@ -1,0 +1,24 @@
+{
+  "version": "0.1",
+  "base_model": "power_generation_hydro",
+  "rules": [
+    {
+      "name": "thermal_start_limit",
+      "measure": "nstart",
+      "scope": {
+        "period": ["00-06", "06-09", "09-15", "15-18", "18-24"],
+        "type": ["Thermal0", "Thermal1", "Thermal2"]
+      },
+      "sense": "<=",
+      "relative_to": {
+        "measure": "hydro_start",
+        "scope": {
+          "period": ["00-06", "06-09", "09-15", "15-18", "18-24"],
+          "hydro": ["HydroA", "HydroB"]
+        }
+      },
+      "factor": 1.0
+    }
+  ],
+  "note": "The total number of thermal units started across all periods and types is capped by the total number of hydro unit start-ups across all periods and hydro units."
+}

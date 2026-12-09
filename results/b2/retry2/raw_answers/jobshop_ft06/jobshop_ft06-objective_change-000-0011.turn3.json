@@ -1,0 +1,1 @@
+{"version":"0.1","base_model":"jobshop_ft06","objective":[{"sense":"min","measure":"makespan"},{"sense":"max","measure":"start","scope":{"job":"J0"}}],"note":"First optimise makespan to its minimum, then maximise the start time of all operations for job J0, subject to the original makespan constraint."}

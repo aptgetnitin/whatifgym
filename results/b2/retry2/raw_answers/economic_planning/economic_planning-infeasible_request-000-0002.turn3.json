@@ -1,0 +1,1 @@
+{"version":"0.1","base_model":"economic_planning","data_changes":[{"op":"set","table":"stock","column":"stock","where":{"year":[1,2,3,4,5]},"value":2400}],"note":"The target stock level of 2400 million USD is set directly in the stock variable for years 1 to 5."}

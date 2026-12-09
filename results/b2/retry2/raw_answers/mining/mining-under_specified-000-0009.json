@@ -1,0 +1,16 @@
+{
+  "version": "0.1",
+  "base_model": "mining",
+  "data_changes": [
+    {
+      "op": "set",
+      "table": "years",
+      "column": "quality_target",
+      "where": {
+        "year": "Year5"
+      },
+      "value": 0.9
+    }
+  ],
+  "note": "The blended ore quality target for Year5 is set to 0.9, changing the required grade of the blended ore in that year."
+}

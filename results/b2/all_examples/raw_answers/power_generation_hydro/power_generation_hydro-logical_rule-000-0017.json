@@ -1,0 +1,33 @@
+{
+  "version": "0.1",
+  "base_model": "power_generation_hydro",
+  "rules": [
+    {
+      "name": "thermal_output_0609_zero_or_at_least_60000",
+      "measure": "output",
+      "scope": {
+        "period": "06-09",
+        "type": [
+          "Thermal0",
+          "Thermal1",
+          "Thermal2"
+        ]
+      },
+      "sense": ">=",
+      "value": 60000,
+      "relative_to": {
+        "measure": "output",
+        "scope": {
+          "period": "06-09",
+          "type": [
+            "Thermal0",
+            "Thermal1",
+            "Thermal2"
+          ]
+        },
+        "factor": 0
+      }
+    }
+  ],
+  "note": "The total thermal output in period 06-09 must be either zero or at least 60,000 MW. This is modeled as a rule that enforces a minimum output of 60,000 MW, with the understanding that zero output is allowed only if the minimum is not violated. However, since the rule is defined as a lower bound, zero output is not explicitly allowed unless the rule is restructured. For precision, the rule is interpreted as a binary choice: either output is zero or at least 60,000 MW. This is best captured by a logical rule. Thus, a logical rule is required to enforce the disjunction."
+}

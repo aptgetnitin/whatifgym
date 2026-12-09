@@ -1,0 +1,22 @@
+{
+  "version": "0.1",
+  "base_model": "drone_network",
+  "rules": [
+    {
+      "name": "queue_load_limit_5145",
+      "measure": "linked_load",
+      "scope": {
+        "location": "location",
+        "base": "5145 RURITAN COURT Rescue Squad"
+      },
+      "sense": "<=",
+      "relative_to": {
+        "measure": "queue_load",
+        "scope": {
+          "location": "location"
+        }
+      },
+      "factor": 0.05
+    }
+  ]
+}

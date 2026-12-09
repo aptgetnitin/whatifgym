@@ -1,0 +1,1 @@
+{"version":"0.1","base_model":"single_machine_scheduling","data_changes":[],"rules":[],"objective":[],"fixed_decisions":[],"relax":[],"logic":[],"note":"A fixed start time for job_14 is a constraint on the start_time[job_14] decision variable, which must be at least 213800."}

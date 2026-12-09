@@ -1,0 +1,1 @@
+{"version":"0.1","base_model":"railway_dispatching","objective":[{"sense":"min","measure":"original"}],"note":"The objective is already the total delay; no change is needed. The proposed alternative objective is not feasible as it introduces a new measure not in the model schema."}

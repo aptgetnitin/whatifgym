@@ -1,0 +1,1 @@
+{"version":"0.1","base_model":"optimize_power_schedule","data_changes":[{"op":"set","table":"plants","column":"capacity_mwh","where":{"plant":"Vogtle","hour":1},"value":6250}],"note":"Sets the output capacity of Vogtle in hour 1 to 6250 MWh, checking feasibility of delivering at least that amount."}

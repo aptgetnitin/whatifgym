@@ -1,0 +1,23 @@
+{
+  "version": "0.1",
+  "base_model": "power_generation_hydro",
+  "rules": [
+    {
+      "name": "thermal_starts_vs_hydro_periods",
+      "measure": "nstart",
+      "scope": {
+        "type": ["Thermal0", "Thermal1", "Thermal2"]
+      },
+      "sense": "<=",
+      "relative_to": {
+        "measure": "hydro_on",
+        "scope": {
+          "period": ["00-06", "06-09", "09-15", "15-18", "18-24"],
+          "hydro": ["HydroA", "HydroB"]
+        }
+      },
+      "factor": 0.6
+    }
+  ],
+  "note": "The total number of thermal units started is at most 60% of the total number of hydro unit-periods running."
+}

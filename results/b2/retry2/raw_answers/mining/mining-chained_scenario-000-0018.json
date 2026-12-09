@@ -1,0 +1,16 @@
+{
+  "version": "0.1",
+  "base_model": "mining",
+  "data_changes": [
+    {
+      "op": "scale",
+      "table": "mines",
+      "column": "quality",
+      "where": {
+        "mine": "Mine1"
+      },
+      "factor": 0.7
+    }
+  ],
+  "note": "The ore quality of Mine1 is reduced by 30%, as corrected from the original 25%."
+}

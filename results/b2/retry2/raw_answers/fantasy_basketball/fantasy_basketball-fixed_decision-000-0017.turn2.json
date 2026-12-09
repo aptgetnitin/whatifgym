@@ -1,0 +1,1 @@
+{"version":"0.1","base_model":"fantasy_basketball","data_changes":[{"op":"set","table":"players","column":"position","where":{"player":"J.R. Smith"},"value":"SG"}],"note":"Commit to player J.R. Smith by setting their position to SG, as the model only allows position constraints to be defined, and pick is a decision variable not a data column."}

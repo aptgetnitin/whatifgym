@@ -1,0 +1,1 @@
+{"version":"0.1","base_model":"optimize_power_schedule","rules":[{"name":"scherer_hour_5_output","measure":"output","scope":{"plant":"Scherer","hour":5},"sense":"==","value":0},{"name":"scherer_hour_5_output_alt","measure":"output","scope":{"plant":"Scherer","hour":5},"sense":">=","value":8600}]}

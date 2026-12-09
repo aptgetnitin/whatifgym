@@ -1,0 +1,52 @@
+{
+  "version": "0.1",
+  "base_model": "mining",
+  "logic": [
+    {
+      "at_least": 1,
+      "name": "open_vs_operate_ratio",
+      "of": [
+        {
+          "measure": "open",
+          "scope": {
+            "year": ["Year1", "Year2", "Year3", "Year4", "Year5"],
+            "mine": ["Mine1", "Mine2", "Mine3", "Mine4"]
+          },
+          "sense": "<=",
+          "value": 0.5
+        },
+        {
+          "measure": "operate",
+          "scope": {
+            "year": ["Year1", "Year2", "Year3", "Year4", "Year5"],
+            "mine": ["Mine1", "Mine2", "Mine3", "Mine4"]
+          },
+          "sense": ">=",
+          "value": 0
+        }
+      ]
+    },
+    {
+      "at_least": 1,
+      "name": "blend_year1_at_least_twice_year3",
+      "of": [
+        {
+          "measure": "blend",
+          "scope": {
+            "year": "Year1"
+          },
+          "sense": ">=",
+          "value": 2
+        },
+        {
+          "measure": "blend",
+          "scope": {
+            "year": "Year3"
+          },
+          "sense": "<=",
+          "value": 0
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+{"version":"0.1","base_model":"power_generation_hydro","rules":[{"name":"total_thermal_output","measure":"output","scope":{"period":"*","type":["Thermal0","Thermal1","Thermal2"]},"sense":">=","value":681600}]}

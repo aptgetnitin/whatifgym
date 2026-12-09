@@ -1,0 +1,1 @@
+{"version":"0.1","base_model":"mining","logic":[{"at_least":1,"name":"extract_mine3_year3","of":[{"measure":"extract","scope":{"year":"Year3","mine":"Mine3"},"sense":"<=","value":2600000},{"measure":"extract","scope":{"year":"Year3","mine":"Mine3"},"sense":">=","value":2600000}]}]}

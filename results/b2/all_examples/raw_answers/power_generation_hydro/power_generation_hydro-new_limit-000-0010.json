@@ -1,0 +1,1 @@
+{"version":"0.1","base_model":"power_generation_hydro","rules":[{"name":"reservoir_level_min_0006","measure":"reservoir_level","scope":{"period":"00-06"},"sense":">=","value":0.99},{"name":"total_thermal_starts_limit","measure":"nstart","scope":{"period":"*","type":"*"},"sense":"<=","value":7}]}

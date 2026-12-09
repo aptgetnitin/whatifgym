@@ -1,0 +1,1 @@
+{"version":"0.1","base_model":"optimize_power_schedule","ask":"Which plant or group can generate at least 35000 MWh in hour 23 and 37200 MWh in hour 21, and what are the constraints on their output capacity and ramp limits?"}

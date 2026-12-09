@@ -1,0 +1,16 @@
+{
+  "version": "0.1",
+  "base_model": "mining",
+  "data_changes": [
+    {
+      "op": "set",
+      "table": "blend",
+      "column": "blend",
+      "where": {
+        "year": "Year4"
+      },
+      "value": 5062500
+    }
+  ],
+  "note": "A cap on tons of blended ore sold is implemented as a fixed value on the blend measure for Year4."
+}

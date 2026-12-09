@@ -1,0 +1,1 @@
+{"version":"0.1","base_model":"optimize_power_schedule","logic":[{"at_least":1,"name":"hydro_min_when_other_coal_positive","of":[{"measure":"output","scope":{"plant":"HYDRO","hour":6},"sense":">=","value":400},{"measure":"output","scope":{"plant":"OTHER COAL","hour":17},"sense":">","value":0}]}]}

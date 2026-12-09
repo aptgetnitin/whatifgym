@@ -1,0 +1,14 @@
+{
+  "version": "0.1",
+  "base_model": "drone_network",
+  "objective": [
+    {
+      "sense": "max",
+      "measure": "assign",
+      "scope": {
+        "location": "location"
+      }
+    }
+  ],
+  "note": "Maximizes the total number of incident locations assigned to a base, without changing the response objective. The scope is correctly set to 'location' to sum over all locations, not by base."
+}

@@ -1,0 +1,1 @@
+{"version":"0.1","base_model":"power_generation_hydro","rules":[{"name":"thermal_start_limit","measure":"nstart","scope":{"period":"period","type":"type"},"sense":"<=","value":1,"relative_to":{"measure":"hydro_start","scope":{"period":"period","hydro":"hydro"}}}]}

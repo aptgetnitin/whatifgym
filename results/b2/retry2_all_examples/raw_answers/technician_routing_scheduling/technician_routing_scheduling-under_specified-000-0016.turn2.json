@@ -1,0 +1,1 @@
+{"version":"0.1","base_model":"technician_routing_scheduling","objective":[{"sense":"min","measure":"lateness"},{"sense":"min","measure":"original"}],"note":"A minimum minutes late requirement is added as a lexicographic objective stage, with the sum of lateness over all customers as the first stage."}

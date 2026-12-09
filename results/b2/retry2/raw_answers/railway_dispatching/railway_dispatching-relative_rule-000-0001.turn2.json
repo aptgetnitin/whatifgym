@@ -1,0 +1,43 @@
+{
+  "version": "0.1",
+  "base_model": "railway_dispatching",
+  "rules": [
+    {
+      "name": "e_clears_at_least_20_percent",
+      "measure": "goes_first",
+      "scope": {
+        "resource": "resource",
+        "train": "E",
+        "other_train": "train"
+      },
+      "sense": ">=",
+      "relative_to": {
+        "measure": "goes_first",
+        "scope": {
+          "resource": "resource",
+          "train": "train"
+        }
+      },
+      "factor": 0.2
+    },
+    {
+      "name": "d_meet_pairs_at_least_15_of_b_meet_pairs",
+      "measure": "meet",
+      "scope": {
+        "resource": "resource",
+        "train": "D",
+        "other_train": "train"
+      },
+      "sense": ">=",
+      "relative_to": {
+        "measure": "meet",
+        "scope": {
+          "resource": "resource",
+          "train": "B",
+          "other_train": "train"
+        }
+      },
+      "factor": 1.5
+    }
+  ]
+}

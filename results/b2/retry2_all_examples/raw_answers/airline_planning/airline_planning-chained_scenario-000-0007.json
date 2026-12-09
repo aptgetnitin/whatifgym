@@ -1,0 +1,97 @@
+{
+  "version": "0.1",
+  "base_model": "airline_planning",
+  "data_changes": [
+    {
+      "op": "set",
+      "table": "flights",
+      "column": "passengers",
+      "where": {
+        "flight": 3073
+      },
+      "value": 152
+    },
+    {
+      "op": "scale",
+      "table": "flights",
+      "column": "revenue",
+      "where": {
+        "flight": 4576
+      },
+      "factor": 2.0
+    },
+    {
+      "op": "shift",
+      "table": "flights",
+      "column": "departure",
+      "where": {
+        "flight": 3103
+      },
+      "delta": 60
+    },
+    {
+      "op": "remove",
+      "table": "flights",
+      "where": {
+        "flight": 4264
+      }
+    },
+    {
+      "op": "set",
+      "table": "aircraft",
+      "column": "end_airport",
+      "where": {
+        "aircraft": "A318#4"
+      },
+      "value": "CDG"
+    },
+    {
+      "op": "set",
+      "table": "aircraft",
+      "column": "start_airport",
+      "where": {
+        "aircraft": "A321#2"
+      },
+      "value": "grounded"
+    },
+    {
+      "op": "set",
+      "table": "airports",
+      "column": "capacity_share",
+      "where": {
+        "airport": "NCE"
+      },
+      "value": 0.0
+    },
+    {
+      "op": "set",
+      "table": "airports",
+      "column": "capacity_share",
+      "where": {
+        "airport": "CDG"
+      },
+      "value": 0.8
+    },
+    {
+      "op": "set",
+      "table": "airports",
+      "column": "capacity_share",
+      "where": {
+        "airport": "LYS"
+      },
+      "value": 0.3
+    }
+  ],
+  "rules": [
+    {
+      "name": "total_flights_operated",
+      "measure": "operate",
+      "scope": {
+        "aircraft": "*",
+        "flight": "*"
+      },
+      "sense": "<=",
+      "value": 46
+    }
+  ]
+}

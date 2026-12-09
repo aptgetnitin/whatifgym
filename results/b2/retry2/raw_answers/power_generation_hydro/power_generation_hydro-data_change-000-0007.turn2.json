@@ -1,0 +1,21 @@
+{
+  "version": "0.1",
+  "base_model": "power_generation_hydro",
+  "data_changes": [
+    {
+      "op": "set",
+      "table": "hydro_units",
+      "column": "output_mw",
+      "where": {
+        "hydro": "HydroB"
+      },
+      "value": 2800
+    },
+    {
+      "op": "scale_param",
+      "name": "cost_per_mwh_above_min",
+      "factor": 1.25
+    }
+  ],
+  "note": "The hydro output of HydroB is set to 2800 MW. The cost per MWh above minimum for all thermal units increases by 25%. However, 'cost_per_mwh_above_min' is not a parameter in the model schema. The valid parameters are 'pump_mwh_per_m' and 'reserve_margin'. This scenario contains an invalid parameter reference and cannot be implemented as specified. The planner must revise the question to use only valid parameters."
+}

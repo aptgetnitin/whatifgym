@@ -1,0 +1,28 @@
+{
+  "version": "0.1",
+  "base_model": "mining",
+  "logic": [
+    {
+      "at_least": 1,
+      "name": "mine2_at_least_1_5_mine1",
+      "of": [
+        {
+          "measure": "operate",
+          "scope": {
+            "mine": "Mine2"
+          },
+          "sense": ">=",
+          "value": 1.5
+        },
+        {
+          "measure": "operate",
+          "scope": {
+            "mine": "Mine1"
+          },
+          "sense": "<=",
+          "value": 1.5
+        }
+      ]
+    }
+  ]
+}

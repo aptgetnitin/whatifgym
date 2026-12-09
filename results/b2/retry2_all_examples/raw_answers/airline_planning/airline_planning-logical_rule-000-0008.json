@@ -1,0 +1,1 @@
+{"version":"0.1","base_model":"airline_planning","rules":[{"name":"zero_operate_a321_2","measure":"operate","scope":{"aircraft":"A321#2"},"sense":"==","value":0},{"name":"zero_operate_a318_5","measure":"operate","scope":{"aircraft":"A318#5"},"sense":"==","value":0}]}

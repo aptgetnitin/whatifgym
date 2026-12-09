@@ -1,0 +1,511 @@
+ollama: gpt-oss:20b ready (num_ctx=16384, think=off, json_mode=True, native context=131072)
+episodes: 27
+mean reward: 0.122
+accuracy: 0.111
+valid DSL: 0.185
+route correct: 0.963
+| group | n | accuracy |
+|---|---|---|
+| difficulty=medium | 27 | 0.11 |
+| template=ask_g_cap_measure_scope | 3 | 0.00 |
+| template=ask_g_cap_measure_total | 3 | 0.00 |
+| template=ask_g_scale_all_rows | 3 | 0.00 |
+| template=ask_g_scale_column | 7 | 0.29 |
+| template=ask_g_set_column | 11 | 0.09 |
+API tokens: 421703 in / 28551 out; mean latency 21.36s
+answers cut off at max tokens: 3
+
+wrote results/e2/default_examples/gpt-oss-20b/airline_planning.partial
+done   results/e2/default_examples/gpt-oss-20b/airline_planning.jsonl in 578s
+ollama: gpt-oss:20b ready (num_ctx=16384, think=off, json_mode=True, native context=131072)
+episodes: 35
+mean reward: 0.216
+accuracy: 0.200
+valid DSL: 0.286
+route correct: 0.971
+| group | n | accuracy |
+|---|---|---|
+| difficulty=medium | 35 | 0.20 |
+| template=ask_g_floor_measure_scope | 3 | 0.00 |
+| template=ask_g_scale_all_rows | 6 | 0.67 |
+| template=ask_g_scale_column | 15 | 0.07 |
+| template=ask_g_set_column | 11 | 0.18 |
+API tokens: 507096 in / 34661 out; mean latency 19.90s
+answers cut off at max tokens: 1
+
+wrote results/e2/default_examples/gpt-oss-20b/assignment_with_constraints.partial
+done   results/e2/default_examples/gpt-oss-20b/assignment_with_constraints.jsonl in 698s
+ollama: gpt-oss:20b ready (num_ctx=16384, think=off, json_mode=True, native context=131072)
+episodes: 23
+mean reward: 0.143
+accuracy: 0.130
+valid DSL: 0.261
+route correct: 1.000
+| group | n | accuracy |
+|---|---|---|
+| difficulty=medium | 23 | 0.13 |
+| template=ask_g_cap_measure_scope | 4 | 0.00 |
+| template=ask_g_cap_measure_total | 6 | 0.00 |
+| template=ask_g_floor_measure_scope | 1 | 0.00 |
+| template=ask_g_param | 3 | 0.33 |
+| template=ask_g_scale_all_rows | 3 | 0.67 |
+| template=ask_g_scale_column | 3 | 0.00 |
+| template=ask_g_set_column | 3 | 0.00 |
+API tokens: 319615 in / 21075 out; mean latency 18.23s
+
+wrote results/e2/default_examples/gpt-oss-20b/battery_scheduling.partial
+done   results/e2/default_examples/gpt-oss-20b/battery_scheduling.jsonl in 420s
+ollama: gpt-oss:20b ready (num_ctx=16384, think=off, json_mode=True, native context=131072)
+episodes: 34
+mean reward: 0.218
+accuracy: 0.206
+valid DSL: 0.206
+route correct: 0.971
+| group | n | accuracy |
+|---|---|---|
+| difficulty=medium | 34 | 0.21 |
+| template=ask_g_add_row | 5 | 0.20 |
+| template=ask_g_cap_measure_scope | 2 | 0.00 |
+| template=ask_g_remove_row | 6 | 0.67 |
+| template=ask_g_scale_all_rows | 2 | 1.00 |
+| template=ask_g_scale_column | 8 | 0.00 |
+| template=ask_g_set_column | 11 | 0.00 |
+API tokens: 359290 in / 24357 out; mean latency 13.48s
+
+wrote results/e2/default_examples/gpt-oss-20b/bin_packing.partial
+done   results/e2/default_examples/gpt-oss-20b/bin_packing.jsonl in 459s
+ollama: gpt-oss:20b ready (num_ctx=16384, think=off, json_mode=True, native context=131072)
+episodes: 22
+mean reward: 0.291
+accuracy: 0.273
+valid DSL: 0.318
+route correct: 0.955
+| group | n | accuracy |
+|---|---|---|
+| difficulty=medium | 22 | 0.27 |
+| template=ask_g_cap_measure_scope | 3 | 0.00 |
+| template=ask_g_cap_measure_total | 4 | 0.25 |
+| template=ask_g_floor_measure_scope | 4 | 0.25 |
+| template=ask_g_param | 2 | 0.50 |
+| template=ask_g_scale_all_rows | 3 | 0.33 |
+| template=ask_g_scale_column | 3 | 0.33 |
+| template=ask_g_set_column | 3 | 0.33 |
+API tokens: 367811 in / 20065 out; mean latency 17.91s
+answers cut off at max tokens: 1
+
+wrote results/e2/default_examples/gpt-oss-20b/car_rental.partial
+done   results/e2/default_examples/gpt-oss-20b/car_rental.jsonl in 395s
+ollama: gpt-oss:20b ready (num_ctx=16384, think=off, json_mode=True, native context=131072)
+episodes: 22
+mean reward: 0.289
+accuracy: 0.273
+valid DSL: 0.318
+route correct: 1.000
+| group | n | accuracy |
+|---|---|---|
+| difficulty=medium | 22 | 0.27 |
+| template=ask_g_cap_measure_scope | 4 | 0.25 |
+| template=ask_g_cap_measure_total | 5 | 0.20 |
+| template=ask_g_floor_measure_scope | 3 | 0.00 |
+| template=ask_g_param | 3 | 0.33 |
+| template=ask_g_scale_all_rows | 5 | 0.20 |
+| template=ask_g_scale_column | 1 | 1.00 |
+| template=ask_g_set_column | 1 | 1.00 |
+API tokens: 465136 in / 20673 out; mean latency 18.73s
+
+wrote results/e2/default_examples/gpt-oss-20b/car_rental_2.partial
+done   results/e2/default_examples/gpt-oss-20b/car_rental_2.jsonl in 413s
+ollama: gpt-oss:20b ready (num_ctx=16384, think=off, json_mode=True, native context=131072)
+episodes: 25
+mean reward: 0.294
+accuracy: 0.280
+valid DSL: 0.280
+route correct: 1.000
+| group | n | accuracy |
+|---|---|---|
+| difficulty=medium | 25 | 0.28 |
+| template=ask_g_add_row | 3 | 0.00 |
+| template=ask_g_cap_measure_scope | 1 | 0.00 |
+| template=ask_g_cap_measure_total | 1 | 0.00 |
+| template=ask_g_param | 4 | 0.50 |
+| template=ask_g_remove_row | 3 | 0.00 |
+| template=ask_g_scale_all_rows | 2 | 1.00 |
+| template=ask_g_scale_column | 5 | 0.60 |
+| template=ask_g_set_column | 6 | 0.00 |
+API tokens: 274024 in / 18471 out; mean latency 14.44s
+
+wrote results/e2/default_examples/gpt-oss-20b/covid19_facility_location.partial
+done   results/e2/default_examples/gpt-oss-20b/covid19_facility_location.jsonl in 362s
+ollama: gpt-oss:20b ready (num_ctx=32768, think=off, json_mode=True, native context=131072)
+episodes: 20
+mean reward: 0.160
+accuracy: 0.150
+valid DSL: 0.200
+route correct: 1.000
+| group | n | accuracy |
+|---|---|---|
+| difficulty=medium | 20 | 0.15 |
+| template=ask_g_cap_measure_scope | 2 | 0.00 |
+| template=ask_g_cap_measure_total | 1 | 0.00 |
+| template=ask_g_floor_measure_scope | 4 | 0.25 |
+| template=ask_g_param | 2 | 0.00 |
+| template=ask_g_scale_all_rows | 4 | 0.25 |
+| template=ask_g_scale_column | 2 | 0.00 |
+| template=ask_g_set_column | 5 | 0.20 |
+API tokens: 754772 in / 23644 out; mean latency 24.44s
+answers cut off at max tokens: 1
+unparseable model outputs: 1
+
+wrote results/e2/default_examples/gpt-oss-20b/drone_network.partial
+done   results/e2/default_examples/gpt-oss-20b/drone_network.jsonl in 490s
+ollama: gpt-oss:20b ready (num_ctx=16384, think=off, json_mode=True, native context=131072)
+episodes: 22
+mean reward: 0.286
+accuracy: 0.273
+valid DSL: 0.273
+route correct: 1.000
+| group | n | accuracy |
+|---|---|---|
+| difficulty=medium | 22 | 0.27 |
+| template=ask_g_cap_measure_scope | 3 | 0.00 |
+| template=ask_g_cap_measure_total | 2 | 0.00 |
+| template=ask_g_floor_measure_scope | 5 | 0.40 |
+| template=ask_g_scale_all_rows | 3 | 0.00 |
+| template=ask_g_scale_column | 4 | 0.75 |
+| template=ask_g_set_column | 5 | 0.20 |
+API tokens: 277304 in / 21814 out; mean latency 19.54s
+
+wrote results/e2/default_examples/gpt-oss-20b/economic_planning.partial
+done   results/e2/default_examples/gpt-oss-20b/economic_planning.jsonl in 430s
+ollama: gpt-oss:20b ready (num_ctx=16384, think=off, json_mode=True, native context=131072)
+episodes: 21
+mean reward: 0.200
+accuracy: 0.190
+valid DSL: 0.190
+route correct: 1.000
+| group | n | accuracy |
+|---|---|---|
+| difficulty=medium | 21 | 0.19 |
+| template=ask_cap_each_month | 1 | 1.00 |
+| template=ask_cap_make_months | 1 | 0.00 |
+| template=ask_cap_store_month | 1 | 0.00 |
+| template=ask_cap_total_make | 2 | 0.00 |
+| template=ask_cap_total_store | 2 | 0.00 |
+| template=ask_cap_two_products_month | 2 | 0.00 |
+| template=ask_demand_scale | 3 | 0.33 |
+| template=ask_demand_set | 1 | 1.00 |
+| template=ask_demand_zero | 1 | 0.00 |
+| template=ask_install | 1 | 0.00 |
+| template=ask_margin_scale | 1 | 0.00 |
+| template=ask_margin_set | 1 | 0.00 |
+| template=ask_outage | 1 | 1.00 |
+| template=ask_outage_cancel | 1 | 0.00 |
+| template=ask_retire | 2 | 0.00 |
+API tokens: 277096 in / 18460 out; mean latency 17.29s
+
+wrote results/e2/default_examples/gpt-oss-20b/factory_planning.partial
+done   results/e2/default_examples/gpt-oss-20b/factory_planning.jsonl in 364s
+ollama: gpt-oss:20b ready (num_ctx=16384, think=off, json_mode=True, native context=131072)
+episodes: 25
+mean reward: 0.302
+accuracy: 0.280
+valid DSL: 0.360
+route correct: 0.920
+| group | n | accuracy |
+|---|---|---|
+| difficulty=medium | 25 | 0.28 |
+| template=ask_g_cap_measure_scope | 4 | 0.00 |
+| template=ask_g_cap_measure_total | 1 | 0.00 |
+| template=ask_g_floor_measure_scope | 1 | 0.00 |
+| template=ask_g_param | 6 | 0.33 |
+| template=ask_g_scale_all_rows | 4 | 0.25 |
+| template=ask_g_scale_column | 5 | 0.40 |
+| template=ask_g_set_column | 4 | 0.50 |
+API tokens: 341911 in / 23135 out; mean latency 18.28s
+answers cut off at max tokens: 2
+
+wrote results/e2/default_examples/gpt-oss-20b/factory_planning_2.partial
+done   results/e2/default_examples/gpt-oss-20b/factory_planning_2.jsonl in 458s
+ollama: gpt-oss:20b ready (num_ctx=16384, think=off, json_mode=True, native context=131072)
+episodes: 30
+mean reward: 0.145
+accuracy: 0.133
+valid DSL: 0.200
+route correct: 0.967
+| group | n | accuracy |
+|---|---|---|
+| difficulty=medium | 30 | 0.13 |
+| template=ask_g_param | 6 | 0.00 |
+| template=ask_g_scale_all_rows | 6 | 0.50 |
+| template=ask_g_scale_column | 8 | 0.12 |
+| template=ask_g_set_column | 10 | 0.00 |
+API tokens: 372701 in / 28189 out; mean latency 18.61s
+answers cut off at max tokens: 2
+unparseable model outputs: 1
+
+wrote results/e2/default_examples/gpt-oss-20b/fantasy_basketball.partial
+done   results/e2/default_examples/gpt-oss-20b/fantasy_basketball.jsonl in 559s
+ollama: gpt-oss:20b ready (num_ctx=16384, think=off, json_mode=True, native context=131072)
+episodes: 27
+mean reward: 0.233
+accuracy: 0.222
+valid DSL: 0.222
+route correct: 1.000
+| group | n | accuracy |
+|---|---|---|
+| difficulty=medium | 27 | 0.22 |
+| template=ask_g_add_row | 1 | 0.00 |
+| template=ask_g_cap_measure_scope | 1 | 0.00 |
+| template=ask_g_cap_measure_total | 5 | 0.20 |
+| template=ask_g_floor_measure_scope | 5 | 0.20 |
+| template=ask_g_remove_row | 2 | 1.00 |
+| template=ask_g_scale_all_rows | 1 | 1.00 |
+| template=ask_g_scale_column | 6 | 0.00 |
+| template=ask_g_set_column | 6 | 0.17 |
+API tokens: 719109 in / 24905 out; mean latency 18.36s
+
+wrote results/e2/default_examples/gpt-oss-20b/farm_planning.partial
+done   results/e2/default_examples/gpt-oss-20b/farm_planning.jsonl in 496s
+ollama: gpt-oss:20b ready (num_ctx=16384, think=off, json_mode=True, native context=131072)
+episodes: 26
+mean reward: 0.444
+accuracy: 0.423
+valid DSL: 0.423
+route correct: 1.000
+| group | n | accuracy |
+|---|---|---|
+| difficulty=medium | 26 | 0.42 |
+| template=ask_g_cap_measure_scope | 3 | 0.33 |
+| template=ask_g_cap_measure_total | 3 | 0.00 |
+| template=ask_g_floor_measure_scope | 3 | 0.33 |
+| template=ask_g_param | 3 | 0.33 |
+| template=ask_g_scale_all_rows | 4 | 1.00 |
+| template=ask_g_scale_column | 5 | 0.60 |
+| template=ask_g_set_column | 5 | 0.20 |
+API tokens: 364573 in / 20589 out; mean latency 15.46s
+
+wrote results/e2/default_examples/gpt-oss-20b/food_manufacture.partial
+done   results/e2/default_examples/gpt-oss-20b/food_manufacture.jsonl in 403s
+ollama: gpt-oss:20b ready (num_ctx=16384, think=off, json_mode=True, native context=131072)
+episodes: 25
+mean reward: 0.300
+accuracy: 0.280
+valid DSL: 0.400
+route correct: 1.000
+| group | n | accuracy |
+|---|---|---|
+| difficulty=medium | 25 | 0.28 |
+| template=ask_g_cap_measure_scope | 1 | 0.00 |
+| template=ask_g_floor_measure_scope | 4 | 0.00 |
+| template=ask_g_param | 2 | 0.00 |
+| template=ask_g_remove_row | 2 | 0.50 |
+| template=ask_g_scale_all_rows | 4 | 0.75 |
+| template=ask_g_scale_column | 6 | 0.17 |
+| template=ask_g_set_column | 6 | 0.33 |
+API tokens: 784878 in / 24326 out; mean latency 20.41s
+
+wrote results/e2/default_examples/gpt-oss-20b/food_supply.partial
+done   results/e2/default_examples/gpt-oss-20b/food_supply.jsonl in 512s
+ollama: gpt-oss:20b ready (num_ctx=16384, think=off, json_mode=True, native context=131072)
+episodes: 24
+mean reward: 0.310
+accuracy: 0.292
+valid DSL: 0.333
+route correct: 0.958
+| group | n | accuracy |
+|---|---|---|
+| difficulty=medium | 24 | 0.29 |
+| template=ask_g_cap_measure_scope | 1 | 0.00 |
+| template=ask_g_cap_measure_total | 2 | 0.00 |
+| template=ask_g_floor_measure_scope | 4 | 0.00 |
+| template=ask_g_scale_all_rows | 6 | 1.00 |
+| template=ask_g_scale_column | 6 | 0.00 |
+| template=ask_g_set_column | 5 | 0.20 |
+API tokens: 257363 in / 28874 out; mean latency 26.11s
+answers cut off at max tokens: 1
+
+wrote results/e2/default_examples/gpt-oss-20b/jobshop_ft06.partial
+done   results/e2/default_examples/gpt-oss-20b/jobshop_ft06.jsonl in 630s
+ollama: gpt-oss:20b ready (num_ctx=16384, think=off, json_mode=True, native context=131072)
+episodes: 36
+mean reward: 0.382
+accuracy: 0.361
+valid DSL: 0.389
+route correct: 0.972
+| group | n | accuracy |
+|---|---|---|
+| difficulty=medium | 36 | 0.36 |
+| template=ask_g_cap_measure_scope | 4 | 0.00 |
+| template=ask_g_cap_measure_total | 2 | 0.50 |
+| template=ask_g_floor_measure_scope | 3 | 1.00 |
+| template=ask_g_param | 5 | 0.40 |
+| template=ask_g_scale_all_rows | 6 | 0.17 |
+| template=ask_g_scale_column | 8 | 0.25 |
+| template=ask_g_set_column | 8 | 0.50 |
+API tokens: 593462 in / 39554 out; mean latency 23.62s
+answers cut off at max tokens: 1
+
+wrote results/e2/default_examples/gpt-oss-20b/manpower_planning.partial
+done   results/e2/default_examples/gpt-oss-20b/manpower_planning.jsonl in 851s
+ollama: gpt-oss:20b ready (num_ctx=16384, think=off, json_mode=True, native context=131072)
+episodes: 20
+mean reward: 0.315
+accuracy: 0.300
+valid DSL: 0.300
+route correct: 1.000
+| group | n | accuracy |
+|---|---|---|
+| difficulty=medium | 20 | 0.30 |
+| template=ask_g_add_row | 2 | 0.00 |
+| template=ask_g_cap_measure_scope | 3 | 0.33 |
+| template=ask_g_cap_measure_total | 3 | 0.00 |
+| template=ask_g_floor_measure_scope | 1 | 0.00 |
+| template=ask_g_param | 2 | 0.50 |
+| template=ask_g_remove_row | 2 | 1.00 |
+| template=ask_g_scale_all_rows | 2 | 0.50 |
+| template=ask_g_scale_column | 3 | 0.33 |
+| template=ask_g_set_column | 2 | 0.00 |
+API tokens: 235738 in / 15928 out; mean latency 17.56s
+
+wrote results/e2/default_examples/gpt-oss-20b/mining.partial
+done   results/e2/default_examples/gpt-oss-20b/mining.jsonl in 352s
+ollama: gpt-oss:20b ready (num_ctx=16384, think=off, json_mode=True, native context=131072)
+episodes: 23
+mean reward: 0.324
+accuracy: 0.304
+valid DSL: 0.348
+route correct: 0.957
+| group | n | accuracy |
+|---|---|---|
+| difficulty=medium | 23 | 0.30 |
+| template=ask_g_add_row | 4 | 0.50 |
+| template=ask_g_cap_measure_total | 4 | 0.00 |
+| template=ask_g_remove_row | 6 | 0.00 |
+| template=ask_g_scale_all_rows | 4 | 0.75 |
+| template=ask_g_scale_column | 2 | 0.00 |
+| template=ask_g_set_column | 3 | 0.67 |
+API tokens: 201760 in / 16033 out; mean latency 13.81s
+
+wrote results/e2/default_examples/gpt-oss-20b/multiple_knapsack.partial
+done   results/e2/default_examples/gpt-oss-20b/multiple_knapsack.jsonl in 319s
+ollama: gpt-oss:20b ready (num_ctx=16384, think=off, json_mode=True, native context=131072)
+episodes: 40
+mean reward: 0.210
+accuracy: 0.200
+valid DSL: 0.200
+route correct: 1.000
+| group | n | accuracy |
+|---|---|---|
+| difficulty=medium | 40 | 0.20 |
+| template=ask_g_cap_measure_scope | 3 | 0.33 |
+| template=ask_g_cap_measure_total | 5 | 0.00 |
+| template=ask_g_floor_measure_scope | 1 | 0.00 |
+| template=ask_g_scale_all_rows | 6 | 0.50 |
+| template=ask_g_scale_column | 16 | 0.12 |
+| template=ask_g_set_column | 9 | 0.22 |
+API tokens: 618698 in / 32616 out; mean latency 18.03s
+
+wrote results/e2/default_examples/gpt-oss-20b/optimize_power_schedule.partial
+done   results/e2/default_examples/gpt-oss-20b/optimize_power_schedule.jsonl in 723s
+ollama: gpt-oss:20b ready (num_ctx=16384, think=off, json_mode=True, native context=131072)
+episodes: 31
+mean reward: 0.442
+accuracy: 0.419
+valid DSL: 0.452
+route correct: 1.000
+| group | n | accuracy |
+|---|---|---|
+| difficulty=medium | 31 | 0.42 |
+| template=ask_g_add_row | 6 | 0.00 |
+| template=ask_g_cap_measure_scope | 4 | 0.50 |
+| template=ask_g_cap_measure_total | 1 | 1.00 |
+| template=ask_g_floor_measure_scope | 4 | 0.75 |
+| template=ask_g_param | 3 | 1.00 |
+| template=ask_g_remove_row | 1 | 1.00 |
+| template=ask_g_scale_all_rows | 5 | 0.00 |
+| template=ask_g_scale_column | 4 | 0.25 |
+| template=ask_g_set_column | 3 | 0.67 |
+API tokens: 438021 in / 30161 out; mean latency 20.48s
+answers cut off at max tokens: 1
+
+wrote results/e2/default_examples/gpt-oss-20b/power_generation_hydro.partial
+done   results/e2/default_examples/gpt-oss-20b/power_generation_hydro.jsonl in 637s
+ollama: gpt-oss:20b ready (num_ctx=16384, think=off, json_mode=True, native context=131072)
+episodes: 35
+mean reward: 0.210
+accuracy: 0.200
+valid DSL: 0.200
+route correct: 1.000
+| group | n | accuracy |
+|---|---|---|
+| difficulty=medium | 35 | 0.20 |
+| template=ask_g_cap_measure_scope | 3 | 0.00 |
+| template=ask_g_cap_measure_total | 3 | 0.33 |
+| template=ask_g_floor_measure_scope | 1 | 0.00 |
+| template=ask_g_remove_row | 3 | 0.67 |
+| template=ask_g_scale_all_rows | 7 | 0.57 |
+| template=ask_g_scale_column | 11 | 0.00 |
+| template=ask_g_set_column | 7 | 0.00 |
+API tokens: 414026 in / 37984 out; mean latency 24.72s
+
+wrote results/e2/default_examples/gpt-oss-20b/railway_dispatching.partial
+done   results/e2/default_examples/gpt-oss-20b/railway_dispatching.jsonl in 869s
+ollama: gpt-oss:20b ready (num_ctx=16384, think=off, json_mode=True, native context=131072)
+episodes: 13
+mean reward: 0.250
+accuracy: 0.231
+valid DSL: 0.385
+route correct: 1.000
+| group | n | accuracy |
+|---|---|---|
+| difficulty=medium | 13 | 0.23 |
+| template=ask_g_cap_measure_scope | 3 | 0.00 |
+| template=ask_g_floor_measure_scope | 2 | 0.50 |
+| template=ask_g_scale_all_rows | 2 | 0.50 |
+| template=ask_g_scale_column | 2 | 0.50 |
+| template=ask_g_set_column | 4 | 0.00 |
+API tokens: 228070 in / 16391 out; mean latency 35.78s
+answers cut off at max tokens: 1
+
+wrote results/e2/default_examples/gpt-oss-20b/single_machine_scheduling.partial
+done   results/e2/default_examples/gpt-oss-20b/single_machine_scheduling.jsonl in 470s
+ollama: gpt-oss:20b ready (num_ctx=16384, think=off, json_mode=True, native context=131072)
+episodes: 31
+mean reward: 0.306
+accuracy: 0.290
+valid DSL: 0.323
+route correct: 1.000
+| group | n | accuracy |
+|---|---|---|
+| difficulty=medium | 31 | 0.29 |
+| template=ask_g_cap_measure_scope | 4 | 0.25 |
+| template=ask_g_cap_measure_total | 1 | 0.00 |
+| template=ask_g_floor_measure_scope | 4 | 0.00 |
+| template=ask_g_param | 5 | 0.40 |
+| template=ask_g_scale_all_rows | 6 | 0.67 |
+| template=ask_g_scale_column | 7 | 0.29 |
+| template=ask_g_set_column | 4 | 0.00 |
+API tokens: 486438 in / 32311 out; mean latency 28.94s
+answers cut off at max tokens: 2
+unparseable model outputs: 1
+
+wrote results/e2/default_examples/gpt-oss-20b/technician_routing_scheduling.partial
+done   results/e2/default_examples/gpt-oss-20b/technician_routing_scheduling.jsonl in 898s
+ollama: gpt-oss:20b ready (num_ctx=16384, think=off, json_mode=True, native context=131072)
+episodes: 21
+mean reward: 0.250
+accuracy: 0.238
+valid DSL: 0.238
+route correct: 1.000
+| group | n | accuracy |
+|---|---|---|
+| difficulty=medium | 21 | 0.24 |
+| template=ask_g_add_row | 1 | 0.00 |
+| template=ask_g_param | 5 | 0.00 |
+| template=ask_g_remove_row | 15 | 0.33 |
+API tokens: 199327 in / 17551 out; mean latency 19.67s
+
+wrote results/e2/default_examples/gpt-oss-20b/wedding_seating.partial
+done   results/e2/default_examples/gpt-oss-20b/wedding_seating.jsonl in 414s
+all done in 220.0 min
+E2_GPTOSS_EXIT 0

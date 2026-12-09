@@ -1,0 +1,24 @@
+{
+  "version": "0.1",
+  "base_model": "optimize_power_schedule",
+  "data_changes": [],
+  "rules": [
+    {
+      "name": "cap_stop_total",
+      "measure": "stop",
+      "scope": {},
+      "sense": "<=",
+      "value": 1
+    },
+    {
+      "name": "cap_other_coal_hours_on",
+      "measure": "on",
+      "scope": {
+        "plant": "OTHER COAL"
+      },
+      "sense": "<=",
+      "value": 9
+    }
+  ],
+  "note": "Added a cap on the total number of hours OTHER COAL is on, keeping the previous shut-down cap of 1."
+}

@@ -1,0 +1,25 @@
+{
+  "version": "0.1",
+  "base_model": "technician_routing_scheduling",
+  "rules": [
+    {
+      "name": "start_time_order_lahr_offenburg",
+      "measure": "start_time",
+      "scope": {
+        "location": "Lahr/Schwarzwald"
+      },
+      "sense": "<=",
+      "value": 0
+    },
+    {
+      "name": "start_time_order_lahr_offenburg",
+      "measure": "start_time",
+      "scope": {
+        "location": "Offenburg"
+      },
+      "sense": ">=",
+      "value": 0
+    }
+  ],
+  "note": "The service start time for Lahr/Schwarzwald must not exceed that for Offenburg, enforced by a rule on start_time over the two locations."
+}

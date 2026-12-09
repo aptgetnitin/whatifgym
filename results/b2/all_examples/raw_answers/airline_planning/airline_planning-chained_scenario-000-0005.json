@@ -1,0 +1,24 @@
+{
+  "version": "0.1",
+  "base_model": "airline_planning",
+  "data_changes": [
+    {
+      "op": "scale",
+      "table": "flights",
+      "column": "passengers",
+      "factor": 1.2
+    }
+  ],
+  "rules": [
+    {
+      "name": "total_flights_operated_cap",
+      "measure": "operate",
+      "scope": {
+        "aircraft": "all",
+        "flight": "all"
+      },
+      "sense": "<=",
+      "value": 41
+    }
+  ]
+}

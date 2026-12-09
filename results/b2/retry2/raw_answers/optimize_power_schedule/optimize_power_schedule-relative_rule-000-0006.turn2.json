@@ -1,0 +1,33 @@
+{
+  "version": "0.1",
+  "base_model": "optimize_power_schedule",
+  "rules": [
+    {
+      "name": "hydro_hours_limit",
+      "measure": "on",
+      "scope": {
+        "plant": "HYDRO"
+      },
+      "sense": "<=",
+      "relative_to": {
+        "measure": "on",
+        "scope": {
+          "plant": [
+            "Scherer",
+            "Bowen",
+            "Jack McDonough",
+            "Edwin I Hatch",
+            "Vogtle",
+            "OIL",
+            "BIOMASS",
+            "GAS",
+            "HYDRO",
+            "OTHER COAL"
+          ]
+        }
+      },
+      "factor": 0.05
+    }
+  ],
+  "note": "HYDRO's on-hours are capped at 5% of the total plant-hours on across all plants."
+}

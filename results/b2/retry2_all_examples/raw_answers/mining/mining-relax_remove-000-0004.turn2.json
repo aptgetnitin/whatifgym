@@ -1,0 +1,1 @@
+{"version":"0.1","base_model":"mining","relax":[{"constraint":"stay_closed","scope":{"year":"Year1"}},{"constraint":"stay_closed","scope":{"year":"Year2"}},{"constraint":"stay_closed","scope":{"year":"Year3"}},{"constraint":"stay_closed","scope":{"year":"Year4"}},{"constraint":"stay_closed","scope":{"year":"Year5"}}]}

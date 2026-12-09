@@ -1,0 +1,1 @@
+{"version":"0.1","base_model":"mining","rules":[{"name":"year1_at_least_3_times_year2","measure":"extract","scope":{"year":"Year1","mine":["Mine1","Mine2","Mine3","Mine4"]},"sense":">=","relative_to":{"measure":"extract","scope":{"year":"Year2","mine":["Mine1","Mine2","Mine3","Mine4"]},"factor":3.0}}],"objective":[{"sense":"max","measure":"original"}]}

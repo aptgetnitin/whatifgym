@@ -1,0 +1,1 @@
+{"version":"0.1","base_model":"optimize_power_schedule","ask":"What is the minimum power generation required in hour 3 and hour 9, and how are these constraints enforced in the unit commitment model?"}

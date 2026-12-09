@@ -1,0 +1,1 @@
+{"version":"0.1","base_model":"mining","objective":[{"sense":"max","measure":"original"}],"rules":[{"name":"year2_blend_limit","measure":"blend","scope":{"year":"Year2"},"sense":"<=","value":0.1}]}

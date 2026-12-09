@@ -1,0 +1,14 @@
+{
+  "version": "0.1",
+  "base_model": "power_generation_hydro",
+  "data_changes": [
+    {
+      "op": "remove",
+      "table": "thermal_types",
+      "where": {
+        "type": "Thermal1"
+      }
+    }
+  ],
+  "note": "Thermal1 is removed from the model, so no units of that type are available for operation. All decisions involving Thermal1 are eliminated, and constraints related to Thermal1 are no longer active."
+}

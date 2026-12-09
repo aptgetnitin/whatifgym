@@ -1,0 +1,1 @@
+{"version":"0.1","base_model":"assignment_with_constraints","rules":[{"name":"at_least_30_percent_task5","measure":"assign","scope":{"task":"task_5"},"sense":"==","value":30,"relative_to":{"measure":"assign","scope":{"task":"task_0","task":"task_1","task":"task_2","task":"task_3","task":"task_4","task":"task_5"},"factor":0.3}}]}

@@ -1,0 +1,16 @@
+{
+  "version": "0.1",
+  "base_model": "mining",
+  "data_changes": [
+    {
+      "op": "set_param",
+      "name": "blend",
+      "value": 8200000
+    },
+    {
+      "op": "set_param",
+      "name": "blend",
+      "value": 8625000
+    }
+  ]
+}

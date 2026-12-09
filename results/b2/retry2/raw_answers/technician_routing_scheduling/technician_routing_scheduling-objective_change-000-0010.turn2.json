@@ -1,0 +1,42 @@
+{
+  "version": "0.1",
+  "base_model": "technician_routing_scheduling",
+  "objective": [
+    {
+      "sense": "min",
+      "measure": "original"
+    },
+    {
+      "sense": "min",
+      "measure": "use",
+      "scope": {
+        "technician": [
+          "Albert",
+          "Bob",
+          "Carlos",
+          "Doris",
+          "Ed",
+          "Flor",
+          "Gina"
+        ]
+      }
+    },
+    {
+      "sense": "max",
+      "measure": "start_time",
+      "scope": {
+        "location": [
+          "Baden-Baden",
+          "Buehl",
+          "Freiburg im Breisgau",
+          "Heidelberg",
+          "Karlsruhe",
+          "Lahr/Schwarzwald",
+          "Loerrach",
+          "Mannheim",
+          "Offenburg"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+{
+  "version": "0.1",
+  "base_model": "mining",
+  "ask": "Can the blended ore sales for Year5 and Year1 both be set to at least 8200000 and 8625000 tons respectively, given the model constraints and the requirement that the blended ore must meet the target grade each year? If so, what additional constraints or adjustments would be needed to achieve this?"
+}

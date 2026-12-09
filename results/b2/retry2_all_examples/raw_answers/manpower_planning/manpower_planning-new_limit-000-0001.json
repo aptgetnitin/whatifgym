@@ -1,0 +1,1 @@
+{"version":"0.1","base_model":"manpower_planning","rules":[{"name":"skilled_recruit_minimum","measure":"recruit","scope":{"skill":"skilled"},"sense":">=","value":1100}]}

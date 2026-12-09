@@ -1,0 +1,1 @@
+{"version":"0.1","base_model":"economic_planning","data_changes":[],"rules":[],"objective":[],"fixed_decisions":[],"relax":[],"logic":[],"note":"A stock target is a sum of the stock decision measure over years and industries; the question asks for a minimum total stock of 3550 million USD across all years and industries."}

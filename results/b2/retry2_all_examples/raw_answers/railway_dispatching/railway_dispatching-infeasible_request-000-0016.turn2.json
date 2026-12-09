@@ -1,0 +1,1 @@
+{"version":"0.1","base_model":"railway_dispatching","data_changes":[],"rules":[],"objective":[{"sense":"min","measure":"original"}],"fixed_decisions":[{"measure":"entry_time","scope":{"train":"F","resource":"6"},"value":520}],"relax":[],"logic":[],"note":"Fixed arrival time of train F at station 6 to exactly 520 minutes."}

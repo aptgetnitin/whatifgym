@@ -1,0 +1,1 @@
+{"version":"0.1","base_model":"optimize_power_schedule","rules":[{"name":"hydro_at_least_50_percent_of_gas","measure":"output","scope":{"plant":"HYDRO","hour":"hour"},"sense":">=","relative_to":{"measure":"output","scope":{"plant":"GAS","hour":"hour"},"factor":0.5}}]}

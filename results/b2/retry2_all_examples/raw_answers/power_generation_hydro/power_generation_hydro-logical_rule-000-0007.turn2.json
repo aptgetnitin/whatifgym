@@ -1,0 +1,56 @@
+{
+  "version": "0.1",
+  "base_model": "power_generation_hydro",
+  "rules": [
+    {
+      "name": "thermal0_min_output",
+      "measure": "output",
+      "scope": {
+        "period": "00-06",
+        "type": "Thermal0"
+      },
+      "sense": ">=",
+      "value": 99850
+    },
+    {
+      "name": "thermal0_min_output_06-09",
+      "measure": "output",
+      "scope": {
+        "period": "06-09",
+        "type": "Thermal0"
+      },
+      "sense": ">=",
+      "value": 99850
+    },
+    {
+      "name": "thermal0_min_output_09-15",
+      "measure": "output",
+      "scope": {
+        "period": "09-15",
+        "type": "Thermal0"
+      },
+      "sense": ">=",
+      "value": 99850
+    },
+    {
+      "name": "thermal0_min_output_15-18",
+      "measure": "output",
+      "scope": {
+        "period": "15-18",
+        "type": "Thermal0"
+      },
+      "sense": ">=",
+      "value": 99850
+    },
+    {
+      "name": "thermal0_min_output_18-24",
+      "measure": "output",
+      "scope": {
+        "period": "18-24",
+        "type": "Thermal0"
+      },
+      "sense": ">=",
+      "value": 99850
+    }
+  ]
+}

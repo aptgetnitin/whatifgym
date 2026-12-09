@@ -1,0 +1,1 @@
+{"version":"0.1","base_model":"assignment_with_constraints","logic":[{"at_least":1,"name":"team_exclusive","of":[{"measure":"team","scope":{"team":"team_10_11"},"sense":"==","value":0},{"measure":"team","scope":{"team":"team_5_6"},"sense":"==","value":0}]}]}

@@ -1,0 +1,1 @@
+{"version":"0.1","base_model":"railway_dispatching","objective":[{"sense":"min","measure":"original"}],"rules":[{"name":"arrival_time_A_constraint","measure":"finish_time","scope":{"train":"A"},"sense":"==","value":0},{"name":"arrival_time_A_alternative","measure":"finish_time","scope":{"train":"A"},"sense":">=","value":99}]}

@@ -1,0 +1,1 @@
+{"version":"0.1","base_model":"optimize_power_schedule","rules":[{"name":"shut_down_limit_hour_8","measure":"stop","scope":{"hour":8},"sense":"<=","value":3},{"name":"scherer_on_at_least_three_times_biomass","measure":"on","scope":{"plant":"Scherer"},"sense":">=","value":3,"relative_to":{"measure":"on","scope":{"plant":"BIOMASS"},"factor":3}}]}

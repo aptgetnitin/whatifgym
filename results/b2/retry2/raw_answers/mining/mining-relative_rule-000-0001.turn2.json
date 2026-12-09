@@ -1,0 +1,22 @@
+{
+  "version": "0.1",
+  "base_model": "mining",
+  "rules": [
+    {
+      "name": "mine2_work_at_least_15_mine1",
+      "measure": "operate",
+      "scope": {
+        "mine": "Mine2"
+      },
+      "sense": ">=",
+      "relative_to": {
+        "measure": "operate",
+        "scope": {
+          "mine": "Mine1"
+        }
+      },
+      "factor": 1.5
+    }
+  ],
+  "note": "The number of mine-years worked for Mine2 is at least 1.5 times the number of mine-years worked for Mine1, expressed as a relative rule on the operate measure."
+}

@@ -1,0 +1,1 @@
+{"version":"0.1","base_model":"railway_dispatching","logic":[{"at_least":1,"name":"meet_b","of":[{"measure":"meet","scope":{"resource":"5","train":"B","other_train":"D"},"sense":"==","value":1}]}]}

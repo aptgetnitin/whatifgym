@@ -1,0 +1,16 @@
+{
+  "version": "0.1",
+  "base_model": "optimize_power_schedule",
+  "data_changes": [],
+  "rules": [],
+  "objective": [
+    {
+      "sense": "min",
+      "measure": "original"
+    }
+  ],
+  "fixed_decisions": [],
+  "relax": [],
+  "logic": [],
+  "note": "OIL has a capacity of 16,601 MWh per hour and no minimum output fraction specified. A generation of 379 MWh is within its capacity and feasible under the model constraints. Thus, it is possible."
+}

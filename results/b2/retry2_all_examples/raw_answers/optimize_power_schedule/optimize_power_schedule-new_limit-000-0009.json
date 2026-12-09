@@ -1,0 +1,1 @@
+{"version":"0.1","base_model":"optimize_power_schedule","rules":[{"name":"total_startups_limit","measure":"start","scope":{"plant":"*"},"sense":"<=","value":1},{"name":"gas_generation_minimum","measure":"output","scope":{"plant":"GAS"},"sense":">=","value":32500}]}

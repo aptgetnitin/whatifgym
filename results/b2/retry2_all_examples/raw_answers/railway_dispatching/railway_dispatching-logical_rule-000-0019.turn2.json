@@ -1,0 +1,1 @@
+{"version":"0.1","base_model":"railway_dispatching","rules":[{"name":"no_both_clearing","measure":"entry_time","scope":{"train":["A","B"],"resource":"*"},"sense":"<=","value":0}]}

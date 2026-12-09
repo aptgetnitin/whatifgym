@@ -1,0 +1,1 @@
+{"version":"0.1","base_model":"fantasy_basketball","rules":[{"name":"at_most_one_of","measure":"pick","scope":{"player":["Jarrett Jack","Dario Saric","Trevor Ariza","Joel Embiid"]},"sense":"==","value":1}]}

@@ -1,0 +1,1 @@
+{"version":"0.1","base_model":"optimize_power_schedule","rules":[{"name":"shut_down_at_least_one_hour_5","measure":"stop","scope":{"hour":5},"sense":">=","value":1},{"name":"total_plant_hours_on_cap","measure":"on","scope":{},"sense":"<=","value":107}]}

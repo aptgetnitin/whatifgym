@@ -1,0 +1,44 @@
+{
+  "version": "0.1",
+  "base_model": "mining",
+  "rules": [
+    {
+      "name": "mine_years_ratio_year2_to_year4",
+      "measure": "extract",
+      "scope": {
+        "year": "Year2"
+      },
+      "sense": ">=",
+      "value": 3,
+      "relative_to": {
+        "measure": "extract",
+        "scope": {
+          "year": "Year4"
+        }
+      },
+      "factor": 3
+    },
+    {
+      "name": "year1_blend_share",
+      "measure": "blend",
+      "scope": {
+        "year": "Year1"
+      },
+      "sense": "<=",
+      "value": 0.2,
+      "relative_to": {
+        "measure": "blend",
+        "scope": {
+          "year": [
+            "Year1",
+            "Year2",
+            "Year3",
+            "Year4",
+            "Year5"
+          ]
+        }
+      },
+      "factor": 1.0
+    }
+  ]
+}

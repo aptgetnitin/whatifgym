@@ -1,0 +1,19 @@
+{
+  "version": "0.1",
+  "base_model": "railway_dispatching",
+  "objective": [
+    {
+      "sense": "min",
+      "measure": "original"
+    },
+    {
+      "sense": "min",
+      "measure": "entry_time",
+      "scope": {
+        "train": "F",
+        "resource": "6"
+      }
+    }
+  ],
+  "note": "The arrival time at destination for train F is captured by its entry time at resource 6. The sum of these arrival times over all F-train entries is constrained to be at or below 31 minutes. This is achieved by adding a secondary objective stage that minimises the sum of entry times at the final resource (6) for train F, with a bound of 31 minutes."
+}

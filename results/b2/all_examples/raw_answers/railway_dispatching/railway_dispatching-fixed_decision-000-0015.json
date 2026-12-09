@@ -1,0 +1,49 @@
+{
+  "version": "0.1",
+  "base_model": "railway_dispatching",
+  "data_changes": [
+    {
+      "op": "set",
+      "table": "resources",
+      "column": "capacity",
+      "where": {
+        "resource": 3
+      },
+      "value": 1
+    },
+    {
+      "op": "set",
+      "table": "resources",
+      "column": "capacity",
+      "where": {
+        "resource": 6
+      },
+      "value": 0
+    }
+  ],
+  "rules": [
+    {
+      "name": "force_clear_before_entry",
+      "measure": "goes_first",
+      "scope": {
+        "resource": 3,
+        "train": "F",
+        "other_train": "E"
+      },
+      "sense": "==",
+      "value": 1
+    },
+    {
+      "name": "no_meet_at_resource_6",
+      "measure": "meet",
+      "scope": {
+        "resource": 6,
+        "train": "D",
+        "other_train": "F"
+      },
+      "sense": "==",
+      "value": 0
+    }
+  ],
+  "note": "Forces train F to clear resource 3 before train E, and eliminates any overlap between trains D and F at resource 6 by setting meet to zero."
+}

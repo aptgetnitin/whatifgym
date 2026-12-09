@@ -1,0 +1,1 @@
+{"version":"0.1","base_model":"railway_dispatching","data_changes":[{"op":"set","table":"resources","column":"capacity","where":{"resource":"5"},"value":1}],"logic":[{"at_least":1,"name":"pair_overlap_fixed","of":[{"measure":"meet","scope":{"resource":"5","train":"A","other_train":"C"},"sense":"==","value":1}]}]}

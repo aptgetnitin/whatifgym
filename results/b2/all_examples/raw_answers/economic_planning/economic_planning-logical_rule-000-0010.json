@@ -1,0 +1,1 @@
+{"version":"0.1","base_model":"economic_planning","logic":[{"at_least":1,"name":"stock_coal_year1_impact","of":[{"measure":"extra_capacity","scope":{"year":"5","industry":"coal"},"sense":">=","value":1180},{"measure":"stock","scope":{"year":"1","industry":"coal"},"sense":">","value":0}]}]}

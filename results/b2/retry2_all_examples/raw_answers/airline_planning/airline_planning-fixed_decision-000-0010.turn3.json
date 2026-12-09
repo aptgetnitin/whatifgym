@@ -1,0 +1,14 @@
+{
+  "version": "0.1",
+  "base_model": "airline_planning",
+  "data_changes": [
+    {
+      "op": "remove",
+      "table": "flights",
+      "where": {
+        "aircraft": "A319#5",
+        "flight": 3112
+      }
+    }
+  ]
+}

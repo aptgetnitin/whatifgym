@@ -1,0 +1,1 @@
+{"version":"0.1","base_model":"mining","rules":[{"name":"extract_ratio_year1_to_year2","measure":"extract","scope":{"year":"Year1","mine":"mine"},"sense":">=","value":3,"relative_to":{"measure":"extract","scope":{"year":"Year2","mine":"mine"}},"factor":1.0}]}

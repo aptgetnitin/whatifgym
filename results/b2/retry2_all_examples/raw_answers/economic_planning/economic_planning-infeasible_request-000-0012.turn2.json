@@ -1,0 +1,1 @@
+{"version":"0.1","base_model":"economic_planning","data_changes":[{"op":"set","table":"industries","column":"external_demand","where":{"industry":"steel"},"value":80}],"note":"Steel demand is increased to 80 million USD to meet the management's requirement of at least 3100 million USD output in years 1–5. The scenario checks feasibility under this change."}

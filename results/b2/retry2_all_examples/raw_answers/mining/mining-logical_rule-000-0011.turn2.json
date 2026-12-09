@@ -1,0 +1,1 @@
+{"version":"0.1","base_model":"mining","logic":[{"at_least":1,"name":"at_most_one_open","of":[{"measure":"open","scope":{"year":["Year4","Year3","Year1"]},"sense":"<=","value":1},{"measure":"open","scope":{"year":["Year4","Year3","Year1"]},"sense":"<=","value":1}]}]}

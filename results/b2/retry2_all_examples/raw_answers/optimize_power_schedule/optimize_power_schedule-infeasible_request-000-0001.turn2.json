@@ -1,0 +1,1 @@
+{"version":"0.1","base_model":"optimize_power_schedule","ask":"What is the minimum power generation required in hour 1 and hour 6, and how are these constraints expressed in the model's decision variables?"}

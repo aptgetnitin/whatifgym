@@ -1,0 +1,1 @@
+{"version": "0.1", "base_model": "drone_network", "data_changes": [{"op": "set", "table": "open", "column": "open", "where": {"base": "800 VIRGINIA BEACH BLVD Fire Station"}, "value": 0}]}

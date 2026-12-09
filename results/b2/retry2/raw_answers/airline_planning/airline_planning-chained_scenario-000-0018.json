@@ -1,0 +1,20 @@
+{
+  "version": "0.1",
+  "base_model": "airline_planning",
+  "data_changes": [
+    {
+      "op": "shift",
+      "table": "flights",
+      "column": "departure",
+      "where": {},
+      "delta": 25
+    },
+    {
+      "op": "shift",
+      "table": "flights",
+      "column": "arrival",
+      "where": {},
+      "delta": 25
+    }
+  ]
+}

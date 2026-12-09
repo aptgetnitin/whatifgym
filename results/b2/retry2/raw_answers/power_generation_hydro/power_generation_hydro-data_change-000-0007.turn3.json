@@ -1,0 +1,16 @@
+{
+  "version": "0.1",
+  "base_model": "power_generation_hydro",
+  "data_changes": [
+    {
+      "op": "set",
+      "table": "hydro_units",
+      "column": "output_mw",
+      "where": {
+        "hydro": "HydroB"
+      },
+      "value": 2800
+    }
+  ],
+  "note": "The hydro output of HydroB is set to 2800 MW. The planner's request to increase thermal cost per MWh above minimum by 25% references a parameter not in the model schema. Valid parameters are only 'pump_mwh_per_m' and 'reserve_margin'. This change cannot be implemented as specified and requires revision of the input."
+}

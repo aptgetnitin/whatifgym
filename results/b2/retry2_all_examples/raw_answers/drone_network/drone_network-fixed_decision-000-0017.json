@@ -1,0 +1,1 @@
+{"version": "0.1", "base_model": "drone_network", "data_changes": [{"op": "set", "table": "linked_load", "column": "linked_load", "where": {"location": "1900 LANDSTOWN CENTRE WAY", "base": "21 MUNICIPAL CTR Fire Station"}, "value": 0}]}

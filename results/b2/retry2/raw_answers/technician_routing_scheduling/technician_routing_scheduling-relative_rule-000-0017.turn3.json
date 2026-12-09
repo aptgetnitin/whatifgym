@@ -1,0 +1,38 @@
+{
+  "version": "0.1",
+  "base_model": "technician_routing_scheduling",
+  "rules": [
+    {
+      "name": "leg_count_constraint",
+      "measure": "route",
+      "scope": {
+        "technician": [
+          "Albert",
+          "Bob",
+          "Carlos",
+          "Doris",
+          "Ed",
+          "Flor",
+          "Gina"
+        ]
+      },
+      "sense": "<=",
+      "relative_to": {
+        "measure": "use",
+        "scope": {
+          "technician": [
+            "Albert",
+            "Bob",
+            "Carlos",
+            "Doris",
+            "Ed",
+            "Flor",
+            "Gina"
+          ]
+        }
+      },
+      "factor": 0.75
+    }
+  ],
+  "note": "The total number of legs driven must be at most 75% of the total number of technicians dispatched."
+}

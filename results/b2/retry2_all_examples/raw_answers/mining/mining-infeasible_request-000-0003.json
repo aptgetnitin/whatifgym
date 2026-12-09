@@ -1,0 +1,1 @@
+{"version":"0.1","base_model":"mining","data_changes":[],"rules":[{"name":"blend_target_year3","measure":"blend","scope":{"year":"Year3"},"sense":"==","value":9750000}]}

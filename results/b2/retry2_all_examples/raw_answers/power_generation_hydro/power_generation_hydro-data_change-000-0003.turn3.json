@@ -1,0 +1,1 @@
+{"version":"0.1","base_model":"power_generation_hydro","data_changes":[{"op":"set_param","name":"params.startup_cost","value":0.5}]}

@@ -1,0 +1,1 @@
+{"version":"0.1","base_model":"jobshop_ft06","logic":[{"at_least":1,"name":"j3_j4_pair_limit","of":[{"measure":"goes_first","scope":{"machine":"machine","job":"J3","other_job":["J4"]},"sense":"<=","value":0},{"measure":"goes_first","scope":{"machine":"machine","job":"J4","other_job":["J3"]},"sense":"<=","value":0}]}]}

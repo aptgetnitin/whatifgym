@@ -1,0 +1,25 @@
+{
+  "version": "0.1",
+  "base_model": "covid19_facility_location",
+  "data_changes": [
+    {
+      "op": "set",
+      "table": "build",
+      "column": "build",
+      "where": {
+        "facility": "T15"
+      },
+      "value": 0
+    },
+    {
+      "op": "fixed_decision",
+      "measure": "assign",
+      "scope": {
+        "county": "C5",
+        "facility": "E7"
+      },
+      "value": 63
+    }
+  ],
+  "note": "T15 is ruled out by setting build[T15] to 0. The assignment of county C5 to facility E7 is fixed at 63 patients."
+}

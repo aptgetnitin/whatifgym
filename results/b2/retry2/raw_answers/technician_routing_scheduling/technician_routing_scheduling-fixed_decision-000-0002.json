@@ -1,0 +1,1 @@
+{"version":"0.1","base_model":"technician_routing_scheduling","objective":[{"sense":"min","measure":"original"}],"note":"Commit to exactly 130 minutes late for Customer5 means setting lateness for Customer5 to 130 minutes, which is a fixed decision on the lateness measure."}

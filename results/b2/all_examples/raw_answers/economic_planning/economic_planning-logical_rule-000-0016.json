@@ -1,0 +1,1 @@
+{"version":"0.1","base_model":"economic_planning","rules":[{"name":"coal_stock_zero_or_high","measure":"stock","scope":{"industry":"coal"},"sense":"==","value":0},{"name":"coal_stock_at_least_1990","measure":"stock","scope":{"industry":"coal"},"sense":">=","value":1990}]}

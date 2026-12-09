@@ -1,0 +1,1 @@
+{"version": "0.1", "base_model": "drone_network", "data_changes": [{"op": "set", "table": "params", "column": "max_bases", "where": {}, "value": 0.07}], "objective": [{"sense": "min", "measure": "original"}]}

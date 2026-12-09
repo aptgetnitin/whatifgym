@@ -1,0 +1,1 @@
+{"version":"0.1","base_model":"economic_planning","rules":[{"name":"capacity_year_3_at_least_85","measure":"extra_capacity","scope":{"year":[3]},"sense":">=","value":85}]}

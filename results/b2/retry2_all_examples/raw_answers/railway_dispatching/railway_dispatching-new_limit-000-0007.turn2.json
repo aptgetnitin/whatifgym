@@ -1,0 +1,40 @@
+{
+  "version": "0.1",
+  "base_model": "railway_dispatching",
+  "rules": [
+    {
+      "name": "total_meet_pairs_cap",
+      "measure": "meet",
+      "scope": {
+        "resource": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6"
+        ]
+      },
+      "sense": "<=",
+      "value": 4
+    }
+  ],
+  "data_changes": [
+    {
+      "op": "shift",
+      "table": "trains",
+      "column": "ready_time",
+      "where": {
+        "train": "A"
+      },
+      "delta": 114
+    }
+  ],
+  "objective": [
+    {
+      "sense": "min",
+      "measure": "original"
+    }
+  ]
+}

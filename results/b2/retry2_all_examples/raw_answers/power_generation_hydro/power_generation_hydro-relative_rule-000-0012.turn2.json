@@ -1,0 +1,39 @@
+{
+  "version": "0.1",
+  "base_model": "power_generation_hydro",
+  "rules": [
+    {
+      "name": "thermal1_start_limit",
+      "measure": "nstart",
+      "scope": {
+        "period": "15-18",
+        "type": "Thermal1"
+      },
+      "sense": "<=",
+      "relative_to": {
+        "measure": "nstart",
+        "scope": {
+          "type": ["Thermal0", "Thermal1", "Thermal2"]
+        }
+      },
+      "factor": 0.1
+    },
+    {
+      "name": "start_1518_at_least_0006",
+      "measure": "nstart",
+      "scope": {
+        "period": "15-18",
+        "type": "any"
+      },
+      "sense": ">=",
+      "relative_to": {
+        "measure": "nstart",
+        "scope": {
+          "period": "00-06",
+          "type": "any"
+        }
+      },
+      "factor": 1.0
+    }
+  ]
+}

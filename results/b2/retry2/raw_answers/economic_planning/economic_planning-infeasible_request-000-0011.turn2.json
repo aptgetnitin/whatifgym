@@ -1,0 +1,1 @@
+{"version":"0.1","base_model":"economic_planning","rules":[{"name":"steel_production_year3","measure":"production","scope":{"year":3,"industry":"steel"},"sense":">=","value":910}],"note":"A rule is used to enforce the minimum production level of 910 million USD for steel in year 3, directly addressing the feasibility question within the model's structure."}

@@ -1,0 +1,1 @@
+{"version":"0.1","base_model":"mining","rules":[{"name":"extract_year2_target","measure":"extract","scope":{"year":"Year2"},"sense":"==","value":60000000}]}

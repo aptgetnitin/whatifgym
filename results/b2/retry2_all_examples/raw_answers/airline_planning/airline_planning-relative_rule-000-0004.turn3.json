@@ -1,0 +1,36 @@
+{
+  "version": "0.1",
+  "base_model": "airline_planning",
+  "rules": [
+    {
+      "name": "flight_4564_at_most_50_of_4575",
+      "measure": "operate",
+      "scope": {
+        "flight": "77"
+      },
+      "sense": "<=",
+      "relative_to": {
+        "measure": "operate",
+        "scope": {
+          "flight": "78"
+        }
+      },
+      "factor": 0.5
+    },
+    {
+      "name": "a320_22_at_most_5_of_total_operated",
+      "measure": "operate",
+      "scope": {
+        "aircraft": "A320#22"
+      },
+      "sense": "<=",
+      "relative_to": {
+        "measure": "operate",
+        "scope": {
+          "aircraft": "A318#4"
+        }
+      },
+      "factor": 0.05
+    }
+  ]
+}

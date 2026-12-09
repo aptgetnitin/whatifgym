@@ -1,0 +1,46 @@
+{
+  "version": "0.1",
+  "base_model": "covid19_facility_location",
+  "rules": [
+    {
+      "name": "t15_at_most_30_of_total_temporary",
+      "measure": "build",
+      "scope": {
+        "facility": "T15"
+      },
+      "sense": "<=",
+      "value": 0.3,
+      "relative_to": {
+        "measure": "build",
+        "scope": {
+          "facility": [
+            "T15",
+            "T16",
+            "T17",
+            "T18",
+            "T19",
+            "T20",
+            "T21",
+            "T22",
+            "T23"
+          ]
+        }
+      }
+    },
+    {
+      "name": "t18_at_most_90_of_t15",
+      "measure": "build",
+      "scope": {
+        "facility": "T18"
+      },
+      "sense": "<=",
+      "value": 0.9,
+      "relative_to": {
+        "measure": "build",
+        "scope": {
+          "facility": "T15"
+        }
+      }
+    }
+  ]
+}

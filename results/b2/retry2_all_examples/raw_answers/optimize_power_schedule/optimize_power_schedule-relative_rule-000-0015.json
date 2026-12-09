@@ -1,0 +1,1 @@
+{"version":"0.1","base_model":"optimize_power_schedule","rules":[{"name":"hatch_at_least_1.25_scherer","measure":"on","scope":{"plant":"Edwin I Hatch"},"sense":">=","value":1.25,"relative_to":{"measure":"on","scope":{"plant":"Scherer"}}},{"name":"shut_down_at_least_3_start_ups","measure":"stop","scope":{},"sense":">=","value":3,"relative_to":{"measure":"start","scope":{}}}]}

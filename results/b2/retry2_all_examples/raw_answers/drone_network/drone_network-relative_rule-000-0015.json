@@ -1,0 +1,1 @@
+{"version":"0.1","base_model":"drone_network","logic":[{"at_least":1,"name":"queue_load_ratio","of":[{"measure":"queue_load","scope":{"base":"21 MUNICIPAL CTR Fire Station"},"sense":"<=","value":0.75},{"measure":"queue_load","scope":{"base":"5145 RURITAN COURT Rescue Squad"},"sense":">=","value":1.3333333333333333}]}]}

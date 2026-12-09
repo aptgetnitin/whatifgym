@@ -1,0 +1,1 @@
+{"version":"0.1","base_model":"optimize_power_schedule","ask":"What is the minimum power generation required in hour 9 and hour 24, and which plants can meet these demands given their capacity and ramp constraints?"}

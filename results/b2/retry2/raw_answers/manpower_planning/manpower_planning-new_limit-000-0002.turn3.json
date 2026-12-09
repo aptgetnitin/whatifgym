@@ -1,0 +1,1 @@
+{"version":"0.1","base_model":"manpower_planning","data_changes":[],"rules":[{"name":"total_downgrade_limit","measure":"downgrade","scope":{"from_skill":["semi_skilled","skilled"],"to_skill":["semi_skilled","unskilled"],"year":[1,2,3]},"sense":"<=","value":130}]}

@@ -1,0 +1,1 @@
+{"version":"0.1","base_model":"economic_planning","objective":[{"sense":"max","measure":"original"}],"note":"The total output produced is the sum of production across all industries and years, and the constraint limits this sum to 3700 million USD."}

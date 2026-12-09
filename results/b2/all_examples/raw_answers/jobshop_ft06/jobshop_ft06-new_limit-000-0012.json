@@ -1,0 +1,1 @@
+{"version":"0.1","base_model":"jobshop_ft06","rules":[{"name":"start_sum_step_6","measure":"start","scope":{"step":[6]},"sense":">=","value":420},{"name":"goes_first_j3_count","measure":"goes_first","scope":{"job":"J3"},"sense":"<=","value":6}]}

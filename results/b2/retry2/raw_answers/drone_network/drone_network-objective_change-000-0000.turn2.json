@@ -1,0 +1,20 @@
+{
+  "version": "0.1",
+  "base_model": "drone_network",
+  "objective": [
+    {
+      "sense": "min",
+      "measure": "open",
+      "scope": {
+        "base": "all"
+      }
+    },
+    {
+      "sense": "min",
+      "measure": "original",
+      "scope": {
+        "location": "all"
+      }
+    }
+  ]
+}

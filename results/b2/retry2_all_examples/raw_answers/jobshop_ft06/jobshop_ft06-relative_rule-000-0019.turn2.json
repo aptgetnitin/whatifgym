@@ -1,0 +1,1 @@
+{"version":"0.1","base_model":"jobshop_ft06","rules":[{"name":"j1_pairs_first","measure":"goes_first","scope":{"machine":"machine","job":"J1","other_job":["J0","J2","J3","J4","J5"]},"sense":">=","relative_to":{"measure":"goes_first","scope":{"machine":"machine","job":["J0","J2","J3","J4","J5"],"other_job":["J0","J2","J3","J4","J5"]}},"factor":0.6}]}

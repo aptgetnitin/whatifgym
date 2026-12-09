@@ -1,0 +1,1 @@
+{"version":"0.1","base_model":"jobshop_ft06","rules":[{"name":"limit_m4_goes_first","measure":"goes_first","scope":{"machine":"M4"},"sense":"<=","value":4}]}

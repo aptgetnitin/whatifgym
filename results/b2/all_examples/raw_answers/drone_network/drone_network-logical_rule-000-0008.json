@@ -1,0 +1,1 @@
+{"version": "0.1", "base_model": "drone_network", "logic": [{"at_least": 1, "name": "queue_load_constraint", "of": [{"measure": "linked_load", "scope": {"location": "700 LONDON BRIDGE RD"}, "sense": "=", "value": 0}, {"measure": "linked_load", "scope": {"location": "700 LONDON BRIDGE RD"}, "sense": ">", "value": 0.01}]}]}

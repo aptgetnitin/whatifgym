@@ -1,0 +1,25 @@
+{
+  "version": "0.1",
+  "base_model": "mining",
+  "data_changes": [
+    {
+      "op": "set",
+      "table": "years",
+      "column": "quality_target",
+      "where": {
+        "year": "Year4"
+      },
+      "value": 1.2
+    },
+    {
+      "op": "set",
+      "table": "years",
+      "column": "quality_target",
+      "where": {
+        "year": "Year1"
+      },
+      "value": 1.2
+    }
+  ],
+  "note": "The request is about minimum blended ore sales, but the model does not have a 'blend' parameter. Blended ore sales are determined by the decision variable 'blend[year]'. Since the model does not allow setting a fixed value for 'blend' directly, and quality targets are the only adjustable parameters in the years table, the only valid way to express a minimum sale is through a rule on the blend decision variable. However, the model schema does not support setting a fixed value for 'blend' as a data change. Therefore, this scenario is not directly expressible in the DSL. The planner's request cannot be implemented as a valid data change. A clarifying question is required."
+}

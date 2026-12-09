@@ -1,0 +1,1 @@
+{"version":"0.1","base_model":"covid19_facility_location","rules":[{"name":"e10_at_least_190","measure":"assign","scope":{"county":"*","facility":"E10"},"sense":">=","value":190},{"name":"e1_at_least_420","measure":"assign","scope":{"county":"*","facility":"E1"},"sense":">=","value":420}]}

@@ -1,0 +1,1 @@
+{"version":"0.1","base_model":"power_generation_hydro","rules":[{"name":"minimum_thermal_output","measure":"output","scope":{"period":"*","type":"Thermal0","Thermal1','Thermal2\"},":">=","value":1000}},{"note":"A minimum thermal output requirement is a rule on the sum of output over all periods and types, set to a fixed value in MW."}]}

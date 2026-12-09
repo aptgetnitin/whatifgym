@@ -1,0 +1,1 @@
+{"version":"0.1","base_model":"economic_planning","rules":[{"name":"stock_min_year5","measure":"stock","scope":{"year":5,"industry":"coal","steel','transport},":">=","value":1550}},{"note":"The rule ensures that if the stock in year 5 is positive, it must be at least 1550 million USD across all industries."}]}

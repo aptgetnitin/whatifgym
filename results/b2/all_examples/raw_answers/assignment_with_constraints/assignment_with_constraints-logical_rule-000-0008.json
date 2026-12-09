@@ -1,0 +1,1 @@
+{"version":"0.1","base_model":"assignment_with_constraints","logic":[{"at_least":1,"name":"task1_min_given_task4_positive","of":[{"measure":"assign","scope":{"task":"task_1"},"sense":"<=","value":0},{"measure":"assign","scope":{"task":"task_4"},"sense":">=","value":1}]}]}

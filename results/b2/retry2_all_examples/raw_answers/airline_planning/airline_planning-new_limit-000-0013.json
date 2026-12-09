@@ -1,0 +1,1 @@
+{"version":"0.1","base_model":"airline_planning","rules":[{"name":"a321_max_flights","measure":"operate","scope":{"aircraft":"A321#2"},"sense":"<=","value":7},{"name":"total_operate_max","measure":"operate","scope":{"aircraft":"*"},"sense":"<=","value":36}]}

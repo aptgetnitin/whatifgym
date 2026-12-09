@@ -1,0 +1,28 @@
+{
+  "version": "0.1",
+  "base_model": "mining",
+  "logic": [
+    {
+      "at_least": 1,
+      "name": "open_mine1_twice_mine3",
+      "of": [
+        {
+          "measure": "open",
+          "scope": {
+            "mine": "Mine1"
+          },
+          "sense": "<=",
+          "value": 0
+        },
+        {
+          "measure": "open",
+          "scope": {
+            "mine": "Mine3"
+          },
+          "sense": ">=",
+          "value": 0
+        }
+      ]
+    }
+  ]
+}

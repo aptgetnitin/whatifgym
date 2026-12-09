@@ -1,0 +1,1 @@
+{"version":"0.1","base_model":"jobshop_ft06","rules":[{"name":"j2_pair_share","measure":"goes_first","scope":{"machine":"*","job":"J2","other_job":"*"},"sense":">=","relative_to":{"measure":"goes_first","scope":{"machine":"*","job":"*","other_job":"*"},"factor":0.15}}]}

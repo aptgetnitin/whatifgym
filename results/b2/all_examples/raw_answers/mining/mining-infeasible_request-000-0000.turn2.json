@@ -1,0 +1,1 @@
+{"version":"0.1","base_model":"mining","objective":[{"sense":"max","measure":"blend","scope":{"year":["Year1","Year2","Year3","Year4","Year5"]}}],"note":"The objective is to maximise total blended ore sold over the horizon, with the constraint that the total must reach at least 130,458,350 tons."}

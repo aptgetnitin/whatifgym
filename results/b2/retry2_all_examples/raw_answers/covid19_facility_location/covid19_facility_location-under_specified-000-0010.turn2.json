@@ -1,0 +1,16 @@
+{
+  "version": "0.1",
+  "base_model": "covid19_facility_location",
+  "data_changes": [
+    {
+      "op": "set",
+      "table": "facilities",
+      "column": "capacity",
+      "where": {
+        "facility": "T23"
+      },
+      "value": 200
+    }
+  ],
+  "note": "Changing the capacity of a temporary facility affects the capacity constraint and may influence the optimal assignment of patients and the total cost."
+}

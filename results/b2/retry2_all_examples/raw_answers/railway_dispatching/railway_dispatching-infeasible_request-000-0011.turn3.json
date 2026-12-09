@@ -1,0 +1,1 @@
+{"version":"0.1","base_model":"railway_dispatching","objective":[{"sense":"min","measure":"entry_time","scope":{"resource":"5"}}],"note":"A minimum entry time of 870 minutes for resource 5 is requested; the objective is set to minimise entry time for resource 5, with the constraint that it must reach at least 870 minutes."}

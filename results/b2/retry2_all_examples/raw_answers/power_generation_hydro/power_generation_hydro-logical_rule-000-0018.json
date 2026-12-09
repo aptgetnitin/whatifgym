@@ -1,0 +1,26 @@
+{
+  "version": "0.1",
+  "base_model": "power_generation_hydro",
+  "rules": [
+    {
+      "name": "thermal0_output_00-06",
+      "measure": "output",
+      "scope": {
+        "period": "00-06",
+        "type": "Thermal0"
+      },
+      "sense": ">=",
+      "value": 20400
+    },
+    {
+      "name": "thermal0_output_00-06_zero_or_positive",
+      "measure": "output",
+      "scope": {
+        "period": "00-06",
+        "type": "Thermal0"
+      },
+      "sense": "==",
+      "value": 0
+    }
+  ]
+}

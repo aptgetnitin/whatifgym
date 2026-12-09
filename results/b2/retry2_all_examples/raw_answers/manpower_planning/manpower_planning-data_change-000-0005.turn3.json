@@ -1,0 +1,1 @@
+{"version":"0.1","base_model":"manpower_planning","data_changes":[{"op":"scale","table":"skills","column":"current_strength","where":{"skill":"skilled"},"factor":1.2},{"op":"shift_param","name":"short_time_productivity","delta":-0.1}]}

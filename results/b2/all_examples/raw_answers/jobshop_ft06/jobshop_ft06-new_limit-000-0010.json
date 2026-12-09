@@ -1,0 +1,1 @@
+{"version":"0.1","base_model":"jobshop_ft06","logic":[{"at_least":1,"name":"j1_first_at_least_18","of":[{"measure":"goes_first","scope":{"machine":"machine","job":"J1","other_job":["other_job"]},"sense":">=","value":18}]}]}

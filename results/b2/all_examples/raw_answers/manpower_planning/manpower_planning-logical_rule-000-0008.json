@@ -1,0 +1,1 @@
+{"version":"0.1","base_model":"manpower_planning","rules":[{"name":"redundancy_lower_bound","measure":"redundant","scope":{"year":"2","skill":"unskilled"},"sense":">=","value":250,"oneOf":[{"required":["value"],"not":{"required":["relative_to"]}}]}]}

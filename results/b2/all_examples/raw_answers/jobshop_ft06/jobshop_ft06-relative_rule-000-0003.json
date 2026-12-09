@@ -1,0 +1,1 @@
+{"version":"0.1","base_model":"jobshop_ft06","logic":[{"at_least":1,"name":"j0_j4_goes_first_balance","of":[{"measure":"goes_first","scope":{"machine":"machine","job":"J0","other_job":"other_job"},"sense":"<=","value":1},{"measure":"goes_first","scope":{"machine":"machine","job":"J4","other_job":"other_job"},"sense":">=","value":1}]}]}

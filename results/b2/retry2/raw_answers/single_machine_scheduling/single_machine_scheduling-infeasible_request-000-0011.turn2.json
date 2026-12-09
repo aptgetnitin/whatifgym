@@ -1,0 +1,1 @@
+{"version":"0.1","base_model":"single_machine_scheduling","ask":"What does \"at least 314250 start time\" and \"at least 91400 start time\" mean in terms of constraints on start_time[job]? Are these absolute start times or relative to release dates? Do they override the existing release_date constraints for job_13 and job_10?"}

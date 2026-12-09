@@ -1,0 +1,1 @@
+{"version":"0.1","base_model":"drone_network","logic":[{"at_least":1,"name":"queue_load_constraint","of":[{"measure":"linked_load","scope":{"location":"1500 BROOKFIELD CV","base":"800 VIRGINIA BEACH BLVD Fire Station"},"sense":">=","value":0},{"measure":"queue_load","scope":{"base":"800 VIRGINIA BEACH BLVD Fire Station"},"sense":">=","value":0.01}]}]}

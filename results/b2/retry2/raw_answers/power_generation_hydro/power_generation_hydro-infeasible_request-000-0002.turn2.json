@@ -1,0 +1,1 @@
+{"version":"0.1","base_model":"power_generation_hydro","ask":"What does the planner mean by 'total thermal output'—is it the sum of output over all periods and types, or is it a target for a specific period or type? And is there a specific context (e.g., peak demand) in which this output must be achieved?"}

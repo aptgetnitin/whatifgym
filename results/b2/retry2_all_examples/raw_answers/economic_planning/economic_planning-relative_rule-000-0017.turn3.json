@@ -1,0 +1,1 @@
+{"version":"0.1","base_model":"economic_planning","rules":[{"name":"stock_ratio_year5_to_year2","measure":"stock","scope":{"year":["5"],"industry":["coal","steel","transport"]},"sense":"<=","relative_to":{"measure":"stock","scope":{"year":["2"],"industry":["coal","steel","transport"]}},"factor":0.6}]}

@@ -1,0 +1,1 @@
+{"version":"0.1","base_model":"railway_dispatching","logic":[{"at_least":1,"name":"clearing_ratio","of":[{"measure":"goes_first","scope":{"resource":["0","1","2","3","4","5","6"],"train":"F","other_train":"A"},"sense":">=","value":3},{"measure":"goes_first","scope":{"resource":["0","1","2","3","4","5","6"],"train":"A","other_train":"F"},"sense":">=","value":3}]}]}

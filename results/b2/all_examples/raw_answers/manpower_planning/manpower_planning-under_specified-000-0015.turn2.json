@@ -1,0 +1,16 @@
+{
+  "version": "0.1",
+  "base_model": "manpower_planning",
+  "rules": [
+    {
+      "name": "downgrade_cap_year1",
+      "measure": "downgrade",
+      "scope": {
+        "year": 1
+      },
+      "sense": "<=",
+      "value": 150
+    }
+  ],
+  "note": "The cap on downgraded workers applies only in year 1, limiting the total number of workers downgraded to a lower skill level to 150."
+}

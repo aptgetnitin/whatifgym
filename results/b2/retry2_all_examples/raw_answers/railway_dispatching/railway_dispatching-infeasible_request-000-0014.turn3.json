@@ -1,0 +1,1 @@
+{"version":"0.1","base_model":"railway_dispatching","objective":[{"sense":"min","measure":"original"}],"rules":[{"name":"arrival_d_at_least_27","measure":"entry_time","scope":{"train":"D","resource":"6"},"sense":">=","value":27},{"name":"arrival_f_at_least_160","measure":"entry_time","scope":{"train":"F","resource":"6"},"sense":">=","value":160}]}

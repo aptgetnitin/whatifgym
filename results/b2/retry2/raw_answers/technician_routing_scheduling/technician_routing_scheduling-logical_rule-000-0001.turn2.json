@@ -1,0 +1,1 @@
+{"version":"0.1","base_model":"technician_routing_scheduling","rules":[{"name":"at_most_three_assigned","measure":"assign","scope":{"customer":["Customer6","Customer5","Customer1","Customer2"]},"sense":"<=","value":1}]}

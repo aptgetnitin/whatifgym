@@ -1,0 +1,1 @@
+{"version":"0.1","base_model":"railway_dispatching","rules":[{"name":"arrival_ratio_B_D","measure":"finish_time","scope":{"train":"B"},"sense":"<=","value":2.0,"relative_to":{"measure":"finish_time","scope":{"train":"D"}},"factor":1.0}]}

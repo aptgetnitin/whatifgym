@@ -1,0 +1,25 @@
+{
+  "version": "0.1",
+  "base_model": "single_machine_scheduling",
+  "rules": [
+    {
+      "name": "at_least_9_jobs_before_job_14",
+      "measure": "runs_before",
+      "scope": {
+        "job": "job_14",
+        "other_job": "job_14"
+      },
+      "sense": ">=",
+      "value": 9
+    },
+    {
+      "name": "sum_follows_after_job_6_at_most_1",
+      "measure": "follows",
+      "scope": {
+        "from_job": "job_6"
+      },
+      "sense": "<=",
+      "value": -1
+    }
+  ]
+}

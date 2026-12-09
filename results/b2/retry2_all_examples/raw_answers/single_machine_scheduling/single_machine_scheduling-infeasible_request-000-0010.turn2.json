@@ -1,0 +1,1 @@
+{"version":"0.1","base_model":"single_machine_scheduling","data_changes":[],"rules":[],"objective":[],"fixed_decisions":[],"relax":[],"logic":[],"note":"A fixed decision on start_time[job_6] >= 415600 is a constraint on a decision variable; it must be expressed as a rule or fixed decision to be checked against the model."}

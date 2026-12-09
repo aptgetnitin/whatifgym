@@ -1,0 +1,38 @@
+{
+  "version": "0.1",
+  "base_model": "power_generation_hydro",
+  "logic": [
+    {
+      "at_least": 1,
+      "name": "thermal_output_0609_zero_or_at_least_60000",
+      "of": [
+        {
+          "measure": "output",
+          "scope": {
+            "period": "06-09",
+            "type": [
+              "Thermal0",
+              "Thermal1",
+              "Thermal2"
+            ]
+          },
+          "sense": "==",
+          "value": 0
+        },
+        {
+          "measure": "output",
+          "scope": {
+            "period": "06-09",
+            "type": [
+              "Thermal0",
+              "Thermal1",
+              "Thermal2"
+            ]
+          },
+          "sense": ">=",
+          "value": 60000
+        }
+      ]
+    }
+  ]
+}

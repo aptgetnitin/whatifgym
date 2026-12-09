@@ -1,0 +1,12 @@
+{
+  "version": "0.1",
+  "base_model": "drone_network",
+  "data_changes": [
+    {
+      "op": "scale_param",
+      "name": "observation_days",
+      "factor": 1.5
+    }
+  ],
+  "note": "The observation window is scaled from the original value to 15 days, which affects the arrival rate per hour for all locations."
+}

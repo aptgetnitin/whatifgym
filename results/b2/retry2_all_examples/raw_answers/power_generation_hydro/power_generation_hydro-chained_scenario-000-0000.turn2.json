@@ -1,0 +1,1 @@
+{"version":"0.1","base_model":"power_generation_hydro","rules":[{"name":"reservoir_total_limit","measure":"reservoir_level","scope":{"period":"all"},"sense":"<=","value":5.2}]}

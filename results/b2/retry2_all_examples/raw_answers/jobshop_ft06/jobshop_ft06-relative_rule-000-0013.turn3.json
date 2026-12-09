@@ -1,0 +1,1 @@
+{"version":"0.1","base_model":"jobshop_ft06","rules":[{"name":"routing_step_2_limit","measure":"end","scope":{"job":"J0","step":2},"sense":"<=","value":197,"relative_to":{"measure":"end","scope":{"job":"J0","step":"1,2,3,4,5,6"}},"factor":0.05}]}

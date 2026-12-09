@@ -1,0 +1,1 @@
+{"version":"0.1","base_model":"railway_dispatching","objective":[{"sense":"min","measure":"original"}],"rules":[{"name":"arrival_c_at_least_21","measure":"finish_time","scope":{"train":"C"},"sense":">=","value":21}]}

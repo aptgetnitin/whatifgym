@@ -1,0 +1,62 @@
+{
+  "version": "0.1",
+  "base_model": "technician_routing_scheduling",
+  "objective": [
+    {
+      "sense": "min",
+      "measure": "start_time",
+      "scope": {
+        "location": [
+          "Baden-Baden"
+        ]
+      }
+    },
+    {
+      "sense": "min",
+      "measure": "start_time",
+      "scope": {
+        "location": [
+          "Heidelberg",
+          "Freiburg im Breisgau",
+          "Mannheim",
+          "Karlsruhe",
+          "Baden-Baden",
+          "Buehl",
+          "Offenburg",
+          "Lahr/Schwarzwald"
+        ]
+      }
+    }
+  ],
+  "rules": [
+    {
+      "name": "total_start_time_limit",
+      "measure": "start_time",
+      "scope": {
+        "location": [
+          "Heidelberg",
+          "Freiburg im Breisgau",
+          "Mannheim",
+          "Karlsruhe",
+          "Baden-Baden",
+          "Buehl",
+          "Offenburg",
+          "Lahr/Schwarzwald"
+        ]
+      },
+      "sense": "<=",
+      "value": 750
+    },
+    {
+      "name": "baden_baden_start_time_minimum",
+      "measure": "start_time",
+      "scope": {
+        "location": [
+          "Baden-Baden"
+        ]
+      },
+      "sense": ">=",
+      "value": 80
+    }
+  ]
+}

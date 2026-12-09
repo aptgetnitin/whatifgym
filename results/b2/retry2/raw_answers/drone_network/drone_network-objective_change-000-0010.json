@@ -1,0 +1,19 @@
+{
+  "version": "0.1",
+  "base_model": "drone_network",
+  "objective": [
+    {
+      "sense": "min",
+      "measure": "original"
+    },
+    {
+      "sense": "max",
+      "measure": "linked_load",
+      "scope": {
+        "location": "1700 PLEASURE HOUSE RD",
+        "base": "800 VIRGINIA BEACH BLVD Fire Station"
+      }
+    }
+  ],
+  "note": "Keep the original objective (response time) minimized, then maximize the queue load linked to the specified location and base."
+}

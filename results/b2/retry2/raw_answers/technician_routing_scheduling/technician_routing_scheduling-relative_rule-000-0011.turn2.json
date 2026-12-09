@@ -1,0 +1,41 @@
+{
+  "version": "0.1",
+  "base_model": "technician_routing_scheduling",
+  "rules": [
+    {
+      "name": "freiburg_im_breisgau_legs_75_percent",
+      "measure": "route",
+      "scope": {
+        "to_location": "Freiburg im Breisgau"
+      },
+      "sense": ">=",
+      "relative_to": {
+        "measure": "route",
+        "scope": {}
+      },
+      "factor": 0.75
+    },
+    {
+      "name": "assigned_jobs_25_percent_of_legs",
+      "measure": "assign",
+      "scope": {
+        "customer": [
+          "Customer1",
+          "Customer2",
+          "Customer3",
+          "Customer4",
+          "Customer5",
+          "Customer6",
+          "Customer7"
+        ]
+      },
+      "sense": "<=",
+      "relative_to": {
+        "measure": "route",
+        "scope": {}
+      },
+      "factor": 0.25
+    }
+  ],
+  "note": "Two relative limits: Freiburg im Breisgau must account for at least 75% of total legs driven; total assigned jobs must be at most 25% of total legs driven."
+}
