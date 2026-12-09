@@ -1,0 +1,121 @@
+{
+ "source": "training/results/e3_seed{N}_summary.json (eval_before = SFT + asking start, eval_after = after 160 GRPO steps, ask cost 0.2, question-sensitive planner)",
+ "seeds": {
+  "1": {
+   "ask_relevant": {
+    "tasks": 244,
+    "acc_before": 0.8033,
+    "acc_after": 0.5123,
+    "ask_before": 0.9836,
+    "ask_after": 0.5246,
+    "gained": 3,
+    "lost": 74,
+    "mcnemar_p": 1.0078897978938123e-18
+   },
+   "twins": {
+    "tasks": 125,
+    "acc_before": 0.864,
+    "acc_after": 0.792,
+    "ask_before": 0.968,
+    "ask_after": 0.368,
+    "gained": 7,
+    "lost": 16,
+    "mcnemar_p": 0.0931396484375
+   },
+   "clear": {
+    "tasks": 200,
+    "acc_before": 0.85,
+    "acc_after": 0.895,
+    "ask_before": 0.005,
+    "ask_after": 0.0,
+    "gained": 10,
+    "lost": 1,
+    "mcnemar_p": 0.01171875
+   }
+  },
+  "2": {
+   "ask_relevant": {
+    "tasks": 244,
+    "acc_before": 0.7459,
+    "acc_after": 0.7582,
+    "ask_before": 1.0,
+    "ask_after": 1.0,
+    "gained": 7,
+    "lost": 4,
+    "mcnemar_p": 0.548828125
+   },
+   "twins": {
+    "tasks": 125,
+    "acc_before": 0.84,
+    "acc_after": 0.928,
+    "ask_before": 0.928,
+    "ask_after": 0.944,
+    "gained": 12,
+    "lost": 1,
+    "mcnemar_p": 0.00341796875
+   },
+   "clear": {
+    "tasks": 200,
+    "acc_before": 0.79,
+    "acc_after": 0.83,
+    "ask_before": 0.0,
+    "ask_after": 0.0,
+    "gained": 9,
+    "lost": 1,
+    "mcnemar_p": 0.021484375
+   }
+  },
+  "3": {
+   "ask_relevant": {
+    "tasks": 244,
+    "acc_before": 0.7746,
+    "acc_after": 0.7664,
+    "ask_before": 0.9877,
+    "ask_after": 0.9344,
+    "gained": 5,
+    "lost": 7,
+    "mcnemar_p": 0.7744140625
+   },
+   "twins": {
+    "tasks": 125,
+    "acc_before": 0.832,
+    "acc_after": 0.912,
+    "ask_before": 0.936,
+    "ask_after": 0.904,
+    "gained": 13,
+    "lost": 3,
+    "mcnemar_p": 0.021270751953125
+   },
+   "clear": {
+    "tasks": 200,
+    "acc_before": 0.815,
+    "acc_after": 0.845,
+    "ask_before": 0.0,
+    "ask_after": 0.0,
+    "gained": 7,
+    "lost": 1,
+    "mcnemar_p": 0.0703125
+   }
+  }
+ },
+ "mean": {
+  "ask_relevant": {
+   "before": 0.7746,
+   "after": 0.679,
+   "ask_before": 0.9904,
+   "ask_after": 0.8197
+  },
+  "twins": {
+   "before": 0.8453,
+   "after": 0.8773,
+   "ask_before": 0.944,
+   "ask_after": 0.7387
+  },
+  "clear": {
+   "before": 0.8183,
+   "after": 0.8567,
+   "ask_before": 0.0017,
+   "ask_after": 0.0
+  }
+ }
+}

@@ -508,6 +508,31 @@ Seed 1 (Dec 9): scoring exit 0 02:45:46, archive 02:46:29 (424,354,948 bytes, sh
 
 Kept: score records in `results/baselines/pod/sft-*`, summaries `training/results/b1_*_summary.json`; adapters (about 130 MB each) in `private/adapters/b1/` on the Mac, outside the repository.
 
+## E3: two-turn GRPO from the SFT + asking model (Dec 8 night, Pacific)
+
+Goal: does the solver reward teach *when* to ask? Start point: SFT with asking demonstrations (B1's `pool_ask`, run in the same process), which asks on 97 % of under-specified tasks but also on 4 of 5 twins. Then GRPO 160 steps on a mix of ask-relevant under-specified tasks (115), twins (140, including 248 new training-model twins from `readings_twins_s101.jsonl`, of which the train split and prompts under 7,000 tokens are kept), turn-2 rows (115) and the run 5 clear pool (176). Reward: `ask_policy="cost"` with **ask cost 0.2** (at 0.05 a correct answer after a question scores 1.05 against 1.1, too weak a signal) and the question-sensitive planner. Code `487bc4a6`; `ASK_COST=0.2 SFT_ASK_EPOCHS=3 EXTRA_TWINS=training/results/readings_twins_s101.jsonl bash training/pod_multiturn_run.sh SEED 14 <secret>`.
+
+Smoke: pod `5lr9x9iqzukii0`, EUR-IS-1, secure, $0.89/hr, created 03:51:05 UTC; set-up 03:52 to 03:56; SFT on 20 rows (smoke cut) 110 s; `CONTINUATION_PROBE` done (a question is continued inside the reward function); rollouts 4 to 9 s per step; step evaluations every 2 steps. The 20-row SFT damages the format (valid 25 % on clear tasks, 0 % on twins), as expected for so few rows; the full runs use all 408 rows, as B1 did (95 % valid).
+
+Three seeds: pods `93b1cskgi2qd3p` (seed 1), `nabllba1qo7kqi` (seed 2), `2uohp32ibeofeo` (seed 3), RTX 4090, 21 vCPU, US-IL-1, secure, $0.89/hr, created 04:11 UTC (8:11 PM Pacific). On-pod deadline 18,000 s (cap $4.45 each).
+
+Timings (status lines, UTC): set-up done 04:12; `TRAIN_EXIT 0` at 06:14:14, 06:14:36 and 06:18:05; `TAR_DONE` 06:14:38, 06:15:02 and 06:18:34 (archives about 212 MB, sha256 verified on the Mac). GRPO 160 steps took 5,359 to 5,525 s (33.5 to 34.5 s per step), peak GPU memory 16.7 GB. The archives were downloaded in 40 MB parts.
+
+**Overrun:** nobody was watching when the runs ended, so the three pods sat idle for about 55 minutes after `TAR_DONE` and were terminated at about 07:10 UTC (11:10 PM Pacific). The on-pod deadline would have stopped them at 09:11 UTC. Cost: balance $15.94 → $8.02, so **E3 cost about $7.92** including the smoke run and about $2.40 of idle time. `list-pods` was empty afterwards.
+
+Results (`training/results/e3_table.json`; start = SFT + asking, after = 160 GRPO steps; accuracy, ask rate; gained/lost tasks, exact McNemar p):
+
+| Seed | Ask-relevant (244) | Twins (125) | Clear (200) |
+|---|---|---|---|
+| 1 | 80.3 → 51.2 %, asks 98 → 52 %; +3/−74, p = 1e-18 | 86.4 → 79.2 %, asks 97 → 37 %; +7/−16, p = 0.09 | 85.0 → 89.5 %; +10/−1, p = 0.012 |
+| 2 | 74.6 → 75.8 %, asks 100 → 100 %; +7/−4, p = 0.55 | 84.0 → 92.8 %, asks 93 → 94 %; +12/−1, p = 0.003 | 79.0 → 83.0 %; +9/−1, p = 0.021 |
+| 3 | 77.5 → 76.6 %, asks 99 → 93 %; +5/−7, p = 0.77 | 83.2 → 91.2 %, asks 94 → 90 %; +13/−3, p = 0.021 | 81.5 → 84.5 %; +7/−1, p = 0.07 |
+| Mean | 77.5 → 67.9 %, asks 99 → 82 % | 84.5 → 87.7 %, asks 94 → 74 % | 81.8 → 85.7 % |
+
+Reading: **no seed learns to ask selectively.** Seed 1 learns "ask less" everywhere (ask rate 52 % where asking is needed against 37 % on twins) and loses 29 points on ask-relevant tasks. Seeds 2 and 3 barely change how often they ask. Their twin accuracy rises 8 to 9 points (significant in both) with the ask rate unchanged, so the gain is better scenarios after the reply, not fewer questions. Clear-task accuracy rises 3 to 4.5 points in every seed. Likely causes: an ask cost of 0.2 against a "be specific" reply to vague questions makes asking unprofitable on average (seed 1), and with 4 samples per prompt almost every group asks or almost every group does not, so there is little within-group contrast on the ask decision (seeds 2 and 3).
+
+Kept: summaries and log histories in `training/results/e3_seed{1,2,3}_*.json`; adapters (`lora`, `lora_sft`) in `private/adapters/e3/seed{N}/`; raw archives and train logs in `private/e3/`, outside the repository.
+
 ## Problems hit, in order
 
 1. `check_gpu.py` said `not sm_89` on the RTX 4090: a false alarm, fixed in `da6e3a8` (an `sm_86` build runs on `sm_89`).

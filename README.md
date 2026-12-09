@@ -784,6 +784,7 @@ flowchart TB
 | next | Frontier models on all 10 families, with pinned ids: DeepSeek V4 (open weights) and Claude Fable 5.2 on a subset |
 | done | Readings and twins: 5 of 486 current under-specified tasks are twins; 172 extra twins generated; `ask_policy="cost"` and a question-sensitive planner (Dec 8) |
 | done | Supervised baselines (Dec 8–9, 3 seeds each): on the 2,078 held-out tasks SFT on the 176 pool tasks reaches 73.1 % (GRPO 60.9 %, base 48.3 %), SFT then GRPO 75.6 %, SFT on 669 candidates 79.0 % (1 seed), SFT with asking demonstrations 86.4 %; SFT without asking demonstrations never asks. Details in `training/RUNPOD.md` (B1) |
+| done | Two-turn GRPO from SFT + asking (E3, Dec 8, 3 seeds, ask cost 0.2, question-sensitive planner): no seed learns when to ask. One seed stops asking everywhere (ask-relevant accuracy 80 → 51 %); two barely change asking, gain 8–9 points on twins and 3–4.5 on clear tasks. Details in `training/RUNPOD.md` (E3) |
 | done | Reproducible mutation test (`scripts/mutation_test.py`: 218 of 1,458 non-equivalent mutants accepted, 15.0 %) and a stricter perturbed-data scorer (`training/strict_score.py --perturb strong`: rejects 27 % of those, rankings unchanged) |
 | next | Two-turn GRPO on under-specified tasks and twins, with `ask_policy="cost"` and the question-sensitive planner |
 | done | All 10 families: `infeasible_request` and `chained_scenario` built Oct 7 |
