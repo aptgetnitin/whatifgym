@@ -7,12 +7,13 @@
 #   3. full-set scoring of the three adapters (SFT pool, SFT pool + GRPO, SFT candidates).
 # CAND=no in the environment skips step 2 (to run the candidates variant on one seed only).
 # SFT_DATA=pool_ask uses the pool plus asking demonstrations in step 1; GRPO_STEPS=0 stops step 1 after SFT.
+# SFT_DATA=two_skill adds the plan-view rows, and scores base and adapter on the state-swap pairs (score_swap.py).
 # `smoke` as the 4th argument: 3 GRPO steps, 20 rows, 1 epoch each, 20 evaluation tasks, scoring on 3 tasks per file.
 # Progress and the result archive are served at https://<pod>-8000.proxy.runpod.net/SECRET/{status.txt,*.log,result.tgz}
 SEED=$1; W=$2; SECRET=$3; SMOKE=$4
 cd "$(dirname "$0")/.." || exit 1
-P=/root/pub/$SECRET; mkdir -p "$P"; touch /root/train.log /root/train_cand.log /root/score.log
-for f in status.txt train.log train_cand.log score.log result.tgz; do ln -sf /root/$f "$P/$f"; done
+P=/root/pub/$SECRET; mkdir -p "$P"; touch /root/train.log /root/train_cand.log /root/score.log /root/swap.log
+for f in status.txt train.log train_cand.log score.log swap.log result.tgz; do ln -sf /root/$f "$P/$f"; done
 echo "SETUP_START $(date -u +%T)" > /root/status.txt
 (nohup python3 -m http.server 8000 --directory /root/pub > /root/http.log 2>&1 &)
 pip install -q uv && uv venv .venv-train --python 3.12 && source .venv-train/bin/activate \
@@ -50,6 +51,11 @@ if [ ${#ADAPTERS[@]} -gt 0 ]; then
     python training/score_models.py --no-base --adapters "${ADAPTERS[@]}" $LIMIT --workers "$W" --out /root/out \
         > /root/score.log 2>&1
     echo "SCORE_EXIT $? $(date -u +%T)" >> /root/status.txt
+fi
+if [ "$SFT_DATA" = "two_skill" ] && [ -d "$OUT/lora_sft" ]; then
+    python training/score_swap.py --adapters "sft-$TAG-seed$SEED=$OUT/lora_sft" $LIMIT --workers "$W" --out /root/out/swap \
+        > /root/swap.log 2>&1
+    echo "SWAP_EXIT $? $(date -u +%T)" >> /root/status.txt
 fi
 KEEP=()
 for d in "$OUT" "$OUTC"; do

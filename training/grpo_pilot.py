@@ -175,6 +175,26 @@ def ask_demo_rows(tokenizer, holdout: set[str], max_prompt_tokens: int, seed: in
     return out
 
 
+def two_skill_rows(tokenizer, holdout: set[str], task_ids: set[str], max_prompt_tokens: int) -> list[dict]:
+    """Plan-view rows (swap_episodes.py): state-swap pairs of the training models, and the complete pool tasks in the
+    same prompt, so that the form of the prompt does not tell the model whether to edit or to ask."""
+    from swap_episodes import clear_rows, clear_tasks, load_swap, swap_rows
+
+    tasks, plans = load_swap(ROOT / "training" / "swap" / "train")
+    if {t["model"] for t in tasks} & holdout:
+        raise SystemExit("training/swap/train holds tasks of a held-out base model")
+    models = {t["model"] for t in tasks} | {k.split(":")[0] for k in plans}
+    clear = [t for t in clear_tasks(models - holdout, plans) if t.id in task_ids]
+    rows = swap_rows(tasks, plans) + clear_rows(clear, plans)
+    fits = [r for r in rows if len(tokenizer.apply_chat_template(r["prompt"], tokenize=True, add_generation_prompt=True)) <= max_prompt_tokens]
+    print(f"plan-view rows: {len(fits)} of {len(rows)} fit ({len(clear)} complete requests)", flush=True)
+    return fits
+
+
+def longest_prompt(args) -> int:
+    return max(args.max_prompt_tokens, args.plan_prompt_tokens if args.sft_data == "two_skill" else 0)
+
+
 def supervised_phase(model, tokenizer, rows: list[dict], args, out: Path) -> dict:
     """Fine-tune the LoRA on the gold scenario of each row (loss on the answer only), then save it to out/lora_sft.
 
@@ -188,7 +208,7 @@ def supervised_phase(model, tokenizer, rows: list[dict], args, out: Path) -> dic
                               for r in rows])
     wanted = dict(output_dir=str(out / "sft"), learning_rate=args.sft_lr, num_train_epochs=args.sft_epochs,
                   per_device_train_batch_size=1, gradient_accumulation_steps=args.grad_accum, optim="adamw_8bit",
-                  lr_scheduler_type="constant", warmup_ratio=0.0, max_length=args.max_prompt_tokens + args.max_completion,
+                  lr_scheduler_type="constant", warmup_ratio=0.0, max_length=longest_prompt(args) + args.max_completion,
                   completion_only_loss=True, packing=False, logging_steps=1, save_strategy="no", report_to="none",
                   seed=args.seed)
     known = SFTConfig.__dataclass_fields__
@@ -223,6 +243,7 @@ def main(argv=None) -> int:
     ap.add_argument("--eval-every", type=int, default=0, metavar="N",
                     help="also score the evaluation tasks every N training steps (the learning curve); 0 = before and after only")
     ap.add_argument("--max-prompt-tokens", type=int, default=7000, help="tasks with longer prompts are left out")
+    ap.add_argument("--plan-prompt-tokens", type=int, default=9000, help="the same limit for the plan-view rows of two_skill")
     ap.add_argument("--max-completion", type=int, default=768)
     ap.add_argument("--lora-rank", type=int, default=32)
     ap.add_argument("--lr", type=float, default=5e-6)
@@ -236,9 +257,10 @@ def main(argv=None) -> int:
     ap.add_argument("--pass-range", type=float, nargs=2, default=(0.1, 0.9), help="... with a pass rate in [LO, HI]")
     ap.add_argument("--sft-epochs", type=float, default=0, help="supervised epochs on gold scenarios before GRPO; 0 = none")
     ap.add_argument("--sft-lr", type=float, default=1e-4, help="learning rate of the supervised phase")
-    ap.add_argument("--sft-data", choices=("pool", "candidates", "pool_ask"), default="pool",
+    ap.add_argument("--sft-data", choices=("pool", "candidates", "pool_ask", "two_skill"), default="pool",
                     help="supervised rows: the pass-rate-filtered pool, every candidate before the filter, or the "
-                         "pool plus asking demonstrations on the training models' under-specified tasks")
+                         "pool plus asking demonstrations on the training models' under-specified tasks; two_skill adds "
+                         "the plan-view rows of swap_episodes.py")
     ap.add_argument("--out", default=str(ROOT / "results" / "training" / "pilot"))
     args = ap.parse_args(argv)
     if args.smoke:
@@ -254,7 +276,7 @@ def main(argv=None) -> int:
     from trl import GRPOConfig, GRPOTrainer
 
     model, tokenizer = FastLanguageModel.from_pretrained(
-        model_name=args.model, max_seq_length=args.max_prompt_tokens + args.max_completion, load_in_4bit=True,
+        model_name=args.model, max_seq_length=longest_prompt(args) + args.max_completion, load_in_4bit=True,
         fast_inference=True, max_lora_rank=args.lora_rank, gpu_memory_utilization=args.gpu_mem)
     model = FastLanguageModel.get_peft_model(
         model, r=args.lora_rank, lora_alpha=args.lora_rank, use_gradient_checkpointing="unsloth", random_state=args.seed,
@@ -310,9 +332,12 @@ def main(argv=None) -> int:
     eval_after_sft, sft_info = None, None
     if args.sft_epochs > 0:
         sft_rows = {"pool": rows, "candidates": candidates}.get(args.sft_data)
-        if args.sft_data == "pool_ask":
+        if args.sft_data in ("pool_ask", "two_skill"):
             sft_rows = rows + ask_demo_rows(tokenizer, holdout, args.max_prompt_tokens, args.seed)
-        sft_rows = sft_rows[:args.tasks_limit] if args.tasks_limit else sft_rows
+        if args.sft_data == "two_skill":
+            sft_rows += two_skill_rows(tokenizer, holdout, {r["task_id"] for r in rows}, args.plan_prompt_tokens)
+        if args.tasks_limit:       # the longest rows, so that a smoke test also checks the memory a full run needs
+            sft_rows = sorted(sft_rows, key=lambda r: len(r["prompt"][1]["content"]))[-args.tasks_limit:]
         sft_info = supervised_phase(model, tokenizer, sft_rows, args, out)
         sft_lora = model.load_lora(str(out / "lora_sft"))
         eval_after_sft = {n: evaluate(model, tokenizer, rs, pool, args.max_completion, lora_request=sft_lora, save=(answers_file, f"after_sft/{n}"))
