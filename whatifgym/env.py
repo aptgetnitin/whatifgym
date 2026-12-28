@@ -10,7 +10,7 @@ A bare scenario dict (optionally with an `ask` key) is accepted as an action too
 The episode also ends after ``max_turns`` actions without a scenario (reward 0).
 
 Options: ``ask_policy`` is passed to the scorer ("required", the published rules, or "cost", charging ``ask_cost``
-per question); with
+once per episode that asked); with
 ``question_sensitive=True`` the simulated planner answers only what the question asks for (``planner_reply``)
 instead of giving the full precise statement to any question.
 """

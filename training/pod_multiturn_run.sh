@@ -28,6 +28,6 @@ if [ "$MODE" = smoke ]; then OUT=${OUT}_smoke; EXTRA=(--smoke); fi
 python training/grpo_multiturn.py --max-steps 160 --eval-every 20 --workers "$W" --seed "$SEED" --out "$OUT" \
     "${EXTRA[@]}" > /root/train.log 2>&1
 echo "TRAIN_EXIT $? $(date -u +%T)" >> /root/status.txt
-KEEP=(); for f in "$OUT/summary.json" "$OUT/eval_task_ids.json" "$OUT/log_history.json" "$OUT/lora" "$OUT/lora_sft"; do [ -e "$f" ] && KEEP+=("$f"); done
+KEEP=(); for f in "$OUT/summary.json" "$OUT/eval_task_ids.json" "$OUT/log_history.json" "$OUT/answers.jsonl" "$OUT/rollouts.jsonl" "$OUT/lora" "$OUT/lora_sft"; do [ -e "$f" ] && KEEP+=("$f"); done
 tar czf /root/result.tgz "${KEEP[@]}" -C /root train.log
 echo "TAR_DONE $(sha256sum /root/result.tgz | cut -c1-64) $(stat -c %s /root/result.tgz) $(date -u +%T)" >> /root/status.txt

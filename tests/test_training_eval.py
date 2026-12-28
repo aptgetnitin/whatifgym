@@ -32,7 +32,7 @@ class Model:
         return [types.SimpleNamespace(outputs=[types.SimpleNamespace(text=a)] * n) for a in self.answers.values()]
 
 
-def test_evaluate_and_pass_rates_score_with_the_environment():
+def test_evaluate_and_pass_rates_score_with_the_environment(tmp_path):
     files = g.task_files(("under_specified",))
     rows = g.build_rows(files, Tok(), 7000, 24, 0, split="test")
     assert rows == g.build_rows(files, Tok(), 7000, 24, 0, split="test")  # the same draw every time
@@ -40,7 +40,10 @@ def test_evaluate_and_pass_rates_score_with_the_environment():
     model = Model(gold, rows)
     with ProcessPoolExecutor(4, initializer=g._init_worker, initargs=(files,),
                              mp_context=multiprocessing.get_context("spawn")) as pool:
-        res = g.evaluate(model, Tok(), rows, pool, 768)
+        res = g.evaluate(model, Tok(), rows, pool, 768, save=(tmp_path / "a.jsonl", "before/test"))
         rates = g.pass_rates(model, Tok(), rows, pool, 3, 768)
     assert res["accuracy"] == 0.5 and res["correct"] == "10" * 12
+    saved = [json.loads(line) for line in (tmp_path / "a.jsonl").read_text().splitlines()]
+    assert [r["task_id"] for r in saved] == [r["task_id"] for r in rows] and saved[0]["eval"] == "before/test"
+    assert all(r["text"] for r in saved)
     assert [rates[r["task_id"]] for r in rows] == [1.0, 0.0] * 12

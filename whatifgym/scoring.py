@@ -8,8 +8,8 @@ Rules (from the paper plan):
 * an unnecessary clarifying question costs 0.2; a needed question that was not asked scores 0;
 * route correctness (ask vs. answer) is reported separately, never folded into the number silently.
 
-``ask_policy="cost"`` is a simpler alternative to the last two rules: every question costs ``ASK_COST``, needed or
-not, and answering without asking is scored on its result like any other answer (no shaped zero).
+``ask_policy="cost"`` is a simpler alternative to the last two rules: an episode with a question costs ``ASK_COST``
+once (however many questions it asked), needed or not, and answering without asking is scored on its result like any other answer (no shaped zero).
 
 Two equivalent scenarios spelled differently produce the same solve, so they earn the same reward — the
 scorer looks only at results, never at the scenario text.
@@ -115,7 +115,7 @@ def score_episode(reference: dict[str, Any], candidate: dict[str, Any] | None, *
     ``candidate`` is the oracle's result for the agent's final scenario (None when the agent never submitted one
     or its scenario was invalid). ``asked`` = the agent used its clarifying question; ``ask_needed`` = the task
     was under-specified and required one. ``ask_policy``: ``"required"`` (the published rules) or ``"cost"``
-    (a flat ``ask_cost`` per question, default ``ASK_COST``, no zero for not asking).
+    (a flat ``ask_cost`` once per episode that asked, default ``ASK_COST``, no zero for not asking).
     """
     if ask_policy not in ASK_POLICIES:
         raise ValueError(f"unknown ask_policy {ask_policy!r}; use one of {ASK_POLICIES}")

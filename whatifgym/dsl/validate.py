@@ -30,6 +30,8 @@ class ValidationError(ValueError):
 
 def validate_syntax(scenario: Any) -> list[dict[str, str]]:
     """JSON Schema validation. Returns a list of errors (empty when valid)."""
+    if not isinstance(scenario, dict):   # also a failed model call, which agents submit as None
+        return [{"path": "/", "message": "the answer is not a JSON object"}]
     try:
         import jsonschema
     except ImportError as exc:  # pragma: no cover
@@ -128,6 +130,9 @@ def validate_semantics(scenario: dict, model, data: dict) -> list[dict[str, str]
                     errors.append({"path": p + "/column", "message": f"{col!r} is a key column of {table!r}; keys cannot be edited (remove and add rows instead)"})
                 if op in ("scale", "shift") and (_column_type(schema, table, col) or "number") not in _NUMERIC_TYPES:
                     errors.append({"path": p + "/column", "message": f"column {col!r} is not numeric"})
+                hit = [r for r in shadow.get(table, []) if not where or _matches(r, where)]
+                if op in ("scale", "shift") and hit and all(r.get(col) is None for r in hit):
+                    errors.append({"path": p, "message": f"column {col!r} is blank in every selected row, so {op} changes nothing; use `set`"})
                 if op == "set" and (_column_type(schema, table, col) in _NUMERIC_TYPES) and not isinstance(ch["value"], (int, float)):
                     errors.append({"path": p + "/value", "message": f"column {col!r} is numeric; got {ch['value']!r}"})
             # shadow update
@@ -156,7 +161,7 @@ def validate_semantics(scenario: dict, model, data: dict) -> list[dict[str, str]
 
     # ---- measures (rules, objective, fixed decisions, logic) and relaxations need a built model for the index values
     needs_measures = scenario.get("rules") or scenario.get("fixed_decisions") or scenario.get("logic") \
-        or scenario.get("relax") or any(st["measure"] != "original" for st in scenario.get("objective", []))
+        or scenario.get("relax") or scenario.get("objective")
     measures, prob = {}, None
     if needs_measures:
         try:
@@ -191,8 +196,12 @@ def validate_semantics(scenario: dict, model, data: dict) -> list[dict[str, str]
     for i, st in enumerate(scenario.get("objective", [])):
         if st["measure"] != "original":
             check_scope(f"/objective/{i}", st["measure"], st.get("scope"))
-        elif st.get("scope"):
+            continue
+        if st.get("scope"):
             errors.append({"path": f"/objective/{i}/scope", "message": "the original objective takes no scope"})
+        own = "max" if prob.sense == -1 else "min"   # pulp.LpMaximize == -1; the solver keeps the model's own direction
+        if st["sense"] != own:
+            errors.append({"path": f"/objective/{i}/sense", "message": f"the original objective of this model is a {own}; write \"sense\": \"{own}\""})
     for i, fd in enumerate(scenario.get("fixed_decisions", [])):
         check_scope(f"/fixed_decisions/{i}", fd["measure"], fd.get("scope"))
     for i, lr in enumerate(scenario.get("logic", [])):

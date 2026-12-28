@@ -47,7 +47,7 @@ Total time: about 10 minutes.
    git clone https://github.com/aptgetnitin/whatifgym && cd whatifgym
    ```
 2. Set up and check (about 5 minutes): `./setup.sh`, then `source .venv/bin/activate`.
-3. Run the tests (about 30 minutes): `python -m pytest -q`. Expect `774 passed, 7 skipped`.
+3. Run the tests (about 30 minutes): `python -m pytest -q`. Expect `819 passed, 7 skipped`.
 4. Score the trivial agents on one file (10 seconds):
    ```bash
    python scripts/run_baseline.py --tasks tasks/mining/new_limit_v0.jsonl --agent oracle   # mean reward 1.100
@@ -101,7 +101,7 @@ The agent sees **structure, not numbers**: table keys, never table values. Thus 
 
 ## 3. Clean-room rule
 
-- Every model and dataset comes from **public, permissively licensed sources** (Apache-2.0, MIT, BSD).
+- Every model comes from a **public, permissively licensed repository** (Apache-2.0 or MIT). Two of them pass on third-party data whose original terms we have not checked: `fantasy_basketball` (Kaggle) and `airline_planning` (ROADEF 2009); see `ATTRIBUTION.md`.
 - Every model is **rebuilt from scratch** here.
 - No employer or client code, data, scenarios or names are used, now or later.
 - Each model records its source, licence and reference optimum in `whatifgym/models/<name>/reference.json`.
@@ -175,7 +175,7 @@ docs/                           base_models.md (shortlist), PORTING_GUIDE.md
 
 ## 6. Base models
 
-Twenty public models are ported. Each one gives the published optimum on HiGHS, SCIP and CBC (`scripts/verify_models.py`). For the ten newest, the original notebook or script was run again (Gurobi 13, or OR-Tools CP-SAT) to record the reference.
+Twenty-five public models are ported. Each one gives the published optimum on HiGHS, SCIP and CBC (`scripts/verify_models.py`). For the ten newest, the original notebook or script was run again (Gurobi 13, or OR-Tools CP-SAT) to record the reference.
 
 | model | origin (data values only) | type | vars / cons / int | sense | reference optimum | measures |
 |---|---|---|---|---|---|---|
@@ -321,7 +321,7 @@ Two options, both off by default (the published numbers use the defaults):
 
 | Option | Default | Alternative |
 |---|---|---|
-| `WhatIfEnv(..., ask_policy=)` | `"required"`: a needed question not asked scores 0; a needless one costs 0.2 | `"cost"`: every question costs 0.05; an answer without a question is scored on its result |
+| `WhatIfEnv(..., ask_policy=)` | `"required"`: a needed question not asked scores 0; a needless one costs 0.2 | `"cost"`: asking costs 0.05, once per episode; an answer without a question is scored on its result |
 | `WhatIfEnv(..., question_sensitive=)` | `False`: the planner returns the stored precise statement to any question | `True`: the planner reveals only what the question asks for (which row, how much, or both), by cue words; a vague question gets a request to be specific |
 
 ---
@@ -739,6 +739,8 @@ Full recipe: `docs/PORTING_GUIDE.md`.
 ### Tasks and scoring
 
 - **Compare results, never text.** Do not add text matching to the scorer.
+- **Failed calls are invalid (since Dec 27).** The stored results of earlier runs count a failed call as a valid empty scenario, so their *valid* rates are too high (gpt-oss 20B: 96 % stored, 91 % corrected; untrained 4B after retries: 91 % and 87 %). Their accuracy moves by at most 0.3 points, because an objective stage that reuses the original objective in the wrong direction is now invalid too. `scripts/rescore_results.py` applies the new rules in place.
+- **Anonymous copy for review:** `python scripts/make_anonymous_bundle.py out.zip` zips the last commit without names and stops if one is left.
 - **Do not regenerate frozen files** silently. New generations go to new files (`--version v1`).
 - **Generation is deterministic.** A candidate seen before is skipped without a solve; output does not change.
 - **Score only unique KPIs.** Frequent `solver disagreement` means a listed KPI is not unique at the optimum.
@@ -788,7 +790,7 @@ flowchart TB
 | done | Asking under a question-sensitive planner, untrained 4B–20B Ollama models (E2, Dec 8): none asks only when it matters (twins vs ask-relevant ask rate 20/33 %, 36/51 %, 42/48 %, 98/99 %); questions naming one of two missing details rarely succeed, so accuracy after asking roughly halves. `results/e2/summary.md` |
 | done | Cheap non-RL fixes for the untrained 4B model (B2, Dec 9, Ollama, 2,078 held-out tasks, baseline 41.4 %): two retries with the validator's errors 49.2 % (valid 66.8 → 82.9 %), all 12 prompt examples 46.0 %, both 54.3 % (+12.9 points, about GRPO's +12.6 on another stack). `results/b2/summary.md` |
 | done | B2 on the training stack (Dec 9, vLLM 4-bit, 2,078 held-out tasks, 3 seeds): both fixes take the untrained model 48.3 → 59.0 % and GRPO 60.9 → 65.9 %, add nothing overall to SFT (73.1 → 73.3 %) or SFT + asking (86.4 → 86.9 %), and lift new kinds of question for every model (GRPO 36.6 → 51.5 %, SFT 38.7 → 45.8 %). `training/results/b2_vllm_table.json`, `training/RUNPOD.md` |
-| done | Reproducible mutation test (`scripts/mutation_test.py`: 218 of 1,458 non-equivalent mutants accepted, 15.0 %) and a stricter perturbed-data scorer (`training/strict_score.py --perturb strong`: rejects 27 % of those, rankings unchanged) |
+| done | Reproducible mutation test (`scripts/mutation_test.py`: 191 of 1,460 non-equivalent mutants accepted, 13.1 %; 15.0 % before the Dec 27 validator fix) and a stricter perturbed-data scorer (`training/strict_score.py --perturb strong`: rejects 27 % of those, rankings unchanged) |
 | next | Two-turn GRPO on under-specified tasks and twins, with `ask_policy="cost"` and the question-sensitive planner |
 | done | All 10 families: `infeasible_request` and `chained_scenario` built Oct 7 |
 | done | Shared outcomes removed: 16 files regenerated as `_v1`, 4 paraphrase files dropped; probe 1.7 % (Nov 1) |
@@ -805,4 +807,4 @@ flowchart TB
 
 ## 16. Licence
 
-MIT (see `LICENSE`). Ported data values are reused under their sources' licences, listed in `ATTRIBUTION.md`.
+Code, questions, scenarios and labels: MIT (see `LICENSE`). Ported data values are reused under their sources' licences, listed in `ATTRIBUTION.md`, with full texts in `LICENSES/`.

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Resumable Ollama runs for two experiments, through scripts/run_baseline.py (same prompt, settings and scorer as the
-published local baselines: JSON mode, default temperature, thinking off, context 16384, 32768 for drone_network).
+published local baselines: JSON mode, temperature 0, seed 0, thinking off, context 16384, 32768 for drone_network).
 
     python scripts/run_e2_b2.py e2 --model qwen3:4b-instruct-2507-q4_K_M --condition default_examples
     python scripts/run_e2_b2.py e2 --model qwen3:14b --condition all_examples

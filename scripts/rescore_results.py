@@ -19,6 +19,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
+sys.path.insert(0, str(ROOT / "scripts"))
+
+from run_baseline import NO_ANSWER, call_failed  # noqa: E402
 from whatifgym.env import WhatIfEnv  # noqa: E402
 from whatifgym.tasks import current_task_files, load_tasks  # noqa: E402
 
@@ -33,10 +36,11 @@ def rescore_file(path: str) -> tuple[str, int, int, int]:
         env.reset(tasks[r["task_id"]])
         if r["asked"]:
             env.step({"type": "ask", "text": "replayed question"})
+        action = NO_ANSWER if call_failed(r.get("agent_state", {})) else r["final_action"]
         done = False
         while not done:   # a final action that is itself a question ends the episode at the turn limit
-            _, reward, done, info = env.step(r["final_action"])
-        if abs(reward - r["reward"]) > 1e-9:
+            _, reward, done, info = env.step(action)
+        if abs(reward - r["reward"]) > 1e-9 or any(r[k] != info["score"][k] for k in ("correct", "valid_dsl")):
             up += reward > r["reward"]
             down += reward < r["reward"]
             r["rescored_from"] = r["reward"]

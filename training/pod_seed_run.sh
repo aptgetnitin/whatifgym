@@ -25,7 +25,7 @@ if [ -d "$OUT/lora" ]; then
     python training/score_models.py --no-base --adapters "trained-run5-seed$SEED=$OUT/lora" --workers "$W" --out /root/out > /root/score.log 2>&1
     echo "SCORE_EXIT $? $(date -u +%T)" >> /root/status.txt
 fi
-KEEP=(); for f in "$OUT/summary.json" "$OUT/eval_task_ids.json" "$OUT/log_history.json" "$OUT/lora"; do [ -e "$f" ] && KEEP+=("$f"); done
+KEEP=(); for f in "$OUT/summary.json" "$OUT/eval_task_ids.json" "$OUT/log_history.json" "$OUT/answers.jsonl" "$OUT/rollouts.jsonl" "$OUT/lora"; do [ -e "$f" ] && KEEP+=("$f"); done
 mkdir -p /root/out
 tar czf /root/result.tgz "${KEEP[@]}" -C /root out
 echo "TAR_DONE $(sha256sum /root/result.tgz | cut -c1-64) $(stat -c %s /root/result.tgz) $(date -u +%T)" >> /root/status.txt

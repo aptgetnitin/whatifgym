@@ -6,7 +6,7 @@
 
 Each saved record keeps the agent's final scenario and whether it asked, so the episode is replayed through the
 environment (no model is called) and its oracle result scored twice: ``required`` (the published rule: answering
-without asking scores 0) and ``cost`` (a flat ``ASK_COST`` per question). ``acc`` is the true correctness of the
+without asking scores 0) and ``cost`` (a flat ``ASK_COST`` once per episode that asked). ``acc`` is the true correctness of the
 final scenario, which the ``required`` record hides when the agent did not ask. Columns per model and label:
 episodes, accuracy, mean reward under each policy, asking rate.
 """
@@ -22,6 +22,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
+sys.path.insert(0, str(ROOT / "scripts"))
+
+from run_baseline import NO_ANSWER, call_failed  # noqa: E402
 from whatifgym.env import WhatIfEnv  # noqa: E402
 from whatifgym.scoring import ASK_POLICIES, score_episode  # noqa: E402
 from whatifgym.tasks import load_tasks  # noqa: E402
@@ -45,9 +48,10 @@ def replay_file(path: str) -> list[dict]:
         env.reset(task)
         if r["asked"]:
             env.step({"type": "ask", "text": "replayed question"})
+        action = NO_ANSWER if call_failed(r.get("agent_state", {})) else r["final_action"]
         done = False
         while not done:   # a final action that is itself a question ends the episode at the turn limit
-            _, _, done, info = env.step(r["final_action"])
+            _, _, done, info = env.step(action)
         scores = {p: score_episode(task.reference, info.get("result"), valid_dsl=info["score"]["valid_dsl"],
                                    asked=r["asked"], ask_needed=task.ask_needed, kpi_keys=task.kpi_keys, ask_policy=p)
                   for p in ASK_POLICIES}

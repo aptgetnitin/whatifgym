@@ -100,14 +100,23 @@ def build_rows(files: list[str], tokenizer, max_prompt_tokens: int, limit: int |
     return rows[:limit] if limit else rows
 
 
-def evaluate(model, tokenizer, rows: list[dict], pool, max_tokens: int, lora_request=None) -> dict:
-    """Greedy answers to one fixed task set, scored by the environment: the before/after number of the gate."""
+def append_jsonl(path: Path, rows) -> None:
+    with path.open("a", encoding="utf-8") as fh:
+        fh.writelines(json.dumps(r) + "\n" for r in rows)
+
+
+def evaluate(model, tokenizer, rows: list[dict], pool, max_tokens: int, lora_request=None, *, save: tuple[Path, str]) -> dict:
+    """Greedy answers to one fixed task set, scored by the environment: the before/after number of the gate.
+    ``save`` = (file, tag): every answer is appended there with its reward."""
     from vllm import SamplingParams
 
     texts = [tokenizer.apply_chat_template(r["prompt"], tokenize=False, add_generation_prompt=True) for r in rows]
     outs = model.fast_generate(texts, sampling_params=SamplingParams(temperature=0.0, max_tokens=max_tokens),
                                lora_request=lora_request)
-    rewards = list(pool.map(_score, [(r["task_id"], o.outputs[0].text) for r, o in zip(rows, outs)]))
+    answers = [o.outputs[0].text for o in outs]
+    rewards = list(pool.map(_score, [(r["task_id"], a) for r, a in zip(rows, answers)]))
+    append_jsonl(save[0], ({"eval": save[1], "task_id": r["task_id"], "reward": x, "text": a}
+                           for r, x, a in zip(rows, rewards, answers)))
     by_family: dict[str, list[bool]] = {}
     for r, x in zip(rows, rewards):
         by_family.setdefault(r["family"], []).append(x >= 1.0)
@@ -293,7 +302,10 @@ def main(argv=None) -> int:
         print("PASS_RATES_FILE " + json.dumps(rates), flush=True)  # the whole file, one line: copy it off the pod
         return 0
     dataset = Dataset.from_list(rows)
-    eval_before = {n: evaluate(model, tokenizer, rs, pool, args.max_completion) for n, rs in eval_sets.items()}
+    answers_file = out / "answers.jsonl"      # every evaluation answer; rollouts.jsonl: every training completion
+    for name in ("answers.jsonl", "rollouts.jsonl"):     # a restart appends after a new marker, it deletes nothing
+        append_jsonl(out / name, [{"run_started": time.time()}])
+    eval_before = {n: evaluate(model, tokenizer, rs, pool, args.max_completion, save=(answers_file, f"before/{n}")) for n, rs in eval_sets.items()}
     print(f"EVAL before training: {json.dumps(eval_before)}", flush=True)
     eval_after_sft, sft_info = None, None
     if args.sft_epochs > 0:
@@ -303,7 +315,7 @@ def main(argv=None) -> int:
         sft_rows = sft_rows[:args.tasks_limit] if args.tasks_limit else sft_rows
         sft_info = supervised_phase(model, tokenizer, sft_rows, args, out)
         sft_lora = model.load_lora(str(out / "lora_sft"))
-        eval_after_sft = {n: evaluate(model, tokenizer, rs, pool, args.max_completion, lora_request=sft_lora)
+        eval_after_sft = {n: evaluate(model, tokenizer, rs, pool, args.max_completion, lora_request=sft_lora, save=(answers_file, f"after_sft/{n}"))
                           for n, rs in eval_sets.items()}
         print(f"EVAL after SFT: {json.dumps(eval_after_sft)}", flush=True)
     if args.max_steps <= 0:  # supervised baseline only
@@ -323,6 +335,8 @@ def main(argv=None) -> int:
         t0 = time.perf_counter()
         texts = [c[0]["content"] if isinstance(c, list) else str(c) for c in completions]
         rewards = list(pool.map(_score, zip(task_id, texts)))
+        append_jsonl(out / "rollouts.jsonl", ({"batch": len(reward_seconds), "task_id": i, "reward": r, "text": t}
+                                              for i, r, t in zip(task_id, rewards, texts)))
         reward_seconds.append(time.perf_counter() - t0)
         return rewards
 
@@ -354,7 +368,8 @@ def main(argv=None) -> int:
                 model.save_lora(step_dir)
                 step_lora = model.load_lora(step_dir)
                 point = {"step": state.global_step,
-                         **{n: evaluate(model, tokenizer, rs, pool, args.max_completion, lora_request=step_lora)
+                         **{n: evaluate(model, tokenizer, rs, pool, args.max_completion, lora_request=step_lora,
+                                        save=(answers_file, f"step{state.global_step}/{n}"))
                             for n, rs in eval_sets.items()}}
                 eval_curve.append(point)
                 print(f"EVAL step {state.global_step}: {json.dumps(point)}", flush=True)
@@ -368,7 +383,7 @@ def main(argv=None) -> int:
     model.save_lora(str(out / "lora"))
     tokenizer.save_pretrained(str(out / "lora"))
     lora = model.load_lora(str(out / "lora"))
-    eval_after = {n: evaluate(model, tokenizer, rs, pool, args.max_completion, lora_request=lora)
+    eval_after = {n: evaluate(model, tokenizer, rs, pool, args.max_completion, lora_request=lora, save=(answers_file, f"after/{n}"))
                   for n, rs in eval_sets.items()}
     print(f"EVAL after training: {json.dumps(eval_after)}", flush=True)
     pool.shutdown()

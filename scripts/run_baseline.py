@@ -44,6 +44,18 @@ from whatifgym.scoring import ASK_POLICIES  # noqa: E402
 from whatifgym.tasks import current_task_files, load_tasks  # noqa: E402
 
 
+# What an agent submits when it has no usable answer (server error, unparseable or missing reply). None fails validation,
+# so it scores 0, counts as invalid and is retried by --retry-invalid. Until Dec 27 it was an empty scenario, which
+# passed validation and earned the validity bonus.
+NO_ANSWER = {"type": "scenario", "scenario": None}
+FAILURE_KEYS = ("request_error", "parse_error", "missing_answer")
+
+
+def call_failed(state: dict) -> bool:
+    """Did the final model call give no usable answer? Tests for the key: an empty reply is stored as parse_error ""."""
+    return any(k in state for k in FAILURE_KEYS)
+
+
 # ------------------------------------------------------------------------------------------------ agents
 def agent_oracle(obs, task, _state):
     return {"type": "scenario", "scenario": task.scenario}
@@ -224,12 +236,16 @@ def make_anthropic_agent(model_name: str, max_tokens: int = 4000, retries: int =
         t0 = time.perf_counter()
         for attempt in range(retries):
             try:
+                # no temperature: the current Claude models ask to omit it, and some answer 400 when it is sent
                 resp = client.messages.create(model=model_name, max_tokens=max_tokens, system=SYSTEM_PROMPT,
                                               messages=[{"role": "user", "content": build_prompt(obs)}])
                 break
-            except (anthropic.RateLimitError, anthropic.APIConnectionError, anthropic.InternalServerError) as exc:
-                if attempt == retries - 1:
-                    raise
+            except (anthropic.RateLimitError, anthropic.APIConnectionError, anthropic.InternalServerError,
+                    anthropic.BadRequestError) as exc:     # a bad key or model name still stops the run
+                if attempt == retries - 1 or isinstance(exc, anthropic.BadRequestError):
+                    state["request_error"] = str(exc)[:300]
+                    state["model"] = model_name
+                    return dict(NO_ANSWER)
                 time.sleep(5 * (attempt + 1))
                 state["retries"] = state.get("retries", 0) + 1
         text = "".join(getattr(b, "text", "") or "" for b in resp.content if getattr(b, "type", "") == "text")
@@ -238,14 +254,20 @@ def make_anthropic_agent(model_name: str, max_tokens: int = 4000, retries: int =
         state["output_tokens"] = state.get("output_tokens", 0) + resp.usage.output_tokens
         state["model"] = model_name
         state["raw_output"] = text[:4000]
+        if resp.stop_reason == "max_tokens":
+            state["cut_off"] = True
         try:
             scenario = _extract_json(text)
         except Exception:
             state["parse_error"] = text[:500]
-            return {"type": "scenario", "scenario": {"version": "0.1", "note": "unparseable model output", "data_changes": []}}
+            return dict(NO_ANSWER)
         return {"type": "scenario", "scenario": scenario}
 
     return agent
+
+
+def _turn_name(task_id: str, turn: int) -> str:
+    return task_id if turn == 1 else f"{task_id}.turn{turn}"
 
 
 def _save_answer(save_dir, task_id: str, text: str) -> None:
@@ -326,10 +348,11 @@ def make_ollama_agent(model_name: str, host: str = "http://localhost:11434", num
                 # a per-task server error (e.g. HTTP 500 "token repeat limit reached") must not abort the whole
                 # run: record it, score it as a failed answer, and move to the next task.
                 state["request_error"] = str(exc)[:300]
+                state["turns"] = state.get("turns", 0) + 1
                 state["latency_s"] = state.get("latency_s", 0.0) + time.perf_counter() - t0
                 state["model"] = label
-                _save_answer(save_dir, task.id, f"REQUEST_ERROR: {exc}")
-                return {"type": "scenario", "scenario": {"version": "0.1", "note": "request error", "data_changes": []}}
+                _save_answer(save_dir, _turn_name(task.id, state["turns"]), f"REQUEST_ERROR: {exc}")
+                return dict(NO_ANSWER)
         text = (resp.get("message") or {}).get("content", "")
         state["latency_s"] = state.get("latency_s", 0.0) + time.perf_counter() - t0
         state["input_tokens"] = state.get("input_tokens", 0) + int(resp.get("prompt_eval_count") or 0)
@@ -344,19 +367,20 @@ def make_ollama_agent(model_name: str, host: str = "http://localhost:11434", num
         if resp.get("done_reason") == "length":
             state["cut_off"] = True
         state["turns"] = state.get("turns", 0) + 1   # a reply after a clarifying question must not overwrite the first
-        _save_answer(save_dir, task.id if state["turns"] == 1 else f"{task.id}.turn{state['turns']}", text)
+        _save_answer(save_dir, _turn_name(task.id, state["turns"]), text)
         try:
             scenario = _extract_json(text)
         except Exception:
             state["parse_error"] = text[:500]
-            return {"type": "scenario", "scenario": {"version": "0.1", "note": "unparseable model output", "data_changes": []}}
+            return dict(NO_ANSWER)
         return {"type": "scenario", "scenario": scenario}
 
     return agent
 
 
 def make_answers_agent(answers_dir: str, label: str):
-    """Replay answers collected offline: one <task_id>.json (or .txt with JSON inside) per task.
+    """Replay answers collected offline: one <task_id>.json (or .txt with JSON inside) per task, and
+    <task_id>.turn2.json, .turn3.json ... for the later calls of an episode, as --save-answers writes them.
 
     Used when the model is driven by something other than this script (another harness, a human, an API
     proxy): export the prompts with --export-prompts, collect the raw replies, then score them here so the
@@ -366,8 +390,10 @@ def make_answers_agent(answers_dir: str, label: str):
 
     def agent(obs, task, state):
         state["model"] = label
+        state["turns"] = state.get("turns", 0) + 1
+        name = _turn_name(task.id, state["turns"])
         for ext in (".json", ".txt"):
-            f = folder / f"{task.id}{ext}"
+            f = folder / f"{name}{ext}"
             if f.exists():
                 text = f.read_text(encoding="utf-8")
                 state["raw_output"] = text[:4000]
@@ -375,9 +401,9 @@ def make_answers_agent(answers_dir: str, label: str):
                     return {"type": "scenario", "scenario": _extract_json(text)}
                 except Exception:
                     state["parse_error"] = text[:500]
-                    return {"type": "scenario", "scenario": {"version": "0.1", "note": "unparseable output", "data_changes": []}}
+                    return dict(NO_ANSWER)
         state["missing_answer"] = True
-        return {"type": "scenario", "scenario": {"version": "0.1", "note": "no answer collected", "data_changes": []}}
+        return dict(NO_ANSWER)
 
     return agent
 
@@ -406,8 +432,9 @@ def _retry_invalid(env, obs, task, state, agent, action, max_retries: int):
         errors = validate_scenario(payload, model, data, raise_on_error=False)
         if not errors:
             return action
-        attempt = {"answer": state.pop("raw_output", None) or json.dumps(payload), "errors": errors}
-        for key in ("parse_error", "request_error", "cut_off"):   # belong to the failed attempt, not the final one
+        answer = state.pop("raw_output", None) or ("(no reply)" if payload is None else json.dumps(payload))
+        attempt = {"answer": answer, "errors": errors}
+        for key in (*FAILURE_KEYS, "cut_off"):   # belong to the failed attempt, not the final one
             if key in state:
                 attempt[key] = state.pop(key)
         state.setdefault("invalid_retries", []).append(attempt)
@@ -476,11 +503,9 @@ def summarise(records) -> str:
         lines.append(f"prompts that filled the context window (likely truncated): {truncated}")
     if cut_off:
         lines.append(f"answers cut off at max tokens: {cut_off}")
-    request_errors = sum(1 for r in records if r["agent_state"].get("request_error"))
+    request_errors, parse_errors, missing = (sum(k in r["agent_state"] for r in records) for k in FAILURE_KEYS)
     if request_errors:
-        lines.append(f"server/request errors (scored as wrong): {request_errors}")
-    parse_errors = sum(1 for r in records if r["agent_state"].get("parse_error"))
-    missing = sum(1 for r in records if r["agent_state"].get("missing_answer"))
+        lines.append(f"server/request errors (scored as invalid): {request_errors}")
     if parse_errors:
         lines.append(f"unparseable model outputs: {parse_errors}")
     if missing:

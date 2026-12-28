@@ -160,7 +160,7 @@ def summarise_e2() -> dict:
 
 def e2_markdown(s: dict) -> str:
     L = ["# E2: do untrained models ask only when it matters?", "",
-         f"Question-sensitive planner, cost ask policy (0.05 per question). {s['n_tasks']['ask_relevant']} ask-relevant "
+         f"Question-sensitive planner, cost ask policy (0.05 once per episode that asked). {s['n_tasks']['ask_relevant']} ask-relevant "
          f"current under-specified tasks and {s['n_tasks']['twin']} twins (5 current + 172 extra). Accuracy = the final "
          "scenario's result matches the gold result. Ollama settings as the published baselines.", "",
          "## Ask rate, accuracy, reward", "",

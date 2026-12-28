@@ -14,9 +14,9 @@ applies:
 * ``direction``: one change turned the other way: a scale factor f becomes 2 - f (1 / f when 2 - f <= 0), a
   shift's delta is negated, a ``set`` moves the other way from the current value, a rule's or logical
   condition's sense ``<=`` / ``>=`` is swapped, an objective stage's ``min`` / ``max`` is swapped;
-* ``entity``: one change moved to another entity: a data change's ``where`` to another row of the table, or a
-  single-valued scope dimension of a rule, fixed decision, logical condition or objective stage to another
-  member of that index set;
+* ``entity``: one change moved to another entity: a data change's ``where`` to another row of the table, a
+  single-valued scope dimension of a rule, fixed decision, logical condition, objective stage or relaxed
+  constraint to another member of that index set, or an unscoped relaxation to another constraint family;
 * ``drop_part``: one part of a multi-part scenario (any list entry of data_changes, rules, fixed_decisions,
   logic, relax, objective, when there are two or more) left out.
 
@@ -46,7 +46,7 @@ from typing import Any
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from whatifgym.dsl.apply import _matches, scenario_hash  # noqa: E402
+from whatifgym.dsl.apply import _matches, constraint_families, scenario_hash  # noqa: E402
 from whatifgym.oracle import solve_scenario  # noqa: E402
 from whatifgym.registry import get_model  # noqa: E402
 from whatifgym.scoring import compare_results  # noqa: E402
@@ -164,7 +164,7 @@ def _scope_options(path: tuple, scope: dict, index_sets: dict) -> list[tuple[tup
     return out
 
 
-def entity(gold: dict, data: dict, index_sets: dict, rng: random.Random) -> tuple[dict, str] | None:
+def entity(gold: dict, data: dict, index_sets: dict, families: list[str], rng: random.Random) -> tuple[dict, str] | None:
     """Pick a movable part first (so parts with many entities are not favoured), then another entity for it."""
     parts: list[list[tuple[tuple, Any]]] = []
     for i, ch in enumerate(gold.get("data_changes", [])):
@@ -176,6 +176,9 @@ def entity(gold: dict, data: dict, index_sets: dict, rng: random.Random) -> tupl
         parts += [_scope_options((key, i), p.get("scope"), index_sets) for i, p in enumerate(gold.get(key, []))]
     for i, lr in enumerate(gold.get("logic", [])):
         parts += [_scope_options(("logic", i, "of", j), c.get("scope"), index_sets) for j, c in enumerate(lr["of"])]
+    for i, rx in enumerate(gold.get("relax", [])):
+        parts.append(_scope_options(("relax", i), rx["scope"], index_sets) if rx.get("scope") else
+                     [(("relax", i, "constraint"), f) for f in families if f != rx["constraint"]])
     parts = [p for p in parts if p]
     if not parts:
         return None
@@ -198,11 +201,12 @@ def drop_part(gold: dict, rng: random.Random) -> tuple[dict, str] | None:
 def mutants(task: Task, data: dict, index_sets: dict) -> list[dict]:
     """Every applicable mutant of the task's gold, deterministic per task id and type."""
     gold = task.scenario
+    families = sorted(constraint_families(get_model(task.model)))
     rng = lambda kind: random.Random(f"{SEED}:{task.id}:{kind}")  # noqa: E731
     made = {"magnitude+10": magnitude(gold, 1.1, rng("magnitude+10")),
             "magnitude-10": magnitude(gold, 0.9, rng("magnitude-10")),
             "direction": direction(gold, data, rng("direction")),
-            "entity": entity(gold, data, index_sets, rng("entity")),
+            "entity": entity(gold, data, index_sets, families, rng("entity")),
             "drop_part": drop_part(gold, rng("drop_part"))}
     gold_hash = scenario_hash(gold)
     return [{"task_id": task.id, "family": task.family, "model": task.model, "type": kind, "site": m[1],
@@ -294,13 +298,12 @@ def strict_recheck(tasks: list[Task], records: list[dict], modes: list[str], out
             for h, v in results[k]["results"].items():
                 verdicts[(scenario_hash(u["gold"]), h)] = v["copies"]
         selfs = [results[k]["results"][scenario_hash(u["gold"])]["copies"] for k, u in units.items()]
-        floors[mode] = {"groups": len(selfs), "rejected": sum(not strict_ok(c) for c in selfs),
-                        "skipped": sum(not any(v in ("match", "mismatch", "error") for v in c) for c in selfs)}
+        floors[mode] = {"groups": len(selfs), "rejected": sum(strict_ok(c) is False for c in selfs),
+                        "skipped": sum(strict_ok(c) is None for c in selfs)}
         for r in records:
             if r["accepted"]:
                 copies = verdicts[(scenario_hash(by_id[r["task_id"]].scenario), scenario_hash(r["scenario"]))]
-                compared = [v for v in copies if v in ("match", "mismatch", "error")]
-                r[f"strict_{mode}"] = strict_ok(copies) if compared else None
+                r[f"strict_{mode}"] = strict_ok(copies)
                 r[f"copies_{mode}"] = copies
     return floors
 

@@ -214,11 +214,13 @@ def run_episodes(jobs: list[Job], play_many: Callable[[list[Job]], list[Result]]
     """Score replies; each turn-1 question is answered by ``generate`` (one continuation) and that answer scored."""
     first = play_many(jobs)
     open_ = [i for i, r in enumerate(first) if not r["done"]]
+    first = [{**r, "text": job[2]} for r, job in zip(first, jobs)]
     if not open_:
         return first
     replies = generate([first[i]["prompt"] for i in open_])
     second = play_many([(jobs[i][0], first[i]["question"], t) for i, t in zip(open_, replies)])
-    final = dict(zip(open_, second))
+    final = {i: {**r, "text": first[i]["text"], "question": first[i]["question"], "text2": t}
+             for i, r, t in zip(open_, second, replies)}
     return [final.get(i, r) for i, r in enumerate(first)]
 
 
@@ -226,6 +228,13 @@ def episodes_from_rows(rows: list[dict], play_many, generate) -> list[Result]:
     """Answer each row's prompt with ``generate``, then run the episodes (continuations with ``generate`` too)."""
     texts = generate([r["prompt"] for r in rows])
     return run_episodes([(r["task_id"], r["question"] or None, t) for r, t in zip(rows, texts)], play_many, generate)
+
+
+def save_episodes(path: Path, tag: dict, rows: list[dict], results: list[Result]) -> None:
+    """Append every episode with the replies that made it: ``text`` (this turn) and, after a question, ``text2``."""
+    keep = ("reward", "correct", "valid", "asked", "text", "question", "text2")
+    grpo_pilot.append_jsonl(path, ({**tag, "task_id": r["task_id"], "kind": r.get("kind"), "row_question": r.get("question") or None,
+                                    **{k: x[k] for k in keep if k in x}} for r, x in zip(rows, results)))
 
 
 def _share(values: list[bool]) -> float:
@@ -335,8 +344,15 @@ def clear_eval_fallback(files: list[str], tokenizer, args) -> list[dict]:
     return [{**r, "kind": "clear", "question": "", "row_id": f"clear:{r['task_id']}"} for r in rows][:args.eval_tasks]
 
 
-def evaluate_all(evals: dict[str, list[dict]], play_many, generate) -> dict:
-    return {name: summarize(episodes_from_rows(rows, play_many, generate)) for name, rows in evals.items()}
+def evaluate_all(evals: dict[str, list[dict]], play_many, generate, save: tuple[Path, str] | None = None) -> dict:
+    """``save`` = (file, tag): every episode is appended there with its answers."""
+    out = {}
+    for name, rows in evals.items():
+        results = episodes_from_rows(rows, play_many, generate)
+        if save:
+            save_episodes(save[0], {"eval": f"{save[1]}/{name}"}, rows, results)
+        out[name] = summarize(results)
+    return out
 
 
 def measure_pass(args, pools: dict[str, list[dict]], play_many, sample, out: Path) -> int:
@@ -360,7 +376,7 @@ def measure_pass(args, pools: dict[str, list[dict]], play_many, sample, out: Pat
 
 
 # ------------------------------------------------------------------ training
-def make_reward(policy, play_many, rollout_log: list, probe_row: dict | None):
+def make_reward(policy, play_many, rollout_log: list, probe_row: dict | None, save: Path | None = None):
     """The TRL reward function. ``policy`` samples continuations with the live LoRA (on-policy)."""
     def whatifgym_reward(prompts, completions, task_id, question, kind, **kwargs):
         t0 = time.perf_counter()
@@ -371,6 +387,9 @@ def make_reward(policy, play_many, rollout_log: list, probe_row: dict | None):
         results = run_episodes(jobs, play_many, policy)
         if probe_row is not None:
             print(f"CONTINUATION_PROBE {json.dumps(results.pop())}", flush=True)
+        if save:
+            rows = [{"task_id": i, "question": q, "kind": k} for i, q, k in zip(task_id, question, kind)]
+            save_episodes(save, {"batch": len(rollout_log)}, rows, results)
         stats = {"seconds": round(time.perf_counter() - t0, 2), **rollout_stats(list(kind), results)}
         rollout_log.append(stats)
         print(f"ROLLOUT {json.dumps(stats)}", flush=True)
@@ -407,7 +426,8 @@ def eval_callback(args, model, evals, play_many, greedy_with, out: Path, curve: 
             step_dir = str(out / f"lora_step{state.global_step}")  # a new folder each time: a path may be cached
             model.save_lora(step_dir)
             step_lora = model.load_lora(step_dir)
-            point = {"step": state.global_step, **evaluate_all(evals, play_many, greedy_with(lambda: step_lora))}
+            point = {"step": state.global_step, **evaluate_all(evals, play_many, greedy_with(lambda: step_lora),
+                                                                     (out / "answers.jsonl", f"step{state.global_step}"))}
             curve.append(point)
             print(f"EVAL step {state.global_step}: {json.dumps(point)}", flush=True)
 
@@ -439,7 +459,7 @@ def parse_args(argv=None):
     ap.add_argument("--pass-rates", default=None, help="pass_rates.json from --measure-pass: keep new rows ...")
     ap.add_argument("--pass-range", type=float, nargs=2, default=(0.1, 0.9), help="... with a pass rate in [LO, HI]")
     ap.add_argument("--clear-pass-rates", default=str(CLEAR_PASS_RATES), help="run 5 rates of the clear pool")
-    ap.add_argument("--ask-cost", type=float, default=ASK_COST, help="reward charged per question (cost policy)")
+    ap.add_argument("--ask-cost", type=float, default=ASK_COST, help="reward charged once per episode that asked (cost policy)")
     ap.add_argument("--extra-twins", nargs="+", default=[], metavar="PATH",
                     help="more twin task files (every task a twin); same train-split / held-out rules as the others")
     ap.add_argument("--sft-ask-epochs", type=float, default=0,
@@ -512,7 +532,10 @@ def main(argv=None) -> int:
                                          seed=args.seed, sft_data="pool_ask")
         sft_info = grpo_pilot.supervised_phase(model, tokenizer, sft_ask_rows(args, tokenizer), sft_args, out)
         start_lora = model.load_lora(str(out / "lora_sft"))
-    eval_before = evaluate_all(evals, play_many, greedy_with(lambda: start_lora))
+    answers_file = out / "answers.jsonl"      # every evaluation episode; rollouts.jsonl: every training episode
+    for name in ("answers.jsonl", "rollouts.jsonl"):     # a restart appends after a new marker, it deletes nothing
+        grpo_pilot.append_jsonl(out / name, [{"run_started": time.time()}])
+    eval_before = evaluate_all(evals, play_many, greedy_with(lambda: start_lora), (answers_file, "before"))
     print(f"EVAL before training ({'sft_pool_ask' if sft_info else 'base'}): {json.dumps(eval_before)}", flush=True)
 
     # on-policy continuations: the live LoRA tensors, a fresh vLLM adapter id per batch (Unsloth's rollout call)
@@ -521,7 +544,7 @@ def main(argv=None) -> int:
     probe = pools["turn2"][0] if args.smoke and pools["turn2"] else None
     config, dropped = make_config(args, out)
     trainer = GRPOTrainer(model=model, processing_class=tokenizer, args=config,
-                          reward_funcs=[make_reward(policy, play_many, rollout_log, probe)],
+                          reward_funcs=[make_reward(policy, play_many, rollout_log, probe, out / "rollouts.jsonl")],
                           train_dataset=Dataset.from_list(rows))
     eval_curve: list[dict] = []
     if args.eval_every > 0:
@@ -534,7 +557,7 @@ def main(argv=None) -> int:
     model.save_lora(str(out / "lora"))
     tokenizer.save_pretrained(str(out / "lora"))
     lora = model.load_lora(str(out / "lora"))
-    eval_after = evaluate_all(evals, play_many, greedy_with(lambda: lora))
+    eval_after = evaluate_all(evals, play_many, greedy_with(lambda: lora), (answers_file, "after"))
     print(f"EVAL after training: {json.dumps(eval_after)}", flush=True)
     pool.shutdown()
     history = trainer.state.log_history

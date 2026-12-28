@@ -53,7 +53,7 @@ if [ ${#ADAPTERS[@]} -gt 0 ]; then
 fi
 KEEP=()
 for d in "$OUT" "$OUTC"; do
-    for f in summary.json eval_task_ids.json log_history.json lora lora_sft; do [ -e "$d/$f" ] && KEEP+=("$d/$f"); done
+    for f in summary.json eval_task_ids.json log_history.json answers.jsonl rollouts.jsonl lora lora_sft; do [ -e "$d/$f" ] && KEEP+=("$d/$f"); done
 done
 mkdir -p /root/out
 tar czf /root/result.tgz "${KEEP[@]}" -C /root out

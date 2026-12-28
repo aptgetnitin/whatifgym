@@ -11,22 +11,22 @@
   "relax_remove": 55,
   "under_specified": 55
  },
- "tasks_with_accepted": 136,
+ "tasks_with_accepted": 110,
  "base_plan_matches_accepted": 0,
  "by_type": {
   "all": {
-   "mutants": 1465,
-   "valid": 1458,
-   "accepted": 218,
-   "accepted_pct_of_valid": 15.0,
+   "mutants": 1497,
+   "valid": 1460,
+   "accepted": 191,
+   "accepted_pct_of_valid": 13.1,
    "strict_rejected_default": 10,
    "strict_rejected_strong": 59
   },
   "direction": {
    "mutants": 375,
-   "valid": 375,
-   "accepted": 39,
-   "accepted_pct_of_valid": 10.4,
+   "valid": 346,
+   "accepted": 10,
+   "accepted_pct_of_valid": 2.9,
    "strict_rejected_default": 1,
    "strict_rejected_strong": 4
   },
@@ -39,10 +39,10 @@
    "strict_rejected_strong": 4
   },
   "entity": {
-   "mutants": 330,
-   "valid": 323,
-   "accepted": 51,
-   "accepted_pct_of_valid": 15.8,
+   "mutants": 362,
+   "valid": 354,
+   "accepted": 53,
+   "accepted_pct_of_valid": 15.0,
    "strict_rejected_default": 3,
    "strict_rejected_strong": 20
   },
@@ -65,10 +65,10 @@
  },
  "by_family": {
   "all": {
-   "mutants": 1465,
-   "valid": 1458,
-   "accepted": 218,
-   "accepted_pct_of_valid": 15.0,
+   "mutants": 1497,
+   "valid": 1460,
+   "accepted": 191,
+   "accepted_pct_of_valid": 13.1,
    "strict_rejected_default": 10,
    "strict_rejected_strong": 59
   },
@@ -114,9 +114,9 @@
   },
   "objective_change": {
    "mutants": 132,
-   "valid": 132,
-   "accepted": 34,
-   "accepted_pct_of_valid": 25.8,
+   "valid": 103,
+   "accepted": 5,
+   "accepted_pct_of_valid": 4.9,
    "strict_rejected_default": 1,
    "strict_rejected_strong": 1
   },
@@ -129,10 +129,12 @@
    "strict_rejected_strong": 2
   },
   "relax_remove": {
-   "mutants": 2,
-   "valid": 2,
-   "accepted": 0,
-   "accepted_pct_of_valid": 0.0
+   "mutants": 34,
+   "valid": 33,
+   "accepted": 2,
+   "accepted_pct_of_valid": 6.1,
+   "strict_rejected_default": 0,
+   "strict_rejected_strong": 0
   },
   "under_specified": {
    "mutants": 171,
@@ -143,14 +145,14 @@
    "strict_rejected_strong": 2
   }
  },
- "seconds": 851.4,
+ "seconds": 485.3,
  "gold_self_default": {
-  "groups": 136,
+  "groups": 110,
   "rejected": 0,
   "skipped": 0
  },
  "gold_self_strong": {
-  "groups": 136,
+  "groups": 110,
   "rejected": 0,
   "skipped": 0
  }

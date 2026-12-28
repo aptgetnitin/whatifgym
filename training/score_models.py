@@ -34,7 +34,6 @@ sys.path.insert(0, str(ROOT / "scripts"))
 
 _TASKS: dict = {}
 _OPTS: dict = {"prompt_examples": "default", "retry_invalid": 0}
-EMPTY = {"version": "0.1", "note": "unparseable model output", "data_changes": []}
 
 
 # ------------------------------------------------------------------ episode workers (separate processes)
@@ -55,7 +54,7 @@ def _play(job: tuple[str, list[str], str]) -> dict:
     N times per turn, as `_retry_invalid` in run_baseline.py does.
     """
     task_id, texts, label = job
-    from run_baseline import _extract_json, build_prompt
+    from run_baseline import NO_ANSWER, _extract_json, build_prompt
     from whatifgym.dsl import validate_scenario
     from whatifgym.env import WhatIfEnv
 
@@ -74,7 +73,7 @@ def _play(job: tuple[str, list[str], str]) -> dict:
             action = {"type": "scenario", "scenario": scenario}
         except Exception:
             state["parse_error"] = text[:500]
-            action = {"type": "scenario", "scenario": dict(EMPTY)}
+            action = dict(NO_ANSWER)
         kind, payload = WhatIfEnv._parse(action)
         if retries_left and kind == "scenario":
             model, data = env._model(task.model)
@@ -93,7 +92,7 @@ def _play(job: tuple[str, list[str], str]) -> dict:
             obs, reward, done, info = env.step(action)
         except Exception as exc:  # an answer the environment cannot process is a wrong answer, not a crash
             state["step_error"] = repr(exc)[:300]
-            obs, reward, done, info = env.step({"type": "scenario", "scenario": dict(EMPTY)}) if not env.done else (obs, 0.0, True, info)
+            obs, reward, done, info = env.step(dict(NO_ANSWER)) if not env.done else (obs, 0.0, True, info)
         if done:
             break
     if not done:

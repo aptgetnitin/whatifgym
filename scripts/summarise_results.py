@@ -20,6 +20,9 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "scripts"))
+
+from run_baseline import call_failed  # noqa: E402
 
 
 def load_records(paths: list[Path]) -> list[dict]:
@@ -104,7 +107,7 @@ def build_tables(records: list[dict], skip_trivial: bool = True) -> str:
             if misses:
                 m = misses[0]
                 st = m.get("agent_state", {})
-                if st.get("parse_error"):
+                if "parse_error" in st:
                     note = "unparseable output"
                 elif st.get("missing_answer"):
                     note = "no answer"
@@ -116,14 +119,14 @@ def build_tables(records: list[dict], skip_trivial: bool = True) -> str:
         lines.append("")
 
     # ---- failure modes
-    lines += ["## Failure modes", "", "| model | wrong result | invalid DSL | unparseable | cut off at max tokens | truncated prompt | request errors |", "|---|---|---|---|---|---|---|"]
+    lines += ["## Failure modes", "", "| model | wrong result | invalid DSL (a reply, but not a valid scenario) | unparseable | cut off at max tokens | truncated prompt | request errors |", "|---|---|---|---|---|---|---|"]
     for lab in labels:
         rows = by_label[lab]
         st = [r.get("agent_state", {}) for r in rows]
-        invalid = sum(1 for r in rows if not r["valid_dsl"])
-        unparse = sum(1 for s in st if s.get("parse_error"))
-        wrong = sum(1 for r in rows if not r["correct"] and r["valid_dsl"])
-        lines.append(f"| `{lab}` | {wrong} | {invalid} | {unparse} | {sum(1 for s in st if s.get('cut_off'))} | {sum(1 for s in st if s.get('truncated'))} | {sum(1 for s in st if s.get('request_error'))} |")
+        invalid = sum(1 for r in rows if not r["valid_dsl"] and not call_failed(r.get("agent_state", {})))
+        unparse = sum(1 for s in st if "parse_error" in s)
+        wrong = sum(1 for r in rows if not r["correct"] and r["valid_dsl"] and not call_failed(r.get("agent_state", {})))
+        lines.append(f"| `{lab}` | {wrong} | {invalid} | {unparse} | {sum(1 for s in st if s.get('cut_off'))} | {sum(1 for s in st if s.get('truncated'))} | {sum(1 for s in st if 'request_error' in s)} |")
     lines.append("")
     return "\n".join(lines)
 

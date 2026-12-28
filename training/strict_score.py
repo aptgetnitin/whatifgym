@@ -147,8 +147,12 @@ def verdict(gold_state: str, gold_res: dict | None, state: str, res: dict | None
     return "match" if compare_results(gold_res, res, kpi_keys).match else "mismatch"
 
 
-def strict_ok(copies: list[str]) -> bool:
-    return not any(v in WRONG for v in copies)
+def strict_ok(copies: list[str]) -> bool | None:
+    """False = parted from the gold on a copy, True = matched on every copy compared, None = unchecked: no copy
+    could be compared (all skipped), so the answer is neither confirmed nor rejected."""
+    if any(v in WRONG for v in copies):
+        return False
+    return True if "match" in copies else None
 
 
 def check_unit(unit: dict) -> dict:
@@ -370,18 +374,17 @@ def agent_tables(rows: list[dict]) -> dict:
             fr = [r for r in rs if r["family"] == fam]
             o, st = sum(r["correct"] for r in fr), sum(bool(r["strict"]) for r in fr)
             fams[fam] = {"n": len(fr), "original": _pct(o, len(fr)), "strict": _pct(st, len(fr)),
-                         "drop_pp": round(_pct(o - st, len(fr)), 2), "rejected": o - st}
+                         "drop_pp": round(_pct(o - st, len(fr)), 2), "rejected": sum(r["correct"] and r["strict"] is False for r in fr),
+                         "unchecked": sum(r["correct"] and r["strict"] is None for r in fr)}
         correct = [r for r in rs if r["correct"]]
         o, st = len(correct), sum(bool(r["strict"]) for r in rs)
         copies = [r.get("copies") or [] for r in correct]
         per[agent] = {"n": len(rs), "original_correct": o, "strict_correct": st,
                       "original": _pct(o, len(rs)), "strict": _pct(st, len(rs)), "drop_pp": round(_pct(o - st, len(rs)), 2),
-                      "rejected_share_of_correct": _pct(o - st, o),
-                      "unverifiable": sum(r["strict"] is None for r in correct),
+                      "rejected_share_of_correct": _pct(sum(r["strict"] is False for r in correct), o),
+                      "unchecked": sum(r["strict"] is None for r in correct),
                       "with_timeout": sum(any("timeout" in v for v in c) for c in copies),
-                      "all_copies_skipped": sum(bool(c) and all(v not in ("match", "mismatch", "error") for v in c)
-                                                for c in copies),
-                      "rejected_by_error": sum(strict_ok([v for v in c if v != "error"]) and "error" in c for c in copies),
+                      "rejected_by_error": sum(strict_ok([v for v in c if v != "error"]) is not False and "error" in c for c in copies),
                       "by_family": fams}
     return per
 
@@ -400,7 +403,9 @@ def _role_stats(units: dict, results: dict, role: str) -> dict:
                 c[f"original_{r['original']}"] += 1
                 continue
             c["original_match"] += 1
-            c["strict_rejected"] += not strict_ok(r["copies"])
+            c["strict_rejected"] += strict_ok(r["copies"]) is False
+            if strict_ok(r["copies"]) is None:
+                c["unchecked"] += 1
             c["with_timeout"] += any("timeout" in v for v in r["copies"])
     return {fam: dict(c) for fam, c in sorted(stats.items())}
 
@@ -431,11 +436,11 @@ def write_markdown(s: dict, path: Path) -> None:
              f"{s['units']} gold groups; perturbation changes nothing in {s['units_where_perturbation_changes_nothing']}"
              f" of them (no float input outside the gold's edits: strict = original there). Run {s['run_seconds']:.0f} s.",
              "", "## Accuracy per agent (all tasks, templates and paraphrases)", "",
-             "| agent | n | original % | strict % | drop pp | rejected / correct % | with timeout | all copies skipped | rejected by error |",
+             "| agent | n | original % | strict % | drop pp | rejected / correct % | with timeout | unchecked (not counted as strict) | rejected by error |",
              "|---|---|---|---|---|---|---|---|---|"]
     for name, a in s["agents"].items():
         lines.append(f"| {name} | {a['n']} | {a['original']} | {a['strict']} | {a['drop_pp']} | "
-                     f"{a['rejected_share_of_correct']} | {a['with_timeout']} | {a['all_copies_skipped']} | {a['rejected_by_error']} |")
+                     f"{a['rejected_share_of_correct']} | {a['with_timeout']} | {a['unchecked']} | {a['rejected_by_error']} |")
     lines += ["", f"Ranking original: {', '.join(s['ranking_original'])}",
               f"Ranking strict:   {', '.join(s['ranking_strict'])}",
               f"Ranking changes: {s['ranking_changes']}", "", "## By family: original % / strict % (drop pp)", "",
