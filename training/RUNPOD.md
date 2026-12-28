@@ -574,6 +574,34 @@ Full table (`training/b2_vllm_table.py`, which writes `training/results/b2_vllm_
 
 Reading: the twelve examples raise accuracy on new kinds of question for every model (4 to 15 points, all p < 0.02 pooled); retries turn invalid answers valid. Together they add 5 points overall to GRPO and 10.7 to the untrained model, nothing overall to SFT or SFT + asking, and cost SFT → GRPO about 1 point (1.7 on clear tasks). Examples without retries cost every model 1 to 3 points on clear tasks. Pooling seeds treats three seeds' answers to one task as separate pairs, so the p-values are optimistic where seeds agree.
 
+## One model for editing and selective asking: SFT on two_skill data (Dec 27, Pacific)
+
+Goal: one 4B model that writes the edit when the request is clear, asks when the missing detail changes the answer, and says "no change" without asking when it does not. `SFT_DATA=two_skill GRPO_STEPS=0 CAND=no bash training/pod_b1_run.sh 1 14 SECRET [smoke]`, code `9afe064f`, started from the container start command. Approved cap for both pods: $4.45. Guards: on-pod deadline plus RunPod's own `stopAt`.
+
+**Smoke test.** Pod `91sv74abxcr17k`: RTX 4090, 16 vCPU, EU-RO-1, secure, host CUDA 13.2, $0.89/hr, 50 GB disk; created 06:12:24 UTC (Dec 27, 10:12 PM Pacific), on-pod deadline 3,600 s. Setup done 06:13:29, training 06:19:12, benchmark scoring 06:26:04, pair scoring 06:28:30, archive 06:28:56, all exit 0. The 20 longest rows (up to 9,000 prompt tokens) trained without a memory error, 61 s for one epoch; plan-view rows 874 of 943 fit. Terminated about 06:33 UTC; archive not kept (20 rows, 1 epoch: the scores mean nothing). Balance $23.60 -> $23.29, so **$0.31**.
+
+**Full run, seed 1.** Pod `ldussylxws4t2b`: same type, place and price; created 06:33:35 UTC (10:33 PM Pacific), on-pod deadline 14,400 s (cap $3.56). GPU check True, setup done 06:34:36. Expected about 2.5 hours. Results of the full run (seed 1; training 95 min, all steps exit 0, pod ended 12:59 AM Pacific Dec 28, balance $23.29 to $21.13 = $2.16):
+
+| | Untrained 4B | SFT + asking (seeds 1, 2, 3) | Two-skill, seed 1 |
+|---|---|---|---|
+| Benchmark, held-out templates | 48.3 | 86.2, 84.7, 88.5 | 88.9 |
+| State-swap pairs passed, held-out models (173) | 0.0 | not run | 2.9 |
+| State-swap pairs passed, training models, new worlds (102) | 0.0 | not run | 1.0 |
+| Clear requests in the plan-view prompt (400) | 45.5 | not run | 82.8 |
+
+- Editing held up. Selective asking was not learned: the model answers "no change" to nearly every vague plan-view request, on both
+  sides of a pair (held-out: asks on 6.4 % of partners and 6.9 % of controls). 100 % right on controls is that fixed answer, not skill.
+- Not a data fault: 308 partners and 308 controls before the length filter, and on all 111 held-out cap pairs of tiers A and B a
+  plain lookup of one number in the plan text separates the two sides.
+- 22 of the 400 clear requests (drone_network) were longer than 16,000 tokens and count as wrong; 331 of the 378 that fit are right (87.6 %).
+- Archive download: the proxy sometimes ignores a Range request and sends the whole file (HTTP 200), so size-checked parts loop.
+  Next time fetch the file whole and check its sha256.
+
+**Second run: write the plan value first (Dec 28, Pacific).** The only change: answers to vague plan-view requests start with
+`"plan_says"`, the plan entries the request is about, copied from the plan text the model sees; then `ask` or `no_change`. The
+prompt asks for the same. The written fact alone separates every cap and threshold pair of all three sets (tested). Same data,
+seed, epochs and guards. Approved cap for trial and full run: $4.45. If this also fails, asking stays the short section.
+
 ## Problems hit, in order
 
 1. `check_gpu.py` said `not sm_89` on the RTX 4090: a false alarm, fixed in `da6e3a8` (an `sm_86` build runs on `sm_89`).

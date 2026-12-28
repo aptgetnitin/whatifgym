@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import collections
 import json
+import re
 import sys
 from pathlib import Path
 from typing import Callable
@@ -13,7 +14,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT), str(ROOT / "training")]
 from compare_runs import HELD_OUT  # noqa: E402
 from make_swap_pairs import Generator  # noqa: E402
-from swap_episodes import load_swap, messages, play_swap, question_for, report, swap_rows  # noqa: E402
+from swap_episodes import load_swap, messages, plan_fact, play_swap, question_for, report, swap_rows  # noqa: E402
 
 
 @pytest.fixture(scope="module")
@@ -103,3 +104,23 @@ def test_supervised_rows_ask_on_the_partner_only() -> None:
     for r in rows:
         answer = json.loads(r["gold"])
         assert ("no_change" in answer) == r["family"].endswith("control")
+        assert next(iter(answer)) == "plan_says" or "# Dialogue so far" in r["prompt"][1]["content"]
+
+
+def test_plan_fact_decides_every_cap_and_threshold_pair() -> None:
+    """The written fact, read from the plan text alone, is enough to tell the partner from the control."""
+    for folder in (TRAIN, TEST, SEEN):
+        tasks, plans = load_swap(folder)
+        for t in tasks:
+            fact = plan_fact(t, plans[f"{t['model']}:{t['world']}"])
+            if t["kind"] == "cap":
+                lowest = re.search(r"lowest cap ([\d.]+)", fact)
+                matters = max(float(v) for v in re.findall(r" = ([-\d.e+]+)", fact)) > (float(lowest.group(1)) if lowest else 0)
+            elif t["tier"] == "C":
+                enters, most = re.search(r"by (?:more than )?([\d.]+)%; at most ([\d.]+)%", fact).groups()
+                matters = float(enters) < float(most)
+            elif folder == TRAIN:
+                matters = "unused" not in fact
+            else:
+                continue
+            assert matters == (t["side"] == "partner"), (t["id"], fact)

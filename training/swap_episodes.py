@@ -33,8 +33,11 @@ values that appear in the model schema and index sets."""
 PROTOCOL = """# How to answer
 The planner's request may be complete, or it may leave one detail out. Answer with one of these JSON objects:
 1. A scenario in the DSL above: the edit the planner means. A complete request is always answered this way.
-2. {"ask": "<your question>"}: a detail is missing and the result depends on it. You may ask once; it costs 0.2 points.
-3. {"no_change": true}: a detail is missing, but the plan stays as it is for everything the planner could mean.
+2. {"plan_says": "<facts>", "ask": "<your question>"}: a detail is missing and the result depends on it. You may ask
+   once; it costs 0.2 points.
+3. {"plan_says": "<facts>", "no_change": true}: a detail is missing, but the plan stays as it is for everything the
+   planner could mean.
+In 2 and 3, "plan_says" comes first: the entries of the current plan that the request is about, with their values.
 A correct final answer earns 1 point and a wrong one 0."""
 
 
@@ -71,6 +74,56 @@ def question_for(task: dict) -> str:
                 ("C", "price"): (r"The (.*) (?:rises|falls) by somewhere", "By how much exactly does the {} change?")}
     pattern, form = patterns[task["tier"], task["kind"]]
     return form.format(re.match(pattern, q).group(1))
+
+
+# ---------------------------------------------------------------------------------------------- what the plan says
+def plan_entries(plan: str) -> dict[str, dict[str, str]]:
+    """{measure: {"key, key": value}} from the plan text. An entry that is not listed is 0."""
+    out = {}
+    for line in plan.splitlines():
+        m = re.match(r"(\w+)\[[^\]]*\]: (.*)", line)
+        if m:
+            out[m.group(1)] = dict(e.rsplit(" = ", 1) for e in m.group(2).split("; ") if " = " in e)
+    return out
+
+
+def listed_keys(task: dict) -> list[str]:
+    """The four entries a tier D request lists, written as in the plan ("C1, E6")."""
+    dims = get_model(task["model"]).MEASURE_DIMS[task["target"][0]]
+    ctx = _context(task["model"])
+    form = ", ".join(re.escape(ctx.dim_label(d)) + " (.+?)" for d in dims)
+    listed = task["question"].split(": ", 1)[1].rsplit(". How does", 1)[0]
+    return [", ".join(re.fullmatch(form, re.sub(r"^\(\d\) ", "", part)).groups()) for part in listed.split("; ")]
+
+
+@functools.lru_cache(maxsize=None)
+def _context(name: str) -> Any:
+    from whatifgym.families import FAMILIES
+
+    return FAMILIES["new_limit"](name).ctx
+
+
+def in_order(keys: list[str], entry: list[str]) -> bool:
+    """Do the keys appear in the entry in this order? (Glasgow to Birmingham is not Birmingham to Glasgow.)"""
+    rest = iter(entry)
+    return all(k in rest for k in keys)
+
+
+def plan_fact(task: dict, plan: str) -> str:
+    """The facts that decide a vague request, copied from the request and the plan text the agent sees."""
+    entries, measure = plan_entries(plan), task["target"][0]
+    keys = [str(k) for k in task["target"][1:]]
+    if task["kind"] == "cap":
+        listed = listed_keys(task) if task["tier"] == "D" else [", ".join(keys)]
+        now = "; ".join(f"{measure} {k} = {entries.get(measure, {}).get(k, '0')}" for k in listed)
+        limit = re.search(r"capped (?:at|somewhere between) ([\d.]+\d|\d)", task["question"])
+        return now + (f"; lowest cap {limit.group(1)}" if limit else "")
+    name = re.match(r"The (.*?) (?:is going to|rises by|falls by)", task["question"]).group(1)
+    line = next((x for x in plan.splitlines() if x.startswith(name + ": once it ")), None)
+    if line:
+        return "unused, " + line + (f"; at most {task['question'].split(' and ')[-1].split('.')[0]}" if task["tier"] == "C" else "")
+    hits = [f"{m} {k} = {v}" for m, es in entries.items() for k, v in es.items() if in_order(keys, k.split(", "))]
+    return "; ".join(hits[:4]) or f"no entry for {', '.join(keys)}, so it is unused"
 
 
 # ---------------------------------------------------------------------------------------------- scoring
@@ -188,17 +241,18 @@ def load_swap(folder: Path) -> tuple[list[dict], dict[str, str]]:
 
 
 def swap_rows(tasks: list[dict], plans: dict[str, str]) -> list[dict]:
-    """Supervised rows: a control is answered with no_change; a partner with a question, then the edit after the reply."""
+    """Supervised rows: a control is answered with no_change; a partner with a question, then the edit after the reply.
+    Both first answers start with what the plan says, so the decision follows the number it depends on."""
     out = []
     for t in tasks:
         plan = plans[f"{t['model']}:{t['world']}"]
-        first = messages(t["model"], t["question"], plan)
+        first, fact = messages(t["model"], t["question"], plan), plan_fact(t, plan)
         row = {"task_id": t["id"], "family": f"swap_{t['tier']}_{t['side']}", "model": t["model"]}
         if t["side"] == "control":
-            out.append({**row, "prompt": first, "gold": json.dumps({"no_change": True})})
+            out.append({**row, "prompt": first, "gold": json.dumps({"plan_says": fact, "no_change": True})})
             continue
         ask = question_for(t)
-        out.append({**row, "prompt": first, "gold": json.dumps({"ask": ask})})
+        out.append({**row, "prompt": first, "gold": json.dumps({"plan_says": fact, "ask": ask})})
         out.append({**row, "prompt": messages(t["model"], t["question"], plan, dialogue_of(ask, t["reply"])), "gold": json.dumps(t["gold"])})
     return out
 
